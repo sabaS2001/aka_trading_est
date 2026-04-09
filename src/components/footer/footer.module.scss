@@ -1,0 +1,9 @@
+@use "../../style/variables.scss" as *;
+
+#footer {
+    #logo {
+        width: 40% !important;
+    }
+
+    color: $primary_color;
+}

@@ -1,0 +1,209 @@
+// #titleBanner {
+//     margin-bottom: -4%;
+//     position: relative;
+//     background-color: white;
+//     filter: drop-shadow(0px 2px 0px #153A69);
+//     width: -moz-fit-content;
+//     width: fit-content;
+//     height: 30vh;
+//     object-fit: cover;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+
+
+//     .svg1 {
+//         opacity: 0.7;
+//         position: absolute;
+//         top: -33%;
+//         right: -32%;
+//         width: 25%;
+//         /* height: 24%; */
+//         z-index: -4;
+//         pointer-events: none;
+//     }
+
+
+//     .text {
+//         h1 {
+//             font-family: "Merriweather_Medium" !important;
+//             font-size: 65px !important;
+//             color: #153A69;
+//         }
+
+//         h2 {
+//             font-family: "Merriweather_Regular" !important;
+//             font-size: xx-large !important;
+//             color: #153A69;
+//         }
+
+//     }
+// }
+
+
+
+
+// .work {
+//     position: relative;
+//     /* Makes the section a positioning context */
+
+//     .svg2 {
+//         opacity: 0.7;
+//         position: absolute;
+//         top: -11%;
+//         width: 15%;
+//         height: 24%;
+//         z-index: revert-layer;
+//         pointer-events: none;
+//     }
+
+//     .svg3 {
+//         opacity: 0.7;
+//         position: absolute;
+//         top: -11%;
+//         width: 15%;
+//         height: 24%;
+//         z-index: revert-layer;
+//         pointer-events: none;
+//     }
+
+//     h2 {
+//         color: #153A69;
+//         font-family: "Merriweather_Medium" !important;
+//     }
+
+//     #container {
+//         padding-inline: 5%;
+
+//         #row {
+
+//             margin-block: 4%;
+//         }
+//     }
+
+//     #button:hover {
+//         border-bottom: 2px solid #153A69;
+//         color: #153A69;
+//         font-size: large;
+//         font-family: 'Merriweather_Medium' !important;
+//         transition: border-bottom-width 0.1s ease-in-out, border-bottom-color 0.3s ease-in-out, font-size 0.3s ease-in-out;
+//     }
+
+//     #button:active {
+//         color: #153A69;
+//     }
+
+//     img.rounded-3 {
+//         width: 100%;
+//         aspect-ratio: 1 / 1;
+//         /* keeps width and height equal */
+//         object-fit: cover;
+//         /* preserves cover crop */
+//         height: auto;
+//         /* let aspect-ratio control height */
+//     }
+
+//     #box1 {
+//         transition: transform 0.25s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+//         transform-origin: center;
+//         transform: translateY(0) scale(1);
+//     }
+
+//     #box1:hover {
+//         background-color: white !important;
+//         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+//         transform: translateY(-6px) scale(1.03);
+//     }
+
+//     .para {
+//         margin-inline: 10%;
+//         font-size: large;
+//     }
+
+// }
+
+// #bottom_banner {
+//     background-image: url("../assets/images/others/aboutBottomBanner.jpg");
+//     background-repeat: no-repeat;
+//     background-size: cover;
+
+//     #promoBtn {
+//         padding-block: 3%;
+//         padding-inline: 10%;
+//         width: fit-content;
+
+//         a {
+//             width: 200px;
+//             color: #153A69;
+//             background-color: white;
+//             font-size: large;
+//             font-family: 'Merriweather_SemiBold';
+
+//             &:hover {
+//                 background-color: #153A69;
+//                 color: white;
+//                 transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+//             }
+
+//             &:active {
+//                 background-color: black;
+//                 color: white;
+//             }
+//         }
+//     }
+// }
+
+
+// svg {
+//     width: 300px;
+//     /* Adjust size as needed */
+//     height: 300px;
+// }
+
+// circle {
+//     fill: none;
+//     /* No fill, just the stroke/line */
+//     stroke: #153A69;
+//     /* Blue line color */
+//     stroke-width: 5;
+//     /* Line thickness */
+//     stroke-linecap: round;
+//     /* Rounded ends for smoother look */
+// }
+
+// .small-circle {
+//     stroke-dasharray: 314;
+//     /* Circumference of small circle (2 * π * r, r=50) */
+//     stroke-dashoffset: 314;
+//     /* Start fully offset (invisible) */
+//     animation: draw 3s linear infinite;
+//     /* 3-second draw loop */
+// }
+
+// .big-circle {
+//     stroke-dasharray: 628;
+//     /* Circumference of big circle (2 * π * r, r=100) */
+//     stroke-dashoffset: 628;
+//     /* Start fully offset */
+//     animation: draw 5s linear infinite;
+//     /* 5-second draw loop (slower for layering) */
+// }
+
+// @keyframes draw {
+//     to {
+//         stroke-dashoffset: 0;
+//     }
+
+//     /* Animate to fully visible (drawn) */
+// }
+
+// /* Accessibility: Disable animation for users who prefer reduced motion */
+// @media (prefers-reduced-motion: reduce) {
+
+//     .small-circle,
+//     .big-circle {
+//         animation: none;
+//         stroke-dashoffset: 0;
+//         /* Show fully drawn */
+//     }
+// }

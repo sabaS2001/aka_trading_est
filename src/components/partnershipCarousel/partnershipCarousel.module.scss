@@ -1,0 +1,61 @@
+@use "../../style/global.scss" as *;
+@use "../../style/variables.scss" as *;
+
+#partnerships {
+    margin-block: 8% !important;
+
+    .underline {
+        width: fit-content;
+        padding-bottom: 1px;
+        border-bottom: $primary_color 1.5px solid;
+
+        .title {
+            font-size: 50px;
+            color: $primary_color;
+        }
+    }
+
+    :global(.swiper) {
+        position: relative;
+        padding-bottom: 40px;
+
+        :global(.swiper-slide) {
+            margin-inline: 5px !important;
+        }
+    }
+
+    :global(.swiper-button-next),
+    :global(.swiper-button-prev) {
+        color: $primary_color !important;
+        z-index: 10;
+
+        &::after {
+            font-size: 20px !important;
+            font-weight: bold;
+        }
+    }
+
+    :global(.swiper-button-next) {
+        right: 0;
+    }
+
+    :global(.swiper-button-prev) {
+        left: 0;
+    }
+
+    :global(.swiper-pagination) {
+        bottom: 0 !important;
+
+        :global(.swiper-pagination-bullet) {
+            width: 12px;
+            height: 12px;
+            background: grey !important;
+            opacity: 0.5;
+
+            &:global(.swiper-pagination-bullet-active) {
+                opacity: 1;
+                background: $primary_color !important;
+            }
+        }
+    }
+}

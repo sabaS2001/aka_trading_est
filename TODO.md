@@ -1,0 +1,4 @@
+- [x] Update CSS module import alias in `src/pages/home/home.tsx` from `style` to `styles`
+- [x] Update `myCarousel` class usage to `styles.myCarousel`
+- [x] Keep Bootstrap classNames and imports unchanged
+- [x] Mark tasks complete after edit

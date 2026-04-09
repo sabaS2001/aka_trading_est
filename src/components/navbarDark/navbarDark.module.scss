@@ -1,0 +1,38 @@
+@use "../../style/variables.scss"as *;
+@use "../../style/global.scss"as *;
+
+#navbarDark {
+    background-color: white !important;
+    top: 0;
+    left: 0;
+    width: 100%; // ensures navbar spans full width
+    position: fixed;
+
+    
+    #navbarNav {
+        #navItem {
+            #navLink {
+                font-size: medium;
+                color: #153A69;
+            }
+        }
+
+        #navItem#navLink.active {
+            font-size: large;
+            border-bottom: 2px solid #153A69;
+            color: #153A69;
+        }
+
+        #navItem:hover {
+            font-size: large;
+            margin-inline: 1%;
+            border-bottom: 2px solid #153A69;
+            color: #153A69;
+            transition: border-bottom-width 0.1s linear, border-bottom-color 0.1s linear, font-size 0.1s linear;
+        }
+    }
+
+    #logo {
+        width: 65%;
+    }
+}

@@ -1,0 +1,43 @@
+[{
+        "id": 1,
+        "title": "AKA Building Cladding",
+        "description": "Transform your home with HPL cladding – over 12 colors available, guaranteed for 10 years.",
+        "image": "/images/references/cladding.jpg",
+        "link": "/about"
+    },
+    {
+        "id": 2,
+        "title": "AKA Building Cladding2",
+        "description": "Transform your home with HPL cladding – over 12 colors available, guaranteed for 10 years.",
+        "image": "/images/references/cladding.jpg",
+        "link": "/about"
+    },
+    {
+        "id": 3,
+        "title": "AKA Building Cladding3",
+        "description": "Transform your home with HPL cladding – over 12 colors available, guaranteed for 10 years.",
+        "image": "../src/assets/images/others/cladding.jpg",
+        "link": "/about"
+    }, 
+    {
+        "id": 4,
+        "title": "AKA Building Cladding4",
+        "description": "Transform your home with HPL cladding – over 12 colors available, guaranteed for 10 years.",
+        "image": "../src/assets/images/others/cladding.jpg",
+        "link": "/about"
+    },
+    {
+        "id": 5,
+        "title": "AKA Building Cladding5",
+        "description": "Transform your home with HPL cladding – over 12 colors available, guaranteed for 10 years.",
+        "image": "../src/assets/images/others/cladding.jpg",
+        "link": "/about"
+    },
+    {
+        "id": 6,
+        "title": "AKA Building Cladding6",
+        "description": "Transform your home with HPL cladding – over 12 colors available, guaranteed for 10 years.",
+        "image": "/images/references/cladding.jpg",
+        "link": "/about"
+    }
+]

@@ -1,0 +1,16 @@
+@font-face {
+  font-family: "Merriweather_Regular";
+  src: url("../assets/fonts/Merriweather_24pt-Regular.ttf");
+}
+@font-face {
+  font-family: "Merriweather_Light";
+  src: url("../assets/fonts/Merriweather_24pt-Light.ttf");
+}
+@font-face {
+  font-family: "Merriweather_Medium";
+  src: url("../assets/fonts/Merriweather_24pt-Medium.ttf");
+}
+@font-face {
+  font-family: "Merriweather_SemiBold";
+  src: url("../assets/fonts/Merriweather_24pt-SemiBold.ttf");
+}/*# sourceMappingURL=global.css.map */
