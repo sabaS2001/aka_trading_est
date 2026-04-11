@@ -1,0 +1,77 @@
+@use "../../style/variables.scss" as *;
+@use "../../style/global.scss" as *;
+
+.news_items {
+    padding-block: 5%;
+    margin-inline: 15%;
+    border-bottom: 2px solid;
+    border-color: rgba(21, 58, 105, 0.3);
+
+    h2 {
+        font-family: "Merriweather_Light" !important;
+        color: #153A69;
+        margin-bottom: 3%;
+    }
+
+    p {
+        font-family: "Merriweather_Regular" !important;
+        font-size: large !important;
+    }
+}
+
+.date {
+    border: #153A69 0.2px solid;
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(21, 58, 105, 0.3);
+    width: max-content;
+    padding-inline: 1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .date_num {
+        font-family: "Merriweather_Medium" !important;
+        font-size: 36px;
+        color: #153A69;
+    }
+
+    .line {
+        width: 100%;
+        border: 1px solid #153A69;
+        margin: 0.5rem 0;
+    }
+
+    .date_year {
+        font-family: "Merriweather_Light" !important;
+        font-size: 15px;
+        color: #153A69;
+    }
+}
+
+.newsImage {
+    height: 430px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+    border-radius: 50px;
+    transition: transform 0.3s ease-in-out;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+.socialIcons {
+    margin-top: 5%;
+    display: flex;
+    gap: 10px;
+
+    img {
+        width: 25px;
+        height: 25px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    a:hover img {
+        transform: scale(1.2);
+    }
+}

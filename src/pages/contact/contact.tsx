@@ -3,11 +3,14 @@ import Footer from "../../components/footer/footer";
 import "bootstrap";
 import styles from "./contact.module.scss";
 import NavBarDark from "../../components/navbarDark/navbarDark";
+import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
 
 function Contact() {
   useEffect(() => {
     document.title = "Contact Us";
   }, []);
+
+  useScrollAnimation();
 
   return (
     <Fragment>

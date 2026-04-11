@@ -5,6 +5,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "bootstrap/";
 import styles from "./home.module.scss";
+import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
 
 function Home() {
   useEffect(() => {
@@ -12,6 +13,9 @@ function Home() {
       document.title = "AKA Trading Est | Home";
     };
   }, []);
+
+  useScrollAnimation();
+
   return (
     <Fragment>
       <Navbar />
@@ -157,7 +161,9 @@ function Home() {
       ></hr>
       {/* <!-- Service Section --> */}
       <section className={`${styles.services} scroll-section`}>
-        <h1 className={`${styles.featuretteHeading} text-center my-5`}>Our Services</h1>
+        <h1 className={`${styles.featuretteHeading} text-center my-5`}>
+          Our Services
+        </h1>
         <div className="container">
           {/* <!-- Three columns of text below the carousel --> */}
           <div className="row">
@@ -238,7 +244,8 @@ function Home() {
                 id="{styles.box1}"
               >
                 <img
-                  className="rounded-3"  id={styles.images}
+                  className="rounded-3"
+                  id={styles.images}
                   src="../assets/images/others/cladding.jpg"
                 />
                 <div className="p-5">
@@ -269,7 +276,8 @@ function Home() {
                 id="{styles.box1}"
               >
                 <img
-                  className="rounded-3 h-50" id={styles.images}
+                  className="rounded-3 h-50"
+                  id={styles.images}
                   src="../assets/images/others/secondCladding.jpg"
                   alt="Cladding Image"
                   style={{

@@ -4,6 +4,7 @@ import NavBarDark from "../../components/navbarDark/navbarDark";
 import Footer from "../../components/footer/footer";
 import 'bootstrap';
 import styles from './about.module.scss';
+import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
 
 function About() {
 
@@ -12,6 +13,8 @@ function About() {
       document.title = 'About Us';
     };
   }, []);
+
+  useScrollAnimation();
 
   return (
     <Fragment>
