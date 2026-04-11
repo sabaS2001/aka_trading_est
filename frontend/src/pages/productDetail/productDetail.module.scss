@@ -1,0 +1,368 @@
+@use "../../style/global.scss" as *;
+@use "../../style/variables.scss" as *;
+@use "sass:color";
+
+.product_detail_page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-top: 150px;
+    padding-left: 0;
+    padding-right: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+// Breadcrumb
+.breadcrumb_nav {
+    padding-inline: 5%;
+    padding-block: 1%;
+
+    :global(.breadcrumb) {
+        margin: 0;
+    }
+
+    :global(.breadcrumb-item) {
+        font-size: medium;
+        color: #153A69;
+
+        a {
+            color: #153A69;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    :global(.breadcrumb-item.active) {
+        color: #153A69;
+        font-family: "Merriweather_Medium" !important;
+    }
+
+    :global(.breadcrumb-item + .breadcrumb-item::before) {
+        color: #153A69;
+    }
+}
+
+// Main Section
+.product_detail_section {
+    padding-inline: 5%;
+    padding-bottom: 5%;
+}
+
+// Left Column
+.info_column {
+    padding-right: 5%;
+}
+
+.product_title {
+    font-family: "Merriweather_Medium" !important;
+    color: #153A69;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.divider {
+    border-color: #153A69;
+    opacity: 0.3;
+    margin-bottom: 1.5rem;
+}
+
+// Tabs
+.tabs {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(21, 58, 105, 0.2);
+    padding-bottom: 0;
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    color: #153A69;
+    font-size: medium;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+        font-family: "Merriweather_Medium" !important;
+        border-bottom: 2px solid #153A69;
+    }
+}
+
+.active_tab {
+    font-family: "Merriweather_Medium" !important;
+    border-bottom: 2px solid #153A69 !important;
+}
+
+.tab_content {
+    min-height: 100px;
+    color: #153A69;
+    font-size: medium;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+// Featured Properties
+.featured_properties {
+    margin-bottom: 2rem;
+
+    h4 {
+        font-family: "Merriweather_Medium" !important;
+        color: #153A69;
+        margin-bottom: 1rem;
+    }
+}
+
+.property_card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid rgba(21, 58, 105, 0.2);
+    border-radius: 8px;
+    background-color: rgba(21, 58, 105, 0.03);
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+        background-color: rgba(21, 58, 105, 0.08);
+        border-color: #153A69;
+    }
+}
+
+.property_icon {
+    font-size: 1.5rem;
+}
+
+.property_label {
+    font-size: small;
+    color: rgba(21, 58, 105, 0.7);
+    margin: 0;
+}
+
+.property_value {
+    font-family: "Merriweather_Medium" !important;
+    color: #153A69;
+    margin: 0;
+    font-size: medium;
+}
+
+// PDFs
+.pdfs {
+    margin-bottom: 2rem;
+
+    h4 {
+        font-family: "Merriweather_Medium" !important;
+        color: #153A69;
+        margin-bottom: 1rem;
+    }
+}
+
+.pdf_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pdf_item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid rgba(21, 58, 105, 0.2);
+    border-radius: 8px;
+    color: #153A69;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+        background-color: #153A69;
+        color: white;
+        border-color: #153A69;
+    }
+}
+
+.pdf_icon {
+    font-size: 1.2rem;
+}
+
+.pdf_download {
+    margin-left: auto;
+    font-size: 1.2rem;
+}
+
+// Contact Button
+.contact_button {
+    margin-top: 2rem;
+}
+
+.btn_contact {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #153A69;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: "Merriweather_Medium" !important;
+    font-size: medium;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        background-color: color.adjust(#153A69, $lightness: -10%);
+        color: white;
+    }
+}
+
+// Right Column
+.image_column {
+    padding-left: 2%;
+}
+
+.main_image_container {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.main_image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.4s ease-in-out;
+
+    &:hover {
+        transform: scale(1.02);
+    }
+}
+
+// Extra Images Thumbnails
+.extra_images {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease-in-out;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &:hover {
+        border-color: #153A69;
+    }
+}
+
+.active_thumbnail {
+    border-color: #153A69 !important;
+}
+
+// Related Products
+.related_products {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 2px solid rgba(21, 58, 105, 0.2);
+
+    h4 {
+        font-family: "Merriweather_Medium" !important;
+        color: #153A69;
+    }
+}
+
+.related_card {
+    text-decoration: none;
+    display: block;
+}
+
+.related_image_container {
+    position: relative;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.related_image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease-in-out;
+
+    .related_card:hover & {
+        transform: scale(1.05);
+    }
+}
+
+.related_overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(
+        to top,
+        rgba(21, 58, 105, 0.9),
+        rgba(21, 58, 105, 0)
+    );
+    padding: 15px;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+
+    span {
+        color: white;
+        font-size: small;
+    }
+
+    .related_card:hover & {
+        opacity: 1;
+    }
+}
+
+.related_title {
+    color: #153A69;
+    font-size: small;
+    font-family: "Merriweather_Medium" !important;
+    margin: 0;
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .info_column {
+        padding-right: 0;
+        margin-bottom: 2rem;
+    }
+
+    .image_column {
+        padding-left: 0;
+    }
+
+    .main_image_container {
+        height: 300px;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+}
