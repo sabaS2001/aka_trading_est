@@ -3,7 +3,8 @@ import Footer from "../../components/footer/footer";
 import "bootstrap";
 import styles from "./contact.module.scss";
 import NavBarDark from "../../components/navbarDark/navbarDark";
-import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
+import useScrollAnimation from "../../../hooks/useScrollAnimation";
+import ContactForm from "../../components/forms/contactForm";
 
 function Contact() {
   useEffect(() => {
@@ -96,97 +97,7 @@ function Contact() {
         <section className={`container my-5 ${styles.first_section}`}>
           <div className="row justify-content-center align-items-center">
             {/* <!-- Form Column --> */}
-            <div className="col-12 col-lg-6 mb-4 scroll-section slide-in-left">
-              <div className={`${styles.form} px-2`} id={styles.message_form}>
-                <form className="needs-validation" noValidate>
-                  <h2>Let's Get In Touch</h2>
-
-                  {/* <!-- Full Name --> */}
-                  <div className="mb-4">
-                    <label htmlFor="full_name" className="fs-5">
-                      Full Name:
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control mt-2"
-                      id="full_name"
-                      name="full_name"
-                      required
-                    />
-                    <div className="invalid-feedback text-start px-3">
-                      <h5>Invalid Full Name.</h5>
-                    </div>
-                  </div>
-
-                  {/* <!-- Email --> */}
-                  <div className="mb-4">
-                    <label htmlFor="email" className="fs-5">
-                      Email Address:
-                    </label>
-                    <input
-                      type="email"
-                      className="form-control mt-2"
-                      id="email"
-                      name="email"
-                      required
-                    />
-                    <div className="invalid-feedback text-start px-3">
-                      <h5>Invalid Email Address.</h5>
-                    </div>
-                  </div>
-
-                  {/* <!-- Phone --> */}
-                  <div className="mb-4">
-                    <label htmlFor="phone_num" className="fs-5">
-                      Phone Number:
-                    </label>
-                    <input
-                      type="tel"
-                      className="form-control mt-2"
-                      id="phone_num"
-                      name="phone_num"
-                      required
-                    />
-                    <div className="invalid-feedback text-start px-3">
-                      <h5>Invalid Phone Number.</h5>
-                    </div>
-                  </div>
-
-                  {/* <!-- Company Name --> */}
-                  <div className="mb-4">
-                    <label htmlFor="company_name" className="fs-5">
-                      Company Name:
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control mt-2 fs-4"
-                      id="company_name"
-                      name="company_name"
-                      required
-                    />
-                    <div className="invalid-feedback text-start px-3">
-                      <h5>Invalid Company Name.</h5>
-                    </div>
-                  </div>
-
-                  {/* <!-- Inquiry --> */}
-                  <div className="mb-4">
-                    <label htmlFor="inquiry" className="fs-5">
-                      Inquiry:
-                    </label>
-                    <textarea
-                      className="form-control mt-2 py-2 fs-4"
-                      id="inquiry"
-                      name="inquiry"
-                      rows={6}
-                      required
-                    ></textarea>
-                  </div>
-
-                  <button type="submit">Submit Message</button>
-                </form>
-              </div>
-            </div>
+            <ContactForm />
 
             {/* <!-- Map Column --> */}
             <div className="col-12 col-lg-6 scroll-section slide-in-right">
@@ -201,85 +112,9 @@ function Contact() {
                 ></iframe>
               </div>
             </div>
+            
           </div>
         </section>
-
-        {/* <!-- Sending Modal --> */}
-        <div
-          className="modal fade"
-          id="sendingModal"
-          data-bs-backdrop="static"
-          data-bs-keyboard="false"
-          tabIndex={-1}
-          aria-labelledby="sendingModalLabel"
-          aria-hidden="true"
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content">
-              <div className="modal-body text-center">
-                <p className="lead">Email is being sent...</p>
-                <div className="spinner-border" role="status">
-                  <span className="visually-hidden">Loading...</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* <!-- Error Modal --> */}
-        <div
-          className="modal fade"
-          id="errorModal"
-          data-bs-backdrop="static"
-          data-bs-keyboard="false"
-          tabIndex={-1}
-          aria-labelledby="errorModalLabel"
-          aria-hidden="true"
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content p-4">
-              <div className="modal-body">
-                <img
-                  src="../assets/images/icons/warning.png"
-                  width="100"
-                  alt="Warning"
-                />
-                <hr />
-                <p className="lead">
-                  Error sending message. Please try again later.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* <!-- Successful Modal --> */}
-        <div
-          className="modal fade"
-          id="successfulModal"
-          data-bs-backdrop="static"
-          data-bs-keyboard="false"
-          tabIndex={-1}
-          aria-labelledby="successfulModalLabel"
-          aria-hidden="true"
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content p-4">
-              <div className="modal-body d-flex flex-column align-items-center justify-content-center">
-                <img
-                  src="../assets/images/icons/successful.png"
-                  width="100"
-                  alt="Success"
-                />
-                <hr />
-                <p className="lead">
-                  Your message has been sent successfully. We will get back to
-                  you as soon as possible.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
       </main>
       {/* Footer */}
       <Footer />

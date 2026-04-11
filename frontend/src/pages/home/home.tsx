@@ -5,7 +5,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "bootstrap/";
 import styles from "./home.module.scss";
-import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
+import useScrollAnimation from "../../../hooks/useScrollAnimation";
 
 function Home() {
   useEffect(() => {

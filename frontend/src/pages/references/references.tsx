@@ -3,7 +3,7 @@ import NavBarDark from "../../components/navbarDark/navbarDark";
 import Footer from "../../components/footer/footer";
 import "bootstrap";
 import styles from "./references.module.scss";
-import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
+import useScrollAnimation from "../../../hooks/useScrollAnimation";
 
 // Reference data array - easy to add more items
 const referenceData = [

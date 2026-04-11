@@ -4,7 +4,7 @@ import Footer from "../../components/footer/footer";
 import NewsItem from "../../components/newsItem/newsItem";
 import "bootstrap";
 import styles from "./news.module.scss";
-import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
+import useScrollAnimation from "../../../hooks/useScrollAnimation";
 
 const newsData = [
   {

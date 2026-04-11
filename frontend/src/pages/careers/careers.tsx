@@ -3,12 +3,9 @@ import NavBarDark from "../../components/navbarDark/navbarDark";
 import Footer from "../../components/footer/footer";
 import "bootstrap";
 import styles from "./careers.module.scss";
-import useScrollAnimation from "../../../frontend/hooks/useScrollAnimation";
+import useScrollAnimation from "../../../hooks/useScrollAnimation";
 import JobAccordin from "../../components/jobAccordin/jobAccordin";
 import CareerForm from "../../components/forms/careerForm";
-import Sending from "../../components/modals/sending";
-import Error from "../../components/modals/error";
-import Success from "../../components/modals/success";  
 
 function Career() {
 
@@ -40,15 +37,6 @@ function Career() {
             <CareerForm />
           </div>
         </section>
-
-        {/* Sending Modal */}
-        <Sending/>
-
-        {/* Error Modal */}
-        <Error/>
-
-        {/* Successful Modal */}
-        <Success/>
 
       </main>
       <Footer />

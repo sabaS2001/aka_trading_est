@@ -1,7 +1,7 @@
 import "bootstrap";
 import styles from "./jobAccordin.module.scss";
 import { useState } from "react";
-import { jobData } from "../../../frontend/data/jobData";
+import { jobData } from "../../../data/jobData";
 
 function JobAccordin() {
   // Track which accordion item is open, null means all closed

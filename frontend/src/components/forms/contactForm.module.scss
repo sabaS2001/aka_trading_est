@@ -1,0 +1,59 @@
+@use "../../style/variables.scss"as *;
+@use "../../style/global.scss"as *;
+
+
+
+.form {
+    padding: 5px;
+    color: #153A69;
+
+    h2 {
+        font-family: 'Merriweather_Medium';
+        margin-bottom: 5%;
+        color: #153A69;
+        border-bottom: #153A69 2px solid;
+        width: fit-content;
+    }
+
+    label {
+        font-family: 'Merriweather_Regular';
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: large !important;
+        border: 1px solid #153A69 !important;
+    }
+
+    select {
+        color: #153A69;
+    }
+
+    button {
+        width: 250px;
+        padding: 5px;
+        color: white;
+        padding-block: 10px;
+        font-size: 18px;
+        font-family: 'Merriweather_Medium';
+        background-color: #153A69;
+        border: 1px solid #153A69;
+        border-radius: 10px;
+
+        &:hover {
+            background-color: white;
+            color: #153A69;
+            transition: background-color 0.1s ease-in-out,
+                color 0.3s ease-in-out;
+        }
+
+        &:active {
+            border: #153A69 2px solid;
+            background-color: white;
+            color: #153A69;
+            transition: background-color 0.1s ease-in-out,
+                color 0.3s ease-in-out;
+        }
+    }
+}
