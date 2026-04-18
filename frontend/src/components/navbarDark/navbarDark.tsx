@@ -11,7 +11,7 @@ function NavBarDark() {
       <div className="container">
         <NavLink className="navbar-brand" to="/">
           <img
-            src={"../assets/images/logos/akalogo2.png"}
+            src={"/assets/images/logos/akalogo2.png"}
             id="logo"
             alt="AKA Company Logo"
           />

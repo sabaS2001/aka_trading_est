@@ -1,9 +1,38 @@
 @use "../../style/variables.scss"as *;
 @use "../../style/global.scss"as *;
 
+
+
+
+
+#banner {
+    position: relative;
+    background-image: url("../assets/images/others/aboutImage.svg");
+    width: 100%;
+    height: 60vh;
+    object-fit: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .text {
+        h1 {
+            font-family: "Merriweather_Medium" !important;
+            font-size: 65px !important;
+        }
+
+        h2 {
+            font-family: "Merriweather_Regular" !important;
+            font-size: xx-large !important;
+        }
+    }
+}
 .products_page {
     width: 100%;
-    max-width: 100%;
+    max-width: 100vw !important; // ✅ Prevent horizontal overflow
+    min-height: 100vh; // ✅ Always fills screen
+    margin: 0 auto; // ✅ Fixed invalid shorthand
+    padding-top: 100px;
     margin: auto 0;
     padding-top: 300px;
     padding-left: 0;
@@ -27,6 +56,7 @@
 .products_row {
     align-items: flex-start;
 }
+
 .category_title {
     font-family: "Merriweather_Medium" !important;
     color: #153A69;

@@ -40,28 +40,7 @@ const newsData = [
     imageAlt: "Amman Event AKA Trading Est - Koronospan 2023",
     imageLeft: false,
   },
-  {
-    id: 4,
-    date_num: "11",
-    date_year: "SEPT 2023",
-    title: "Amman Event AKA Trading Est - Koronospan 2023",
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-    imageSrc: "../assets/images/news/thirdNews.png",
-    imageAlt: "Amman Event AKA Trading Est - Koronospan 2023",
-    imageLeft: false,
-  },
-  {
-    id: 5,
-    date_num: "11",
-    date_year: "SEPT 2023",
-    title: "Amman Event AKA Trading Est - Koronospan 2023",
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-    imageSrc: "../assets/images/news/thirdNews.png",
-    imageAlt: "Amman Event AKA Trading Est - Koronospan 2023",
-    imageLeft: false,
-  },
+  
   // Add more news items here and pagination will automatically update
 ];
 

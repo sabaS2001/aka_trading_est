@@ -71,7 +71,7 @@ export const productData: Category[] = [
             id: 1,
             title: "HPL Cladding 1",
             slug: "hpl-cladding-1",
-            image: "../assets/images/products/cladding1.jpg",
+            image: "../assets/images/products/test.jpg",
             description:
               "High Pressure Laminate (HPL) cladding is a durable and versatile exterior cladding solution. It offers excellent resistance to weathering, UV radiation, and impact, making it ideal for both residential and commercial buildings.",
             instructions:
@@ -93,7 +93,7 @@ export const productData: Category[] = [
               {
                 id: 2,
                 title: "HPL Cladding 2",
-                image: "../assets/images/products/cladding2.jpg",
+                image: "../assets/images/products/test.jpg",
                 slug: "hpl-cladding-2",
                 categorySlug: "cladding",
                 subcategorySlug: "hpl-cladding",
@@ -101,23 +101,23 @@ export const productData: Category[] = [
               {
                 id: 3,
                 title: "HPL Cladding 3",
-                image: "../assets/images/products/cladding3.jpg",
+                image: "../assets/images/products/test.jpg",
                 slug: "hpl-cladding-3",
                 categorySlug: "cladding",
                 subcategorySlug: "hpl-cladding",
               },
             ],
             extraImages: [
-              { id: 1, image: "../assets/images/products/cladding1-extra1.jpg", alt: "HPL Cladding Detail 1" },
-              { id: 2, image: "../assets/images/products/cladding1-extra2.jpg", alt: "HPL Cladding Detail 2" },
-              { id: 3, image: "../assets/images/products/cladding1-extra3.jpg", alt: "HPL Cladding Detail 3" },
+              { id: 1, image: "../assets/images/products/test.jpg", alt: "HPL Cladding Detail 1" },
+              { id: 2, image: "../assets/images/products/test.jpg", alt: "HPL Cladding Detail 2" },
+              { id: 3, image: "../assets/images/products/test.jpg", alt: "HPL Cladding Detail 3" },
             ],
           },
           {
             id: 2,
             title: "HPL Cladding 2",
             slug: "hpl-cladding-2",
-            image: "../assets/images/products/cladding2.jpg",
+            image: "../assets/images/products/test.jpg",
             description: "Premium HPL cladding solution with enhanced durability.",
             instructions: "Follow standard HPL installation procedures.",
             applications: "Exterior wall cladding and facade systems.",
@@ -139,7 +139,7 @@ export const productData: Category[] = [
             id: 1,
             title: "Aluminum Cladding 1",
             slug: "aluminum-cladding-1",
-            image: "../assets/images/products/cladding1.jpg",
+            image: "../assets/images/products/test.jpg",
             description: "High quality aluminum cladding for modern buildings.",
             instructions: "Follow aluminum installation guidelines.",
             applications: "Exterior facades and architectural features.",
@@ -152,12 +152,11 @@ export const productData: Category[] = [
           // Add more products...
         ],
       },
-      
     ],
   },
   {
     id: 2,
-    category: "Silicone",
+    category: "Construction Materials",
     slug: "silicone",
     subcategories: [
       {
@@ -169,7 +168,7 @@ export const productData: Category[] = [
             id: 1,
             title: "Structural Silicone 1",
             slug: "structural-silicone-1",
-            image: "../assets/images/products/silicone1.jpg",
+            image: "../assets/images/products/test.jpg",
             description: "High performance structural silicone sealant.",
             instructions: "Clean surfaces thoroughly before application.",
             applications: "Structural glazing and curtain wall systems.",
@@ -179,11 +178,11 @@ export const productData: Category[] = [
               { name: "Warranty Certificate", file: "../assets/pdfs/silicone-warranty.pdf" },
             ],
           },
-            {
-            id: 1,
-            title: "Structural Silicone 1",
-            slug: "structural-silicone-1",
-            image: "../assets/images/products/silicone1.jpg",
+          {
+            id: 2,
+            title: "Structural Silicone 2",
+            slug: "structural-silicone-2",
+            image: "../assets/images/products/test.jpg",
             description: "High performance structural silicone sealant.",
             instructions: "Clean surfaces thoroughly before application.",
             applications: "Structural glazing and curtain wall systems.",
@@ -193,11 +192,11 @@ export const productData: Category[] = [
               { name: "Warranty Certificate", file: "../assets/pdfs/silicone-warranty.pdf" },
             ],
           },
-            {
-            id: 1,
-            title: "Structural Silicone 1",
-            slug: "structural-silicone-1",
-            image: "../assets/images/products/silicone1.jpg",
+          {
+            id: 3,
+            title: "Structural Silicone 3",
+            slug: "structural-silicone-3",
+            image: "../assets/images/products/test.jpg",
             description: "High performance structural silicone sealant.",
             instructions: "Clean surfaces thoroughly before application.",
             applications: "Structural glazing and curtain wall systems.",
@@ -207,11 +206,11 @@ export const productData: Category[] = [
               { name: "Warranty Certificate", file: "../assets/pdfs/silicone-warranty.pdf" },
             ],
           },
-            {
-            id: 1,
-            title: "Structural Silicone 1",
-            slug: "structural-silicone-1",
-            image: "../assets/images/products/silicone1.jpg",
+          {
+            id: 4,
+            title: "Structural Silicone 4",
+            slug: "structural-silicone-4",
+            image: "../assets/images/products/test.jpg",
             description: "High performance structural silicone sealant.",
             instructions: "Clean surfaces thoroughly before application.",
             applications: "Structural glazing and curtain wall systems.",
@@ -221,11 +220,11 @@ export const productData: Category[] = [
               { name: "Warranty Certificate", file: "../assets/pdfs/silicone-warranty.pdf" },
             ],
           },
-            {
-            id: 1,
-            title: "Structural Silicone 1",
-            slug: "structural-silicone-1",
-            image: "../assets/images/products/silicone1.jpg",
+          {
+            id: 5,
+            title: "Structural Silicone 5",
+            slug: "structural-silicone-5",
+            image: "../assets/images/products/test.jpg",
             description: "High performance structural silicone sealant.",
             instructions: "Clean surfaces thoroughly before application.",
             applications: "Structural glazing and curtain wall systems.",
@@ -235,11 +234,11 @@ export const productData: Category[] = [
               { name: "Warranty Certificate", file: "../assets/pdfs/silicone-warranty.pdf" },
             ],
           },
-            {
-            id: 1,
-            title: "Structural Silicone 1",
-            slug: "structural-silicone-1",
-            image: "../assets/images/products/silicone1.jpg",
+          {
+            id: 6,
+            title: "Structural Silicone 6",
+            slug: "structural-silicone-6",
+            image: "../assets/images/products/test.jpg",
             description: "High performance structural silicone sealant.",
             instructions: "Clean surfaces thoroughly before application.",
             applications: "Structural glazing and curtain wall systems.",
@@ -268,7 +267,7 @@ export const productData: Category[] = [
             id: 1,
             title: "Hardwood 1",
             slug: "hardwood-1",
-            image: "../assets/images/products/wood1.jpg",
+            image: "../assets/images/products/test.jpg",
             description: "Premium hardwood for interior and exterior use.",
             instructions: "Store in dry conditions before installation.",
             applications: "Flooring, wall paneling, and furniture.",
@@ -284,4 +283,3 @@ export const productData: Category[] = [
     ],
   },
 ];
-

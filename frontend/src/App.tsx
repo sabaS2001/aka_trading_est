@@ -19,12 +19,11 @@ function App() {
         <Route path="/career" element={<Careers />} />
         <Route path="/contact" element={<Contact />} />
 
-        {/* ✅ Products routes - most specific last, no duplicates */}
         <Route path="/products" element={<Products />} />
         <Route path="/products/:category" element={<Products />} />
         <Route path="/products/:category/:subcategory" element={<Products />} />
         <Route
-          path="/products/:category/:subcategory/:product"
+          path="/products/product-info"
           element={<ProductDetail />}
         />
       </Routes>
