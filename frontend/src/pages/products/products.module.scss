@@ -157,6 +157,72 @@
     }
 }
 
+// ------------------------- Accordin -------------------------
+.accordion_column {
+    padding-right: 2%;
+    // Fixed width so it never shifts
+    flex: 0 0 280px;
+    max-width: 280px;
+    min-width: 280px;
+    border-right: #153A69 1px solid;
+
+    :global(.accordion-item) {
+        border: none;
+        border-bottom: 1px solid rgba(21, 58, 105, 0.2);
+    }
+
+    :global(.accordion-button) {
+        font-family: "Merriweather_Medium" !important;
+        font-size: large !important;
+        color: #153A69 !important;
+        background-color: white !important;
+        box-shadow: none !important;
+
+        &::after {
+            filter: invert(20%) sepia(80%) saturate(500%) hue-rotate(190deg);
+        }
+    }
+
+    :global(.accordion-button:not(.collapsed)) {
+        color: #153A69 !important;
+        background-color: white !important;
+        border-bottom: 2px solid #153A69 !important;
+    }
+}
+
+.accordion_body {
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+.subcategory_item {
+    padding: 10px 8px;
+    color: #153A69;
+    font-size: medium;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(21, 58, 105, 0.1);
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+        font-family: "Merriweather_Medium" !important;
+        padding-left: 15px;
+        background-color: rgba(21, 58, 105, 0.05);
+    }
+
+    &.active {
+        font-family: "Merriweather_Medium" !important;
+        padding-left: 15px;
+        background-color: rgba(21, 58, 105, 0.1);
+        border-left: 3px solid #153A69;
+    }
+}
+
+
+// ------------------------- Responsive Media Query -------------------------
+
 @media (max-width: 768px) {
     .accordion_column {
         margin-bottom: 30px;
@@ -166,3 +232,4 @@
         height: 220px;
     }
 }
+

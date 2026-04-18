@@ -25,10 +25,9 @@ function Contact() {
           className={`container my-3 scroll-section ${styles.container_blue}`}
         >
           <div className="d-flex flex-column py-3 align-items-center justify-content-center">
-            <h1>Partner With Us!</h1>
+            <h1>Get In Touch With Us!</h1>
             <p>
-              Crafting excellence: Your trusted source for construction
-              materials and wood products.
+             Have a question? Don't hesitate to contact us — we're always happy to help!
             </p>
           </div>
         </section>
@@ -48,7 +47,7 @@ function Contact() {
             <div className="col-12 col-md-4 mb-4 d-flex align-items-center">
               <div className={`${styles.icon} me-3`}>
                 <img
-                  src="../assets/images/icons/phone.svg"
+                  src="/assets/images/icons/phone.svg"
                   alt="Phone Icon"
                   width="80"
                 />
@@ -64,7 +63,7 @@ function Contact() {
             <div className="col-12 col-md-4 mb-4 d-flex align-items-center">
               <div className={`${styles.icon} me-3`}>
                 <img
-                  src="../assets/images/icons/mail.svg"
+                  src="/assets/images/icons/mail.svg"
                   alt="Mail Icon"
                   width="80"
                 />
@@ -78,7 +77,7 @@ function Contact() {
             <div className="col-12 col-md-4 mb-4 d-flex align-items-center">
               <div className={`${styles.icon} me-3`}>
                 <img
-                  src="../assets/images/icons/location.svg"
+                  src="/assets/images/icons/location.svg"
                   alt="Location Icon"
                   width="80"
                 />

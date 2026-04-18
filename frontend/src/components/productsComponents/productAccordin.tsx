@@ -1,5 +1,5 @@
 import "bootstrap";
-import styles from "./productAccordin.module.scss";
+import styles from "../../pages/products/products.module.scss";
 import type { Category, Subcategory } from "../../../data/productData";
 
 

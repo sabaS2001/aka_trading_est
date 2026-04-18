@@ -1,4 +1,3 @@
-// Job data array - easy to add more jobs
 const jobData = [
   {
     id: 1,

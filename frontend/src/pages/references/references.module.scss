@@ -13,16 +13,19 @@
 }
 
 .banner {
-    margin-bottom: 5%;
+    margin-bottom: 2%;
+    margin-inline: 5%;
     position: relative;
     background-color: white;
     filter: drop-shadow(0px 2px 0px #153A69);
+    width: -moz-fit-content;
     width: fit-content;
     height: 30vh;
     object-fit: cover;
     display: flex;
     justify-content: center;
     align-items: center;
+
 
     .text {
         h1 {
@@ -51,6 +54,7 @@
 
 .work {
     position: relative;
+    margin-inline: 5%;
 
     h2 {
         color: #153A69;

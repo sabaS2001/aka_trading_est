@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import NavBarDark from "../../components/navbarDark/navbarDark";
 import Footer from "../../components/footer/footer";
 import styles from "./productDetail.module.scss";

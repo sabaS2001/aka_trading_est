@@ -1,4 +1,3 @@
-// Type definitions
 export type PDF = {
   name: string;
   file: string;
@@ -30,12 +29,10 @@ export type Product = {
   title: string;
   slug: string;
   image: string;
-  // Required
   description: string;
   instructions: string;
   applications: string;
   pdfs: PDF[];
-  // Optional
   featuredProperties?: FeaturedProperty[];
   relatedProducts?: RelatedProduct[];
   extraImages?: ExtraImage[];
@@ -56,19 +53,19 @@ export type Category = {
 };
 
 // Product data
-export const productData: Category[] = [
+const productData: Category[] = [
   {
     id: 1,
-    category: "Cladding",
-    slug: "cladding",
+    category: "Construction Materials",
+    slug: "construction-materials",
     subcategories: [
       {
-        id: 1,
+        id: 1.1,
         name: "HPL Cladding",
         slug: "hpl-cladding",
         products: [
           {
-            id: 1,
+            id: 1.11,
             title: "HPL Cladding 1",
             slug: "hpl-cladding-1",
             image: "../assets/images/products/test.jpg",
@@ -91,7 +88,7 @@ export const productData: Category[] = [
             ],
             relatedProducts: [
               {
-                id: 2,
+                id: 1.12,
                 title: "HPL Cladding 2",
                 image: "../assets/images/products/test.jpg",
                 slug: "hpl-cladding-2",
@@ -99,7 +96,7 @@ export const productData: Category[] = [
                 subcategorySlug: "hpl-cladding",
               },
               {
-                id: 3,
+                id: 1.13,
                 title: "HPL Cladding 3",
                 image: "../assets/images/products/test.jpg",
                 slug: "hpl-cladding-3",
@@ -114,7 +111,7 @@ export const productData: Category[] = [
             ],
           },
           {
-            id: 2,
+            id: 1.12,
             title: "HPL Cladding 2",
             slug: "hpl-cladding-2",
             image: "../assets/images/products/test.jpg",
@@ -127,16 +124,15 @@ export const productData: Category[] = [
               { name: "Warranty Certificate", file: "../assets/pdfs/hpl2-warranty.pdf" },
             ],
           },
-          // Add more products...
         ],
       },
       {
-        id: 2,
+        id: 1.2,
         name: "Aluminum Cladding",
         slug: "aluminum-cladding",
         products: [
           {
-            id: 1,
+            id: 1.21,
             title: "Aluminum Cladding 1",
             slug: "aluminum-cladding-1",
             image: "../assets/images/products/test.jpg",
@@ -156,16 +152,16 @@ export const productData: Category[] = [
   },
   {
     id: 2,
-    category: "Construction Materials",
-    slug: "silicone",
+    category: "Wood Industry Suppliers",
+    slug: "wood-industry-suppliers",
     subcategories: [
       {
-        id: 1,
+        id: 2.1,
         name: "Structural Silicone",
         slug: "structural-silicone",
         products: [
           {
-            id: 1,
+            id: 2.11,
             title: "Structural Silicone 1",
             slug: "structural-silicone-1",
             image: "../assets/images/products/test.jpg",
@@ -179,7 +175,7 @@ export const productData: Category[] = [
             ],
           },
           {
-            id: 2,
+            id: 2.12,
             title: "Structural Silicone 2",
             slug: "structural-silicone-2",
             image: "../assets/images/products/test.jpg",
@@ -193,7 +189,7 @@ export const productData: Category[] = [
             ],
           },
           {
-            id: 3,
+            id: 2.13,
             title: "Structural Silicone 3",
             slug: "structural-silicone-3",
             image: "../assets/images/products/test.jpg",
@@ -207,7 +203,7 @@ export const productData: Category[] = [
             ],
           },
           {
-            id: 4,
+            id: 2.14,
             title: "Structural Silicone 4",
             slug: "structural-silicone-4",
             image: "../assets/images/products/test.jpg",
@@ -221,7 +217,7 @@ export const productData: Category[] = [
             ],
           },
           {
-            id: 5,
+            id: 2.15,
             title: "Structural Silicone 5",
             slug: "structural-silicone-5",
             image: "../assets/images/products/test.jpg",
@@ -235,7 +231,7 @@ export const productData: Category[] = [
             ],
           },
           {
-            id: 6,
+            id: 2.16,
             title: "Structural Silicone 6",
             slug: "structural-silicone-6",
             image: "../assets/images/products/test.jpg",
@@ -255,16 +251,16 @@ export const productData: Category[] = [
   },
   {
     id: 3,
-    category: "Wood",
-    slug: "wood",
+    category: "Building Cladding Materials",
+    slug: "building-cladding-materials",
     subcategories: [
       {
-        id: 1,
+        id: 3.1,
         name: "Hardwood",
         slug: "hardwood",
         products: [
           {
-            id: 1,
+            id: 3.11,
             title: "Hardwood 1",
             slug: "hardwood-1",
             image: "../assets/images/products/test.jpg",
@@ -283,3 +279,5 @@ export const productData: Category[] = [
     ],
   },
 ];
+
+export { productData };

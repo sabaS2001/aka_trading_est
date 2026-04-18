@@ -40,7 +40,7 @@ function About() {
               className="featurette-image img-fluid mx-auto"
               data-src="holder.js/500x500/auto"
               alt="500x500"
-              src={"../assets/images/team/firstPhoto.png"}
+              src={"/assets/images/team/firstPhoto.png"}
               data-holder-rendered="true"
               style={{ width: '600px', height: '700px' }}
             />
@@ -104,7 +104,7 @@ function About() {
               className="featurette-image img-fluid mx-auto"
               data-src="holder.js/500x500/auto"
               alt="500x500"
-              src={"../assets/images/others/akaBuilding.jpg"}
+              src={"/assets/images/others/akaBuilding.jpg"}
               data-holder-rendered="true"
               style={{ width: '500px', height: '500px' }}
             />
@@ -132,7 +132,7 @@ function About() {
             <div className="col-lg-4 d-flex flex-column align-items-center">
               <img
                 className="mb-4"
-                src={"../assets/images/icons/ConstructionMaterial.png"}
+                src={"/assets/images/icons/ConstructionMaterial.png"}
                 alt="Construction Material"
                 width="200"
                 height="200"
@@ -153,7 +153,7 @@ function About() {
             <div className="col-lg-4 d-flex flex-column align-items-center">
               <img
                 className="mb-4"
-                src={"../assets/images/icons/WoodIndustry.png"}
+                src={"/assets/images/icons/WoodIndustry.png"}
                 alt="Wood Industry"
                 width="200"
                 height="200"
@@ -174,7 +174,7 @@ function About() {
             <div className="col-lg-4 d-flex flex-column align-items-center">
               <img
                 className="mb-4"
-                src={"../assets/images/icons/BuildingCladding.png"}
+                src={"/assets/images/icons/BuildingCladding.png"}
                 alt="Building Cladding"
                 width="200"
                 height="200"
