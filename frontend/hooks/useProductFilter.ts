@@ -1,8 +1,8 @@
 // Handles ALL the category/subcategory finding logic
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { productData } from "../data/productData";
-import type { Category, Subcategory, Product } from "../data/productData";
+import { productData } from "../types/productData";
+import type { Category, Subcategory, Product } from "../types/productData";
 
 export function useProductFilter() {
   const { category, subcategory } = useParams();

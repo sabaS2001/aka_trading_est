@@ -20,12 +20,9 @@ function App() {
         <Route path="/contact" element={<Contact />} />
 
         <Route path="/products" element={<Products />} />
-        <Route path="/products/:category" element={<Products />} />
-        <Route path="/products/:category/:subcategory" element={<Products />} />
-        <Route
-          path="/products/product-info"
-          element={<ProductDetail />}
-        />
+        <Route path="/products/:categorySlug" element={<Products />} />
+        <Route path="/products/:categorySlug/:subcategorySlug" element={<Products />} />
+        <Route path="/products/:categorySlug/:subcategorySlug/:productSlug" element={<ProductDetail />} />
       </Routes>
     </BrowserRouter>
   );

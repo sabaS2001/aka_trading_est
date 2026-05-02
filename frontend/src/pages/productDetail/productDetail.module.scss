@@ -1,20 +1,21 @@
-@use "../../style/global.scss" as *;
-@use "../../style/variables.scss" as *;
+@use "../../style/global.scss"as *;
+@use "../../style/variables.scss"as *;
 @use "sass:color";
 
+// ─── Page Layout ──────────────────────────────────────────────
 .product_detail_page {
     width: 100vw;
-    max-width: 100vw !important; // ✅ Prevent horizontal overflow
-    min-height: 100vh; // ✅ Always fills screen
+    max-width: 100vw !important;
+    min-height: 100vh;
     margin: 0;
-    padding-top: 150px;
+    padding-top: 10%;
     padding-left: 0;
     padding-right: 0;
     box-sizing: border-box;
     overflow-x: hidden;
 }
 
-// Breadcrumb
+// ─── Breadcrumb ───────────────────────────────────────────────
 .breadcrumb_nav {
     padding-inline: 5%;
     padding-block: 1%;
@@ -47,12 +48,12 @@
     }
 }
 
-// Main Section
+// ─── Main Section ─────────────────────────────────────────────
 .product_detail_section {
     padding-inline: 5%;
 }
 
-// Left Column
+// ─── Left Column ──────────────────────────────────────────────
 .info_column {
     padding-right: 5%;
 }
@@ -67,13 +68,13 @@
     width: fit-content;
 }
 
-.divider {
-    border-color: #153A69;
-    opacity: 0.3;
+.product_subtitle {
+    color: rgba(21, 58, 105, 0.7);
+    font-size: medium;
     margin-bottom: 1.5rem;
 }
 
-// Tabs
+// ─── Tabs ─────────────────────────────────────────────────────
 .tabs {
     display: flex;
     flex-direction: row;
@@ -93,27 +94,34 @@
     border-bottom: 2px solid transparent;
     margin-bottom: -2px;
     transition: all 0.2s ease-in-out;
+    font-family: "Merriweather_Medium" !important;
 
     &:hover {
         font-family: "Merriweather_Medium" !important;
         border-bottom: 2px solid #153A69;
+        font-size: medium;
     }
 }
 
 .active_tab {
-    font-family: "Merriweather_Medium" !important;
+    background-color: #153A69;
+    color: white;
+    font-family: "Merriweather_Bold" !important;
+    border-radius: 20px 20px 0px 0px;
     border-bottom: 2px solid #153A69 !important;
 }
 
 .tab_content {
     min-height: 100px;
     color: #153A69;
-    font-size: medium;
-    line-height: 1.8;
+    font-size: large;
+    font-family: "Merriweather_Regular" !important;
+    line-height: 1.1;
     margin-bottom: 2rem;
+    text-align: start;
 }
 
-// Featured Properties
+// ─── Featured Properties ──────────────────────────────────────
 .featured_properties {
     margin-bottom: 2rem;
 
@@ -141,7 +149,10 @@
 }
 
 .property_icon {
-    font-size: 1.5rem;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .property_label {
@@ -157,51 +168,7 @@
     font-size: medium;
 }
 
-// PDFs
-.pdfs {
-    margin-bottom: 2rem;
-
-    h4 {
-        font-family: "Merriweather_Medium" !important;
-        color: #153A69;
-        margin-bottom: 1rem;
-    }
-}
-
-.pdf_list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.pdf_item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    border: 1px solid rgba(21, 58, 105, 0.2);
-    border-radius: 8px;
-    color: #153A69;
-    text-decoration: none;
-    transition: all 0.2s ease-in-out;
-
-    &:hover {
-        background-color: #153A69;
-        color: white;
-        border-color: #153A69;
-    }
-}
-
-.pdf_icon {
-    font-size: 1.2rem;
-}
-
-.pdf_download {
-    margin-left: auto;
-    font-size: 1.2rem;
-}
-
-// Contact Button
+// ─── Contact Button ───────────────────────────────────────────
 .contact_button {
     margin-top: 2rem;
 }
@@ -223,12 +190,13 @@
     }
 }
 
-// Right Column
+// ─── Right Column ─────────────────────────────────────────────
 .image_column {
     padding-left: 2%;
 }
 
 .main_image_container {
+    position: relative;
     width: 100%;
     height: 450px;
     border-radius: 10px;
@@ -236,27 +204,47 @@
     margin-bottom: 1rem;
 }
 
+.main_image_label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 10;
+    background: rgba(21, 58, 105, 0.5);
+    color: white;
+    font-size: x-large;
+    font-family: "Merriweather_Regular" !important;
+    padding: 4px 12px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+}
+
 .main_image {
+    position: absolute; // 👈 make image sit inside container
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 10px;
     transition: transform 0.4s ease-in-out;
+    z-index: 1; // 👈 below the label
 
     &:hover {
         transform: scale(1.02);
     }
 }
 
-// Extra Images Thumbnails
-.extra_images {
+// ─── Thumbnails ───────────────────────────────────────────────
+.thumbnail_row {
     display: flex;
     flex-direction: row;
     gap: 10px;
     flex-wrap: wrap;
+    margin-top: 1rem;
 }
 
 .thumbnail {
+    position: relative; // 👈 add this so label positions inside it
     width: 80px;
     height: 80px;
     border-radius: 8px;
@@ -264,6 +252,7 @@
     cursor: pointer;
     border: 2px solid transparent;
     transition: all 0.2s ease-in-out;
+    flex-shrink: 0;
 
     img {
         width: 100%;
@@ -276,81 +265,68 @@
     }
 }
 
-.active_thumbnail {
-    border-color: #153A69 !important;
-}
-
-// Related Products
-.related_products {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 2px solid rgba(21, 58, 105, 0.2);
-
-    h4 {
-        font-family: "Merriweather_Medium" !important;
-        color: #153A69;
-    }
-}
-
-.related_card {
-    text-decoration: none;
-    display: block;
-}
-
-.related_image_container {
-    position: relative;
-    height: 180px;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 8px;
-}
-
-.related_image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease-in-out;
-
-    .related_card:hover & {
-        transform: scale(1.05);
-    }
-}
-
-.related_overlay {
+.thumbnail_label {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(
-        to top,
-        rgba(21, 58, 105, 0.9),
-        rgba(21, 58, 105, 0)
-    );
-    padding: 15px;
-    display: flex;
-    align-items: flex-end;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.4s ease-in-out;
-
-    span {
-        color: white;
-        font-size: small;
-    }
-
-    .related_card:hover & {
-        opacity: 1;
-    }
+    background: rgba(21, 58, 105, 0.75);
+    color: white;
+    font-size: 9px;
+    text-align: center;
+    padding: 2px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.related_title {
-    color: #153A69;
-    font-size: small;
+.active_thumbnail {
+    border-color: #153A69 !important;
+}
+
+// ─── Decors ───────────────────────────────────────────────────
+.decors_section {
+    margin-top: 2rem;
+}
+
+.decors_title {
     font-family: "Merriweather_Medium" !important;
-    margin: 0;
+    color: #153A69;
+    margin-bottom: 1rem;
 }
 
-// Responsive
+.decor_preview_container {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(21, 58, 105, 0.2);
+}
+
+.decor_preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ─── Responsive ───────────────────────────────────────────────
 @media (max-width: 768px) {
     .info_column {
         padding-right: 0;
@@ -361,6 +337,7 @@
         padding-left: 0;
     }
 
+
     .main_image_container {
         height: 300px;
     }
@@ -368,4 +345,44 @@
     .tabs {
         flex-wrap: wrap;
     }
+}
+
+// ─── Combined Media Row ───────────────────────────────────────
+.media_row {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    align-items: flex-start;
+}
+
+.media_group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.media_label {
+    font-size: small;
+    color: rgba(21, 58, 105, 0.6);
+    margin: 0;
+    font-family: "Merriweather_Medium" !important;
+}
+
+.media_divider {
+    width: 1px;
+    background-color: rgba(21, 58, 105, 0.2);
+    align-self: stretch;
+}
+
+// ─── Title Row ────────────────────────────────────────────────
+.title_row {
+    margin-bottom: 2rem;
+}
+
+// ─── Bottom Row ───────────────────────────────────────────────
+.bottom_row {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(21, 58, 105, 0.15);
 }

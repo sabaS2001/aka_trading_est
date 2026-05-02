@@ -1,20 +1,21 @@
 import "bootstrap";
 import styles from "../../pages/products/products.module.scss";
-import type { Category, Subcategory } from "../../../data/productData";
-
+import type { Category, Subcategory } from "../../../types/productData";
 
 interface ProductAccordionProps {
-  productData: Category[];
-  openCategory: number | null;
-  selectedCategory: Category;
-  selectedSubcategory: Subcategory | null;
-  onCategoryClick: (category: Category) => void;
-  onSubcategoryClick: (category: Category, subcategory: Subcategory) => void;
-  onShowAll: (category: Category) => void;
+  categories: Category[];
+  subcategories: Subcategory[];
+  openCategory: string | null;
+  selectedCategory: string | null;
+  selectedSubcategory: string | null;
+  onCategoryClick: (categorySlug: string) => void;
+  onSubcategoryClick: (subcategorySlug: string) => void;
+  onShowAll: () => void;
 }
 
 function ProductAccordion({
-  productData,
+  categories,
+  subcategories,
   openCategory,
   selectedCategory,
   selectedSubcategory,
@@ -25,65 +26,82 @@ function ProductAccordion({
   return (
     <div className={`col-12 col-lg-3 ${styles.accordion_column}`}>
       <div className="accordion">
-        {productData.map((category) => (
-          <div className="accordion-item" key={category.id}>
 
-            {/* Category Header */}
-            <h2 className="accordion-header">
-              <button
-                className={`accordion-button ${
-                  openCategory === category.id ? "" : "collapsed"
-                }`}
-                type="button"
-                onClick={() => onCategoryClick(category)}
-                aria-expanded={openCategory === category.id}
-              >
-                {category.category}
-              </button>
-            </h2>
+        {/* Show All — top level */}
+        <div className={styles.show_all_item}>
+          <button
+            className={`${styles.show_all_btn} ${!selectedCategory ? styles.active : ""}`}
+            onClick={onShowAll}
+          >
+            All Products
+          </button>
+        </div>
 
-            {/* Subcategories */}
-            {openCategory === category.id && (
-              <div className="accordion-collapse">
-                <div className={`accordion-body ${styles.accordion_body}`}>
-                  <ul>
+        {categories.map((category) => {
+          // Get subcategories that belong to this category
+          const categorySubs = subcategories.filter(
+            (s) => s.categorySlug === category.slug
+          );
 
-                    {/* Show All option */}
-                    <li
-                      className={`${styles.subcategory_item} ${
-                        selectedCategory.id === category.id &&
-                        !selectedSubcategory
-                          ? styles.active
-                          : ""
-                      }`}
-                      onClick={() => onShowAll(category)}
-                    >
-                      All {category.category}
-                    </li>
+          const isOpen = openCategory === category.slug;
 
-                    {/* Subcategories */}
-                    {category.subcategories.map((subcategory) => (
+          return (
+            <div className="accordion-item" key={category.slug}>
+
+              {/* Category Header */}
+              <h2 className="accordion-header">
+                <button
+                  className={`accordion-button ${isOpen ? "" : "collapsed"}`}
+                  type="button"
+                  onClick={() => onCategoryClick(category.slug)}
+                  aria-expanded={isOpen}
+                >
+                  {category.name}
+                </button>
+              </h2>
+
+              {/* Subcategories */}
+              {isOpen && (
+                <div className="accordion-collapse">
+                  <div className={`accordion-body ${styles.accordion_body}`}>
+                    <ul>
+
+                      {/* All [Category] option */}
                       <li
-                        key={subcategory.id}
                         className={`${styles.subcategory_item} ${
-                          selectedSubcategory?.id === subcategory.id &&
-                          selectedCategory.id === category.id
+                          selectedCategory === category.slug && !selectedSubcategory
                             ? styles.active
                             : ""
                         }`}
-                        onClick={() => onSubcategoryClick(category, subcategory)}
+                        onClick={() => onCategoryClick(category.slug)}
                       >
-                        {subcategory.name}
+                        All {category.name}
                       </li>
-                    ))}
 
-                  </ul>
+                      {/* Subcategory items */}
+                      {categorySubs.map((subcategory) => (
+                        <li
+                          key={subcategory.slug}
+                          className={`${styles.subcategory_item} ${
+                            selectedSubcategory === subcategory.slug
+                              ? styles.active
+                              : ""
+                          }`}
+                          onClick={() => onSubcategoryClick(subcategory.slug)}
+                        >
+                          {subcategory.name}
+                        </li>
+                      ))}
+
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-          </div>
-        ))}
+            </div>
+          );
+        })}
+
       </div>
     </div>
   );

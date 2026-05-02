@@ -1,4 +1,3 @@
-// Handles ONLY pagination UI
 import styles from "../../pages/products/products.module.scss";
 
 type Props = {
@@ -8,39 +7,46 @@ type Props = {
 };
 
 function ProductPagination({ currentPage, totalPages, onPageChange }: Props) {
-  if (totalPages <= 1) return null; // Don't show if only 1 page
+  if (totalPages <= 1) return null;
 
   return (
     <div className={`d-flex justify-content-center mt-5 ${styles.pagination}`}>
       <ul className="pagination pagination-md">
-        {/* Previous Button */}
+
+        {/* Previous */}
         <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-          <a className="page-link" href="#"
-            onClick={(e) => { e.preventDefault(); onPageChange(currentPage - 1); }}
+          <button
+            className="page-link"
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
           >
             &laquo;
-          </a>
+          </button>
         </li>
 
         {/* Page Numbers */}
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
           <li key={page} className={`page-item ${currentPage === page ? "active" : ""}`}>
-            <a className="page-link" href="#"
-              onClick={(e) => { e.preventDefault(); onPageChange(page); }}
+            <button
+              className="page-link"
+              onClick={() => onPageChange(page)}
             >
               {page}
-            </a>
+            </button>
           </li>
         ))}
 
-        {/* Next Button */}
+        {/* Next */}
         <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-          <a className="page-link" href="#"
-            onClick={(e) => { e.preventDefault(); onPageChange(currentPage + 1); }}
+          <button
+            className="page-link"
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
           >
             &raquo;
-          </a>
+          </button>
         </li>
+
       </ul>
     </div>
   );

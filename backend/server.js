@@ -2,6 +2,9 @@ const express = require('express');
 const nodemailer = require('nodemailer');
 const multer = require('multer');
 const cors = require('cors');
+const categoryRoutes = require('./routes/categories');       
+const subcategoryRoutes = require('./routes/subcategories'); 
+const productRoutes = require('./routes/products');
 require('dotenv').config();
 
 const app = express();
@@ -14,7 +17,12 @@ app.use(cors({
     'https://www.aka-trading.com',  // production
   ],
 }));
+
 app.use(express.json());
+app.use('/api/categories', categoryRoutes);         
+app.use('/api/subcategories', subcategoryRoutes);   
+app.use('/api/products', productRoutes);          
+
 
 // Multer - store in memory
 const upload = multer({

@@ -1,6 +1,6 @@
 // Handles ALL pagination logic
 import { useState, useEffect } from "react";
-import type { Product } from "../data/productData";
+import type { Product } from "../types/productData";
 
 const ITEMS_PER_PAGE = 9;
 
