@@ -2,7 +2,6 @@ import { Fragment, useEffect } from "react";
 import NavBarDark from "../../components/navbarDark/navbarDark";
 import Footer from "../../components/footer/footer";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
-import JobAccordin from "../../components/jobAccordin/jobAccordin";
 import CareerForm from "../../components/forms/careerForm";
 import "bootstrap";
 import styles from "./careers.module.scss";

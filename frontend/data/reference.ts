@@ -9,7 +9,7 @@ interface Reference {
 
 
 
-const referenceData = [
+const referenceData : Reference[]  = [
   {
     id: 1,
     imageSrc: "/assets/images/others/cladding.jpg",

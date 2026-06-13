@@ -8,22 +8,24 @@ const products = [
 
     // ── MDF
     {
-        slug: 'jowocoll-103-30',
-        title: 'Jowacoll 103.30',
-        image: 'https://images.jdmagicbox.com/quickquotes/images_main/jowacoll-110-40-2012092935-a0cnebza.jpg',
+        slug: 'silirub-s',
+        title: 'Silirub S',
+        image: "https://www.soudal.co.uk/sites/default/files/styles/product_image_700x525/public/soudal_api/image/12557/E0012557.jpg.webp?itok=3vYLbwgJ",
         thumbnails: [{
-                url: 'https://images.jdmagicbox.com/quickquotes/images_main/jowacoll-110-40-2012092935-a0cnebza.jpg',
-                label: 'Jowacoll 103.30',
-                type: 'image'
-            },
-        ],
-        description: 'Jowacoll® 103.30 is a high-performance PVAc adhesive designed for bonding hardwood, softwood, and wood-based materials exposed to demanding conditions. It offers excellent water and heat resistance, fast initial strength, and short processing times, making it ideal for efficient manufacturing. Suitable for furniture production, flat lamination, window frame components, and ship interior applications, it delivers reliable and durable bonding performance.',
-        applications: 'Furniture manufacturing, wood panel lamination, window frame production, ship interior finishing, and bonding of hardwood, softwood, and wood-based materials.',
-        categorySlug: 'wood-industry-suppliers',
-        categoryName: 'Wood Industry Suppliers',
-        subcategorySlug: 'wood-adhesives',
-        subcategoryName: 'Wood Adhesives',
+            url: 'https://www.soudal.co.uk/sites/default/files/styles/product_image_700x525/public/soudal_api/image/12557/E0012557.jpg.webp?itok=3vYLbwgJ',
+            label: 'Silirub S',
+            type: 'image'
+        }, ],
+        description: 'Silirub S is a high-quality, elastic, one-component silicone joint sealant. It is a general-purpose acetoxy sanitary silicone that offers excellent adhesion to many common construction materials, including glass, ceramic, porcelain, metals, and wood. The sealant is mould-resistant, UV-resistant, weather-resistant, and remains permanently elastic after curing, making it suitable for both interior and exterior applications. It is designed for sealing joints in bathrooms, kitchens, sanitary areas, glazing applications, and other areas exposed to moisture and temperature variations.',
+        applications: 'Silirub S is primarily used for sealing joints in sanitary areas such as bathrooms, kitchens, showers, baths, washbasins, and toilets. It is suitable for waterproof sealing around ceramic tiles, glass, glazed surfaces, and other non-porous materials. The sealant is also used in glazing and general construction applications where a flexible, durable, and weather-resistant seal is required. Thanks to its resistance to moisture, UV exposure, and temperature variations, it is suitable for both interior and exterior sealing applications.',
+        categorySlug: 'construction-materials',
+        categoryName: 'Construction Materials',
+        subcategorySlug: 'sealants',
+        subcategoryName: 'Sealants',
     },
+
+
+
 ];
 
 // ─── SEED FUNCTION ────────────────────────────────────────────

@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import 'bootstrap';
 import '../../pages/references/references.scss';
-import referenceData from '../../../frontend/data/references.json';
+import referenceData from '../../../data/reference';
 
 
 function ReferenceItem() {
