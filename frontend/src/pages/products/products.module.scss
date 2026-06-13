@@ -39,33 +39,45 @@
   min-width: 0;
 }
 
+// ─── Product Card Wrapper ─────────────────────────────────────
+.product_card_wrapper {
+  cursor: pointer;
+
+  &:hover .product_overlay {
+    opacity: 1;
+  }
+
+  &:hover .product_image {
+    transform: scale(1.05);
+  }
+
+  &:hover .product_overlay_title {
+    transform: translateY(0);
+  }
+
+  &:hover .product_link {
+    transform: translateY(0);
+  }
+
+  &:hover .product_static_footer {
+    opacity: 0;
+  }
+}
+
 // ─── Product Card ─────────────────────────────────────────────
 .product_card {
   position: relative;
   overflow: hidden;
   border-radius: 10px;
-  cursor: pointer;
   height: 280px;
-
-  &:hover .product_static_title {
-    opacity: 0;
-  }
-
-  &:hover .product_overlay {
-    opacity: 1;
-  }
 }
 
 .product_image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 10px;
   transition: transform 0.4s ease-in-out;
-
-  .product_card:hover & {
-    transform: scale(1.05);
-  }
 }
 
 .product_overlay {
@@ -95,10 +107,6 @@
   padding-inline: 1rem;
   transform: translateY(20px);
   transition: transform 0.4s ease-in-out;
-
-  .product_card:hover & {
-    transform: translateY(0);
-  }
 }
 
 .product_link {
@@ -126,22 +134,33 @@
       transform: translateX(5px);
     }
   }
+}
 
-  .product_card:hover & {
-    transform: translateY(0);
-  }
+// ─── Static Footer (title + arrow) ───────────────────────────
+.product_static_footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px 4px 4px;
+  text-decoration: none;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .product_static_title {
-  margin-top: 90%;  
-  padding: 10px 4px 4px 4px;
-  transition: opacity 0.3s ease-in-out;
+  color: #153a69;
+  font-size: 1.1rem;
+  font-family: "Merriweather_Medium" !important;
+  margin: 0;
+}
 
-  h5 {
-    color: #153a69;
-    font-size: 0.9rem;
-    font-family: "Merriweather_Medium" !important;
-    margin: 0;
+.product_static_arrow {
+  color: #153a69;
+  font-size: 2.0rem;
+  transition: transform 0.3s ease-in-out;
+
+  .product_static_footer:hover & {
+    transform: translateX(5px);
   }
 }
 

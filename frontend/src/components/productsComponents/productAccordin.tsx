@@ -21,24 +21,16 @@ function ProductAccordion({
   selectedSubcategory,
   onCategoryClick,
   onSubcategoryClick,
-  onShowAll,
 }: ProductAccordionProps) {
+
+  // Sort categories by order field
+  const sortedCategories = [...categories].sort((a, b) => a.id - b.id);
+
   return (
     <div className={`col-12 col-lg-3 ${styles.accordion_column}`}>
       <div className="accordion">
 
-        {/* Show All — top level */}
-        <div className={styles.show_all_item}>
-          <button
-            className={`${styles.show_all_btn} ${!selectedCategory ? styles.active : ""}`}
-            onClick={onShowAll}
-          >
-            All Products
-          </button>
-        </div>
-
-        {categories.map((category) => {
-          // Get subcategories that belong to this category
+        {sortedCategories.map((category) => {
           const categorySubs = subcategories.filter(
             (s) => s.categorySlug === category.slug
           );

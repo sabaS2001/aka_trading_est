@@ -18,6 +18,7 @@ import type {
 } from "../../../types/productData";
 import styles from "./products.module.scss";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
+import Loader from "../../components/loader/loader";
 
 function Products() {
   useEffect(() => {
@@ -103,7 +104,7 @@ function Products() {
   const { currentPage, totalPages, currentProducts, handlePageChange } =
     usePagination(filteredProducts);
 
-  if (loading) return <div className={styles.loading}>Loading...</div>;
+  if (loading) return <Loader />;
 
   return (
     <Fragment>

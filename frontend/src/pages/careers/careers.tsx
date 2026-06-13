@@ -28,8 +28,6 @@ function Career() {
           </div>
 
           <div className="row mt-5 mx-0 justify-content-center">
-            {/* First Column: Available Vacancies */}
-            <JobAccordin />
             {/* Second Column: Careers Form */}
             <CareerForm />
           </div>

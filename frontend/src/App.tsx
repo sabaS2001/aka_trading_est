@@ -1,29 +1,33 @@
+import { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import About from "./pages/about/about";
-import Home from "./pages/home/home";
-import Contact from "./pages/contact/contact";
-import Products from "./pages/products/products";
-import News from "./pages/news/news";
-import References from "./pages/references/references";
-import Careers from "./pages/careers/careers";
-import ProductDetail from "./pages/productDetail/productDetail";
+import Loader from "./components/loader/loader";
+
+const Home = lazy(() => import("./pages/home/home"));
+const About = lazy(() => import("./pages/about/about"));
+const Contact = lazy(() => import("./pages/contact/contact"));
+const Products = lazy(() => import("./pages/products/products"));
+const News = lazy(() => import("./pages/news/news"));
+const References = lazy(() => import("./pages/references/references"));
+const Careers = lazy(() => import("./pages/careers/careers"));
+const ProductDetail = lazy(() => import("./pages/productDetail/productDetail"));
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/news" element={<News />} />
-        <Route path="/reference" element={<References />} />
-        <Route path="/career" element={<Careers />} />
-        <Route path="/contact" element={<Contact />} />
-
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:categorySlug" element={<Products />} />
-        <Route path="/products/:categorySlug/:subcategorySlug" element={<Products />} />
-        <Route path="/products/:categorySlug/:subcategorySlug/:productSlug" element={<ProductDetail />} />
-      </Routes>
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/reference" element={<References />} />
+          <Route path="/career" element={<Careers />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/products/:categorySlug" element={<Products />} />
+          <Route path="/products/:categorySlug/:subcategorySlug" element={<Products />} />
+          <Route path="/products/:categorySlug/:subcategorySlug/:productSlug" element={<ProductDetail />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

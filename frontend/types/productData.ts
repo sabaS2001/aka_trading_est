@@ -7,17 +7,18 @@ export type FeaturedProperty = {
 export type Thumbnail = {
   url: string;
   label: string;
+  type?: 'image' | 'video'; // ← was missing
 };
 
 export type Product = {
   id: string;
   slug: string;
   title: string;
-  subtitle?: string;           // optional
+  subtitle?: string;
   image: string;
-  thumbnails?: Thumbnail[];   
-  decors?: string[];         
-  description: string;
+  thumbnails?: Thumbnail[];
+  decors?: string[];
+  description?: string;      // ← make optional since some products may not have it
   instructions?: string;
   applications?: string;
   featuredProperties?: FeaturedProperty[];
@@ -36,7 +37,8 @@ export type Subcategory = {
 };
 
 export type Category = {
-  id: string;
+  id: number; 
   name: string;
   slug: string;
+  order: number;
 };

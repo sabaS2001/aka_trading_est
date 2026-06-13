@@ -4,12 +4,11 @@ import style from "./navbar.module.scss";
 
 function Navbar() {
     return (
-        <nav
-            className="navbar navbar-expand-lg m-0 position-absolute top-0 start-0 w-100 px-4 pt-5 border-black border-bottom"
+        <nav className="navbar navbar-expand-lg m-0 position-absolute top-0 start-0 w-100 px-4 pt-5 border-black border-bottom"
             id={style.navBar}>
             <div className="container">
                 <NavLink className="navbar-brand" to="/">
-                    <img src={"../assets/images/logos/akalogo2.png"} id="logo" alt="AKA Company Logo" />
+                    <img src={"/assets/images/logos/akalogo2.png"} id="logo" alt="AKA Company Logo" />
                 </NavLink>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
                     aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">

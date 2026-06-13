@@ -8,112 +8,22 @@ const products = [
 
     // ── MDF
     {
-        slug: 'k001-white-craft-oak',
-        title: 'K001 PW White Craft Oak',
-        image: 'https://kronospan.com/public/thumbs/960x0/rendered-products/products/kronodesign/mf-boards/mf-mdf-K001_960x0_fit_478b24840a.jpg',
+        slug: 'jowocoll-103-30',
+        title: 'Jowacoll 103.30',
+        image: 'https://images.jdmagicbox.com/quickquotes/images_main/jowacoll-110-40-2012092935-a0cnebza.jpg',
         thumbnails: [{
-            url: 'https://kronospan.com/public/thumbs/600x0/rendered-textures/K001_PW_600x0_fit_478b24840a.jpg',
-            label: 'PW(Pure Wood)'
-        }, ],
-        decors: [
-            "https://kronospan.com/public/thumbs/600x0/interior-and-decor-combination-images/assambled_600x0_fit_478b24840a.jpg"
-        ], // optional — array of image URLs
-        description: 'White Craft Oak highlights the charm of natural wood. Its soft grey-white tones emphasize authenticity and bring a sense of warmth. Rich in character and natural imperfections, it serves as an excellent option for a wide range of horizontal and vertical design applications.',
-        applications: 'Interior Frontals and Interior Tops.',
-        categorySlug: 'wood-industry-suppliers',
-        categoryName: 'Wood Industry Suppliers',
-        subcategorySlug: 'mdf',
-        subcategoryName: 'Medium-Density Fiberboards (MDF)',
-        // In Firestore — store only the filename
-        featuredProperties: [{
-                icon: 'uv.png',
-                label: 'UV Stability'
-            },
-            {
-                icon: 'tool.png',
-                label: 'Easy to Maintain'
-            },
-            {
-                icon: 'stain.jpg',
-                label: 'Stain Resistance'
-            },
-        ]
-    },
-    {
-        slug: 'k002-grey-craft-oak',
-        title: 'K002 PW Grey Craft Oak',
-        image: 'https://kronospan.com/public/thumbs/960x0/rendered-products/products/kronodesign/mf-boards/mf-mdf-K002_960x0_fit_478b24840a.jpg',
-        thumbnails: [{
-                url: 'https://kronospan.com/public/thumbs/915x0/decors/kronodesign/K/K002_915x0_fit_478b24840a.jpg',
-                label: 'K002 PW Grey Craft Oak'
-            },
-            {
-                url: 'https://kronospan.com/public/thumbs/600x0/rendered-textures/K002_PW_600x0_fit_478b24840a.jpg',
-                label: 'PW(Pure Wood)'
+                url: 'https://images.jdmagicbox.com/quickquotes/images_main/jowacoll-110-40-2012092935-a0cnebza.jpg',
+                label: 'Jowacoll 103.30',
+                type: 'image'
             },
         ],
-        decors: [
-            "https://kronospan.com/public/thumbs/600x0/interior-and-decor-combination-images/pioneer_600x0_fit_478b24840a.jpg"
-        ], // optional — array of image URLs
-        description: 'Grey Craft Oak is a bold, expressive wood design featuring a blend of beige and grey tones. Its authentic texture showcases visible cracks and knots, giving it rich character and natural imperfections. This makes it an ideal option for a wide range of horizontal and vertical uses—from furniture fronts to kitchen worktops and even splashbacks.',
-        applications: 'Interior Frontals and Interior Tops.',
+        description: 'Jowacoll® 103.30 is a high-performance PVAc adhesive designed for bonding hardwood, softwood, and wood-based materials exposed to demanding conditions. It offers excellent water and heat resistance, fast initial strength, and short processing times, making it ideal for efficient manufacturing. Suitable for furniture production, flat lamination, window frame components, and ship interior applications, it delivers reliable and durable bonding performance.',
+        applications: 'Furniture manufacturing, wood panel lamination, window frame production, ship interior finishing, and bonding of hardwood, softwood, and wood-based materials.',
         categorySlug: 'wood-industry-suppliers',
         categoryName: 'Wood Industry Suppliers',
-        subcategorySlug: 'mdf',
-        subcategoryName: 'Medium-Density Fiberboards (MDF)',
-        // In Firestore — store only the filename
-        featuredProperties: [{
-                icon: 'uv.png',
-                label: 'UV Stability'
-            },
-            {
-                icon: 'tool.png',
-                label: 'Easy to Maintain'
-            },
-            {
-                icon: 'stain.jpg',
-                label: 'Stain Resistance'
-            },
-        ]
+        subcategorySlug: 'wood-adhesives',
+        subcategoryName: 'Wood Adhesives',
     },
- {
-        slug: 'k003-gold-craft-oak',
-        title: 'K003 PW Gold Craft Oak',
-        image: 'https://kronospan.com/public/thumbs/960x0/rendered-products/products/kronodesign/mf-boards/mf-mdf-K003_960x0_fit_478b24840a.jpg',
-        thumbnails: [{
-                url: 'https://kronospan.com/public/thumbs/915x0/decors/kronodesign/K/K003_915x0_fit_478b24840a.jpg',
-                label: 'K003 PW Gold Craft Oak'
-            },
-            {
-                url: 'https://kronospan.com/public/thumbs/600x0/rendered-textures/K003_PW_600x0_fit_478b24840a.jpg',
-                label: 'PW(Pure Wood)'
-            },
-        ],
-        decors: [
-            "https://kronospan.com/public/thumbs/600x0/interior-and-decor-combination-images/pioneer-close-up-1_600x0_fit_478b24840a.jpg"
-        ], // optional — array of image URLs
-        description: 'Gold Craft Oak is a warm, natural-looking oak design featuring a golden hue and striking dark knots. Rich in character and natural imperfections, it’s an excellent choice for a variety of horizontal and vertical applications—from furniture fronts to kitchen worktops and even splashbacks.',
-        applications: 'Interior Frontals and Interior Tops.',
-        categorySlug: 'wood-industry-suppliers',
-        categoryName: 'Wood Industry Suppliers',
-        subcategorySlug: 'mdf',
-        subcategoryName: 'Medium-Density Fiberboards (MDF)',
-        // In Firestore — store only the filename
-        featuredProperties: [{
-                icon: 'uv.png',
-                label: 'UV Stability'
-            },
-            {
-                icon: 'tool.png',
-                label: 'Easy to Maintain'
-            },
-            {
-                icon: 'stain.jpg',
-                label: 'Stain Resistance'
-            },
-        ]
-    },
-
 ];
 
 // ─── SEED FUNCTION ────────────────────────────────────────────
