@@ -10,16 +10,19 @@ const services = [
     photo: "/assets/images/Items/construction/sealents/sealants.jpg",
     title: "Construction Materials",
     description: "Sealants, adhesives, and building chemicals from leading global manufacturers.",
+    categorySlug: "construction-materials",
   },
   {
     photo: "/assets/images/others/woodDecorSwatches.webp",
     title: "Wood Industry Supplies",
     description: "High-grade boards, laminates, and edgebanding for furniture and joinery.",
+    categorySlug: "wood-industry-suppliers",
   },
   {
     photo: "/assets/images/products/test.jpg",
     title: "Building Cladding Materials",
     description: "Weather-resistant HPL cladding systems backed by a 10-year warranty.",
+    categorySlug: "building-cladding-materials",
   },
 ];
 
@@ -120,7 +123,7 @@ function Home() {
                   <div className={styles.serviceCardBody}>
                     <h5>{service.title}</h5>
                     <p>{service.description}</p>
-                    <Link to="/products" className={styles.cardLink}>
+                    <Link to={`/products/${service.categorySlug}`} className={styles.cardLink}>
                       View More <span>&rarr;</span>
                     </Link>
                   </div>

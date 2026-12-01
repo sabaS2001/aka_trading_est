@@ -79,7 +79,7 @@ function About() {
       </section>
 
       {/* <!-- Video Section --> */}
-      {/* <section className={styles.videoSection}>
+      <section className={styles.videoSection}>
         <video
           autoPlay
           muted
@@ -91,7 +91,7 @@ function About() {
           <source src="../assets/videos/eventVideo.mp4" type="video/mp4" />
         </video>
         <div className={styles.videoOverlay} />
-      </section> */}
+      </section>
 
       {/* <!-- Value Section --> */}
       <section className={`${styles.value} scroll-section`}>
@@ -155,14 +155,9 @@ function About() {
                 </div>
                 <div className={styles.serviceCardBody}>
                   <h5>Construction Materials</h5>
-                  <button
-                    type="button"
-                    className={styles.cardLink}
-                    data-bs-toggle="modal"
-                    data-bs-target="#constructionModal"
-                  >
+                  <Link to="/products/construction-materials" className={styles.cardLink}>
                     View Info <span>&rarr;</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -177,14 +172,9 @@ function About() {
                 </div>
                 <div className={styles.serviceCardBody}>
                   <h5>Wood Industry Suppliers</h5>
-                  <button
-                    type="button"
-                    className={styles.cardLink}
-                    data-bs-toggle="modal"
-                    data-bs-target="#woodSupplierModal"
-                  >
+                  <Link to="/products/wood-industry-suppliers" className={styles.cardLink}>
                     View Info <span>&rarr;</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -199,14 +189,9 @@ function About() {
                 </div>
                 <div className={styles.serviceCardBody}>
                   <h5>Building Cladding Materials</h5>
-                  <button
-                    type="button"
-                    className={styles.cardLink}
-                    data-bs-toggle="modal"
-                    data-bs-target="#buildingCladdingModal"
-                  >
+                  <Link to="/products/building-cladding-materials" className={styles.cardLink}>
                     View Info <span>&rarr;</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -214,104 +199,6 @@ function About() {
           </div>
         </div>
       </section>
-
-      {/* <!-- Modals --> */}
-
-      {/* <!-- Construction Modal --> */}
-      <div
-        className="modal fade"
-        id="constructionModal"
-        role="dialog"
-        aria-labelledby="constructionModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-dialog-centered" role="document">
-          <div className={`modal-content ${styles.modalContent}`}>
-            <div className="modal-header">
-              <h2 className={`modal-title ${styles.modalTitle}`} id="constructionModalLabel">
-                Construction Materials
-              </h2>
-              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div className="modal-body">
-              <ul>
-                <li className={styles.modalListItem}>
-                  Supplies of all level of construction sealant for all around the loose applications.
-                </li>
-                <li className={styles.modalListItem}>
-                  Waterproofing products proven of high performance and long durability.
-                </li>
-                <li className={styles.modalListItem}>
-                  PU foam for all MCP applications and decoration.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* <!-- Wood Supplier Modal --> */}
-      <div
-        className="modal fade"
-        id="woodSupplierModal"
-        role="dialog"
-        aria-labelledby="woodSupplierModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-dialog-centered" role="document">
-          <div className={`modal-content ${styles.modalContent}`}>
-            <div className="modal-header">
-              <h2 className={`modal-title ${styles.modalTitle}`} id="woodSupplierModalLabel">
-                Wood Industry Supplier
-              </h2>
-              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div className="modal-body">
-              <ul>
-                <li className={styles.modalListItem}>
-                  Include wood based panels for furniture production.
-                </li>
-                <li className={styles.modalListItem}>
-                  Hardware accessories for furniture and kitchen manufacturing.
-                </li>
-                <li className={styles.modalListItem}>
-                  Adhesives servings all needs of wood industry.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* <!-- Building Cladding Modal --> */}
-      <div
-        className="modal fade"
-        id="buildingCladdingModal"
-        role="dialog"
-        aria-labelledby="buildingCladdingModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-dialog-centered" role="document">
-          <div className={`modal-content ${styles.modalContent}`}>
-            <div className="modal-header">
-              <h2 className={`modal-title ${styles.modalTitle}`} id="buildingCladdingModalLabel">
-                Building Cladding Materials
-              </h2>
-              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div className="modal-body">
-              <ul>
-                <li className={styles.modalListItem}>
-                  Include highest quality of compact laminate with exterior application capability and UV resistance.
-                </li>
-                <li className={styles.modalListItem}>
-                  Worktop for kitchen, table top subject to extreme loads, chemical, 100% stain & water resistance.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* <!-- Bottom Banner --> */}
       <div className={styles.bottomBanner}>

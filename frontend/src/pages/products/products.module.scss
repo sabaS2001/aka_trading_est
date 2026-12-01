@@ -49,7 +49,7 @@
 }
 
 .products_row {
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 // ─── Category Title ───────────────────────────────────────────
@@ -165,52 +165,139 @@
   transition: transform 0.25s $ease;
 }
 
-// ─── Accordion ────────────────────────────────────────────────
-// Full-width and stacked above the grid on mobile (Bootstrap's col-12
-// handles that) — the fixed sidebar width only kicks in at the lg
-// breakpoint where it sits beside the grid as col-lg-3.
+// ─── Filter sidebar / mobile drawer ───────────────────────────
+// At lg+ this sits inline beside the grid with every category's
+// subcategories always visible (no collapse/expand). Below lg it
+// becomes a slide-in drawer — opened via the "Filters" button next
+// to the category title — instead of a long stacked list pushing
+// the product grid down the page.
 .accordion_column {
-  margin-bottom: $space_6;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1060;
+  width: 85%;
+  max-width: 340px;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: $white;
+  box-shadow: $shadow_lg;
+  padding: $space_5;
+  transform: translateX(-100%);
+  transition: transform 0.3s $ease;
+
+  &.accordion_column_open {
+    transform: translateX(0);
+  }
 
   @media (min-width: 992px) {
-    padding-right: 2%;
-    flex: 0 0 280px;
+    position: static;
+    top: auto;
+    left: auto;
+    z-index: auto;
+    width: auto;
     max-width: 280px;
+    height: auto;
+    overflow: visible;
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    padding-right: 2%;
+    transform: none;
+    flex: 0 0 280px;
     min-width: 280px;
     border-right: $primary_color 1px solid;
-    margin-bottom: 0;
-  }
-
-  :global(.accordion-item) {
-    border: none;
-    border-bottom: 1px solid rgba(21, 58, 105, 0.2);
-  }
-
-  :global(.accordion-button) {
-    font-family: "Merriweather_Medium" !important;
-    font-size: large !important;
-    color: $primary_color !important;
-    background-color: white !important;
-    box-shadow: none !important;
-
-    &::after {
-      filter: invert(20%) sepia(80%) saturate(500%) hue-rotate(190deg);
-    }
-  }
-
-  :global(.accordion-button:not(.collapsed)) {
-    color: $primary_color !important;
-    background-color: white !important;
-    border-bottom: 2px solid $primary_color !important;
   }
 }
 
-.accordion_body {
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.filterBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+  background-color: rgba(13, 39, 69, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s $ease, visibility 0.3s $ease;
+
+  &.filterBackdropVisible {
+    opacity: 1;
+    visibility: visible;
   }
+
+  @media (min-width: 992px) {
+    display: none;
+  }
+}
+
+.filterDrawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: $space_4;
+  margin-bottom: $space_4;
+  border-bottom: 1px solid $gray_200;
+  font-family: "Merriweather_SemiBold";
+  font-size: 1.1rem;
+  color: $primary_color;
+
+  @media (min-width: 992px) {
+    display: none;
+  }
+}
+
+.filterCloseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: $gray_100;
+  color: $primary_color;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.2s $ease;
+
+  &:hover {
+    background-color: $gray_200;
+  }
+}
+
+.categoryGroup {
+  margin-bottom: $space_4;
+}
+
+.categoryHeader {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: $space_2 $space_1;
+  font-family: "Merriweather_Medium";
+  font-size: 1.1rem;
+  color: $primary_color;
+  border-bottom: 1px solid rgba(21, 58, 105, 0.2);
+  margin-bottom: $space_2;
+  cursor: pointer;
+}
+
+.categoryHeaderActive {
+  border-bottom-color: $primary_color;
+  border-bottom-width: 2px;
+}
+
+.accordion_body {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.allProductsItem {
+  font-family: "Merriweather_Medium" !important;
+  margin-bottom: $space_5;
+  border-radius: $radius_sm;
 }
 
 .subcategory_item {
@@ -232,6 +319,44 @@
     padding-left: 15px;
     background-color: rgba(21, 58, 105, 0.1);
     border-left: 3px solid $primary_color;
+  }
+}
+
+// ─── Products column header (title + mobile Filters trigger) ──
+.productsColumnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space_4;
+  margin-bottom: $space_5;
+
+  .category_title {
+    margin-bottom: 0;
+  }
+}
+
+.filterTriggerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: $space_2;
+  padding: $space_2 $space_4;
+  border-radius: $radius_sm;
+  border: 1px solid $primary_color;
+  background-color: $white;
+  color: $primary_color;
+  font-family: "Merriweather_Medium";
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s $ease, color 0.2s $ease;
+
+  &:hover {
+    background-color: $primary_color;
+    color: $white;
+  }
+
+  @media (min-width: 992px) {
+    display: none;
   }
 }
 

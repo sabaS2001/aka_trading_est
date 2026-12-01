@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
 import ProductAccordion from "../../components/productsComponents/productAccordin";
@@ -22,6 +23,9 @@ import useScrollAnimation from "../../../hooks/useScrollAnimation";
 import Loader from "../../components/loader/loader";
 
 function Products() {
+  const { categorySlug: urlCategorySlug, subcategorySlug: urlSubcategorySlug } =
+    useParams<{ categorySlug?: string; subcategorySlug?: string }>();
+
   useEffect(() => {
     document.title = "Products";
   }, []);
@@ -34,12 +38,12 @@ function Products() {
   const [loading, setLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<boolean>(false);
 
-  const [openCategory, setOpenCategory] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(
     null,
   );
   const [selectedProductSlug, setSelectedProductSlug] = useState<string | null>(null);
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
   // Fetch everything on mount
   useEffect(() => {
@@ -66,16 +70,40 @@ function Products() {
     fetchData();
   }, []);
 
+  // Apply the category/subcategory from the URL (e.g. a "View More" link
+  // from Home or About pointing at /products/:categorySlug) once the full
+  // product list has loaded, and again whenever the route params change.
+  useEffect(() => {
+    if (allProducts.length === 0) return;
+
+    if (urlSubcategorySlug) {
+      setSelectedCategory(urlCategorySlug ?? null);
+      setSelectedSubcategory(urlSubcategorySlug);
+      getProductsBySubcategory(urlSubcategorySlug)
+        .then(setFilteredProducts)
+        .catch((err) => console.error("Failed to fetch subcategory products:", err));
+    } else if (urlCategorySlug) {
+      setSelectedCategory(urlCategorySlug);
+      setSelectedSubcategory(null);
+      setFilteredProducts(allProducts.filter((p) => p.categorySlug === urlCategorySlug));
+    } else {
+      setSelectedCategory(null);
+      setSelectedSubcategory(null);
+      setFilteredProducts(allProducts);
+    }
+  }, [urlCategorySlug, urlSubcategorySlug, allProducts]);
+
   const handleCategoryClick = (categorySlug: string) => {
-    setOpenCategory((prev) => (prev === categorySlug ? null : categorySlug));
     setSelectedCategory(categorySlug);
     setSelectedSubcategory(null);
     const filtered = allProducts.filter((p) => p.categorySlug === categorySlug);
     setFilteredProducts(filtered);
+    setIsFilterDrawerOpen(false);
   };
 
   const handleSubcategoryClick = async (subcategorySlug: string) => {
     setSelectedSubcategory(subcategorySlug);
+    setIsFilterDrawerOpen(false);
     try {
       const products = await getProductsBySubcategory(subcategorySlug);
       setFilteredProducts(products);
@@ -87,8 +115,8 @@ function Products() {
   const handleShowAll = () => {
     setSelectedCategory(null);
     setSelectedSubcategory(null);
-    setOpenCategory(null);
     setFilteredProducts(allProducts);
+    setIsFilterDrawerOpen(false);
   };
 
   const getDisplayTitle = () => {
@@ -146,17 +174,27 @@ function Products() {
                 <ProductAccordion
                   categories={categories}
                   subcategories={subcategories}
-                  openCategory={openCategory}
                   selectedCategory={selectedCategory}
                   selectedSubcategory={selectedSubcategory}
                   onCategoryClick={handleCategoryClick}
                   onSubcategoryClick={handleSubcategoryClick}
                   onShowAll={handleShowAll}
+                  isDrawerOpen={isFilterDrawerOpen}
+                  onCloseDrawer={() => setIsFilterDrawerOpen(false)}
                 />
 
                 {/* Products */}
                 <div className={`col-12 col-lg-9 ${styles.products_column}`}>
-                  <h2 className={styles.category_title}>{getDisplayTitle()}</h2>
+                  <div className={styles.productsColumnHeader}>
+                    <h2 className={styles.category_title}>{getDisplayTitle()}</h2>
+                    <button
+                      type="button"
+                      className={styles.filterTriggerButton}
+                      onClick={() => setIsFilterDrawerOpen(true)}
+                    >
+                      Filters
+                    </button>
+                  </div>
 
                   {currentProducts.length === 0 ? (
                     <div className={styles.emptyState}>

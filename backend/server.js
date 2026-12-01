@@ -18,7 +18,8 @@ app.use(cors({
     // Vite picks the next free port when 5173 is taken, so allow any
     // localhost port during local development rather than hardcoding one.
     /^http:\/\/localhost:\d+$/,
-    'https://www.aka-trading.com',  // production
+    'https://aka-trading.com',      // production (apex)
+    'https://www.aka-trading.com',  // production (www)
   ],
 }));
 

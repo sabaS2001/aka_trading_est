@@ -157,27 +157,6 @@
 }
 
 // ============================================================
-// Modals
-// ============================================================
-.modalContent {
-    border-radius: $radius_md;
-    border: none;
-}
-
-.modalTitle {
-    font-family: 'Merriweather_SemiBold';
-    color: $primary_color;
-    font-size: 1.4rem;
-}
-
-.modalListItem {
-    font-family: 'Merriweather_Light';
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-bottom: $space_3;
-}
-
-// ============================================================
 // Bottom banner
 // ============================================================
 .bottomBanner {
