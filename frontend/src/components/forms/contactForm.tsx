@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "bootstrap";
 import styles from "./contactForm.module.scss";
 
 // Form data interface
@@ -157,18 +156,11 @@ function ContactForm() {
 
   return (
     <div className="col-12 col-lg-6 mb-4 scroll-section slide-in-left">
-      <div className={`${styles.form} px-2`} id={styles.message_form}>
+      <div className={`${styles.form} p-4 p-md-5`} id={styles.message_form}>
 
         {/* Submitting State */}
         {isSubmitting && (
-          <div
-            className="alert d-flex align-items-center gap-3"
-            style={{
-              backgroundColor: "#e8f0fe",
-              color: "#153A69",
-              border: "1px solid #153A69",
-            }}
-          >
+          <div className={`alert d-flex align-items-center gap-3 ${styles.alert} ${styles.alertInfo}`}>
             <div className="spinner-border spinner-border-sm" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
@@ -178,14 +170,7 @@ function ContactForm() {
 
         {/* Success State */}
         {isSuccess && (
-          <div
-            className="alert d-flex align-items-center gap-3"
-            style={{
-              backgroundColor: "#e6f4ea",
-              color: "#153A69",
-              border: "1px solid #153A69",
-            }}
-          >
+          <div className={`alert d-flex align-items-center gap-3 ${styles.alert} ${styles.alertSuccess}`}>
             <img
               src="../assets/images/icons/successful.png"
               width="30"
@@ -200,14 +185,7 @@ function ContactForm() {
 
         {/* Error State */}
         {isError && (
-          <div
-            className="alert d-flex align-items-center gap-3"
-            style={{
-              backgroundColor: "#fce8e8",
-              color: "#153A69",
-              border: "1px solid #153A69",
-            }}
-          >
+          <div className={`alert d-flex align-items-center gap-3 ${styles.alert} ${styles.alertError}`}>
             <img
               src="../assets/images/icons/warning.png"
               width="30"

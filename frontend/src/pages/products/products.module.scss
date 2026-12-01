@@ -4,18 +4,48 @@
 // ─── Page Layout ──────────────────────────────────────────────
 .products_page {
   width: 100%;
-  max-width: 100vw !important;
   min-height: 100vh;
-  padding-top: 15%;
-  padding-left: 0;
-  padding-right: 0;
-  box-sizing: border-box;
-  overflow-x: hidden;
+}
+
+.pageHeader {
+  position: relative;
+  background-image: url("/assets/images/others/heroSealantBathroom.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  min-height: 38vh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: $space_7;
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    color: $white;
+    margin-bottom: $space_3;
+  }
+}
+
+// A bottom-up vignette instead of a flat tint: the photo reads clearly
+// through most of the banner, darkening only where the title/lead text
+// actually sits (bottom-aligned) so it stays legible.
+.pageHeaderOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 39, 69, 0.85) 0%, rgba(13, 39, 69, 0.35) 45%, rgba(13, 39, 69, 0.05) 100%);
+}
+
+.pageHeaderLead {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "Merriweather_Light";
+  max-width: 560px;
+  margin: 0;
 }
 
 .products_section {
   padding-inline: 3%;
-  padding-bottom: 5%;
+  padding-block: $space_6 $space_7;
 }
 
 .products_row {
@@ -25,11 +55,23 @@
 // ─── Category Title ───────────────────────────────────────────
 .category_title {
   font-family: "Merriweather_Medium" !important;
-  color: #153a69;
-  margin-bottom: 2%;
-  padding-bottom: 1%;
-  border-bottom: 2px solid #153a69;
+  color: $primary_color;
+  margin-bottom: $space_5;
+  padding-bottom: $space_2;
+  border-bottom: 2px solid $accent;
   width: fit-content;
+}
+
+.emptyState,
+.errorState {
+  text-align: center;
+  padding-block: $space_8;
+  color: $gray_700;
+
+  h5 {
+    color: $primary_color;
+    margin-bottom: $space_3;
+  }
 }
 
 // ─── Products Column ──────────────────────────────────────────
@@ -39,138 +81,105 @@
   min-width: 0;
 }
 
-// ─── Product Card Wrapper ─────────────────────────────────────
+// ─── Product Card ─────────────────────────────────────────────
+// One link, one consistent layout: a framed image area (so bottles,
+// tubes, and wide panel photos all sit on the same neutral backdrop
+// instead of looking wildly different sizes) plus a title/arrow row
+// that's always visible, with just a subtle lift + arrow nudge on hover.
 .product_card_wrapper {
+  display: block;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.25s $ease;
 
-  &:hover .product_overlay {
-    opacity: 1;
+  &:hover {
+    transform: translateY(-4px);
   }
 
   &:hover .product_image {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 
-  &:hover .product_overlay_title {
-    transform: translateY(0);
-  }
-
-  &:hover .product_link {
-    transform: translateY(0);
-  }
-
-  &:hover .product_static_footer {
-    opacity: 0;
+  &:hover .product_arrow {
+    transform: translateX(4px);
   }
 }
 
-// ─── Product Card ─────────────────────────────────────────────
 .product_card {
   position: relative;
   overflow: hidden;
-  border-radius: 10px;
-  height: 280px;
+  border-radius: $radius_md;
+  height: 240px;
+  background-color: $gray_100;
+  border: 1px solid $gray_200;
 }
 
 .product_image {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 10px;
-  transition: transform 0.4s ease-in-out;
+  padding: $space_4;
+  transition: transform 0.4s $ease;
 }
 
-.product_overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(21, 58, 105, 0.9),
-    rgba(21, 58, 105, 0.2)
-  );
+.product_image_fallback {
+  width: 100%;
+  height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
-  border-radius: 10px;
-}
-
-.product_overlay_title {
-  color: white;
-  font-family: "Merriweather_Medium" !important;
-  font-size: 1rem;
+  color: $gray_500;
+  font-family: "Merriweather_Light";
+  font-size: 0.9rem;
   text-align: center;
-  margin: 0;
-  padding-inline: 1rem;
-  transform: translateY(20px);
-  transition: transform 0.4s ease-in-out;
+  padding: $space_4;
 }
 
-.product_link {
-  color: white;
-  text-decoration: none;
-  font-size: medium;
+.product_footer {
   display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid white;
-  padding: 6px 16px;
-  border-radius: 4px;
-  transform: translateY(20px);
-  transition: all 0.4s ease-in-out 0.1s;
-
-  span {
-    transition: transform 0.3s ease-in-out;
-  }
-
-  &:hover {
-    background-color: white;
-    color: #153a69;
-
-    span {
-      transform: translateX(5px);
-    }
-  }
-}
-
-// ─── Static Footer (title + arrow) ───────────────────────────
-.product_static_footer {
-  display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 4px 4px 4px;
-  text-decoration: none;
-  transition: opacity 0.3s ease-in-out;
+  gap: $space_3;
+  padding-top: $space_3;
 }
 
-.product_static_title {
-  color: #153a69;
-  font-size: 1.1rem;
+.product_title {
+  color: $primary_color;
+  font-size: 1.05rem;
   font-family: "Merriweather_Medium" !important;
   margin: 0;
 }
 
-.product_static_arrow {
-  color: #153a69;
-  font-size: 2.0rem;
-  transition: transform 0.3s ease-in-out;
-
-  .product_static_footer:hover & {
-    transform: translateX(5px);
-  }
+.product_arrow {
+  flex-shrink: 0;
+  color: $accent_dark;
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: transform 0.25s $ease;
 }
 
 // ─── Accordion ────────────────────────────────────────────────
+// Full-width and stacked above the grid on mobile (Bootstrap's col-12
+// handles that) — the fixed sidebar width only kicks in at the lg
+// breakpoint where it sits beside the grid as col-lg-3.
 .accordion_column {
-  padding-right: 2%;
-  flex: 0 0 280px;
-  max-width: 280px;
-  min-width: 280px;
-  border-right: #153a69 1px solid;
+  margin-bottom: $space_6;
+
+  @media (min-width: 992px) {
+    padding-right: 2%;
+    flex: 0 0 280px;
+    max-width: 280px;
+    min-width: 280px;
+    border-right: $primary_color 1px solid;
+    margin-bottom: 0;
+  }
 
   :global(.accordion-item) {
     border: none;
@@ -180,7 +189,7 @@
   :global(.accordion-button) {
     font-family: "Merriweather_Medium" !important;
     font-size: large !important;
-    color: #153a69 !important;
+    color: $primary_color !important;
     background-color: white !important;
     box-shadow: none !important;
 
@@ -190,9 +199,9 @@
   }
 
   :global(.accordion-button:not(.collapsed)) {
-    color: #153a69 !important;
+    color: $primary_color !important;
     background-color: white !important;
-    border-bottom: 2px solid #153a69 !important;
+    border-bottom: 2px solid $primary_color !important;
   }
 }
 
@@ -206,7 +215,7 @@
 
 .subcategory_item {
   padding: 10px 8px;
-  color: #153a69;
+  color: $primary_color;
   font-size: medium;
   cursor: pointer;
   border-bottom: 1px solid rgba(21, 58, 105, 0.1);
@@ -222,29 +231,25 @@
     font-family: "Merriweather_Medium" !important;
     padding-left: 15px;
     background-color: rgba(21, 58, 105, 0.1);
-    border-left: 3px solid #153a69;
+    border-left: 3px solid $primary_color;
   }
 }
 
 // ─── Pagination ───────────────────────────────────────────────
 .pagination {
   :global(.page-link) {
-    color: #153a69;
+    color: $primary_color;
   }
 
   :global(.page-item.active .page-link) {
     color: white;
-    background-color: #153a69;
-    border-color: #153a69;
+    background-color: $primary_color;
+    border-color: $primary_color;
   }
 }
 
 // ─── Responsive ───────────────────────────────────────────────
 @media (max-width: 768px) {
-  .accordion_column {
-    margin-bottom: 30px;
-  }
-
   .product_card {
     height: 220px;
   }

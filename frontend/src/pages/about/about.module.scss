@@ -1,220 +1,209 @@
 @use "../../style/variables.scss" as *;
-@use "../../style/global.scss" as *;
 
-
-#banner {
+// ============================================================
+// Banner
+// ============================================================
+.banner {
     position: relative;
-    background-image: url("../assets/images/others/aboutImage.svg");
-    width: 100%;
-    height: 60vh;
-    object-fit: cover;
+    background-image: url("/assets/images/others/aboutImage.svg");
+    background-size: cover;
+    background-position: center;
+    min-height: 42vh;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    align-items: flex-end;
+    padding-bottom: $space_7;
+}
 
-    .text {
-        h1 {
-            font-family: "Merriweather_Medium" !important;
-            font-size: 65px !important;
-        }
+// Bottom-up vignette, matching the Products page banner: the photo reads
+// clearly through most of the frame, darkening only behind the bottom-
+// aligned title/lead so it stays legible without flattening the image.
+.bannerOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13, 39, 69, 0.85) 0%, rgba(13, 39, 69, 0.35) 45%, rgba(13, 39, 69, 0.05) 100%);
+}
 
-        h2 {
-            font-family: "Merriweather_Regular" !important;
-            font-size: xx-large !important;
-        }
+.bannerText {
+    position: relative;
+    z-index: 1;
+
+    h1 {
+        margin-bottom: $space_3;
     }
 }
 
-#partnerships {
-    margin-block: 8% !important;
-
-    .underline {
-        width: fit-content;
-        padding-bottom: 1px;
-        border-bottom: $primary_color 1.5px solid;
-
-        .title {
-            font-size: 50px;
-            color: $primary_color;
-        }
-    }
-
-    .swiper {
-        position: relative;
-        padding-bottom: 40px;
-
-        .swiper-slide {
-            margin-inline: 5px !important;
-        }
-    }
-
-    .swiper-button-next,
-    .swiper-button-prev {
-        color: $primary_color !important;
-        z-index: 10;
-
-        &::after {
-            font-size: 20px !important;
-            font-weight: bold;
-        }
-    }
-
-    .swiper-button-next {
-        right: 0;
-    }
-
-    .swiper-button-prev {
-        left: 0;
-    }
-
-    .swiper-pagination {
-        bottom: 0 !important;
-
-        .swiper-pagination-bullet {
-            width: 12px;
-            height: 12px;
-            background: grey !important;
-            opacity: 0.5;
-
-            &-active {
-                opacity: 1;
-                background: $primary_color !important;
-            }
-        }
-    }
+.bannerLead {
+    color: rgba(255, 255, 255, 0.85);
+    font-family: 'Merriweather_Light';
+    max-width: 560px;
+    margin: 0;
 }
 
+// ============================================================
+// About / Value sections
+// ============================================================
 .value {
-    padding-inline: 2%;
+    padding-block: $space_8;
+}
 
-    .featuretteHeading {
-        color: $primary_color;
-    }
+.featuretteHeading {
+    color: $primary_color;
+    margin-block: $space_3 $space_4;
+}
 
-    .lead {
-        font-family: "Merriweather_Light";
-        font-size: large !important;
-    }
+.imageWrap {
+    border-radius: $radius_lg;
+    overflow: hidden;
+    box-shadow: $shadow_lg;
+    aspect-ratio: 4 / 5;
+}
 
-    .dark {
-        font-family: "Merriweather_SemiBold" !important;
-    }
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 
-    #button {
-        padding: 2% 0%;
-        color: $primary_color;
-        font-family: "Merriweather_Regular" !important;
+// ============================================================
+// Partnerships
+// ============================================================
+.partnerships {
+    padding-block: $space_8;
+    background-color: $gray_100;
+}
 
-        &:hover {
-            padding: 2% 2%;
-            font-size: large;
-            border-bottom: 2px solid $primary_color;
-            color: $primary_color;
-            font-family: 'Merriweather_Medium' !important;
-            transition: border-bottom-width 0.1s ease-in-out,
-                        border-bottom-color 0.3s ease-in-out,
-                        font-size 0.2s ease-in-out;
-        }
+// ============================================================
+// Video
+// ============================================================
+.videoSection {
+    position: relative;
+    height: 60vh;
+    min-height: 360px;
+    overflow: hidden;
+}
 
-        &:active {
-            color: $black;
-        }
+.sectionVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.videoOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(13, 39, 69, 0.35) 0%, rgba(13, 39, 69, 0.1) 50%, rgba(13, 39, 69, 0.35) 100%);
+}
+
+// ============================================================
+// Services
+// ============================================================
+.services {
+    padding-block: $space_8;
+}
+
+.serviceCard {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.serviceCardPhoto {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s $ease;
     }
 }
 
-.services {
-    margin-inline: 14%;
-    margin-block: 8%;
+.serviceCard.hoverable:hover .serviceCardPhoto img {
+    transform: scale(1.05);
+}
 
-    .featuretteHeading {
-        color: $primary_color;
-        font-family: "Merriweather_SemiBold" !important;
-    }
-
-    .light {
-        font-family: "Merriweather_Regular" !important;
-    }
-
-    #para {
-        font-family: 'Merriweather_Light' !important;
-    }
-
-    .underline {
-        width: fit-content;
-        padding-bottom: 1px;
-        border-bottom: $primary_color 1.5px solid;
-
-        .title {
-            font-size: 50px;
-            color: $primary_color;
-        }
-    }
+.serviceCardBody {
+    padding: $space_5 $space_6 $space_6;
+    text-align: center;
 
     h5 {
-        font-family: "Merriweather_Medium" !important;
-    }
-
-    #button {
         color: $primary_color;
-
-        &:hover {
-            border-bottom: 2px solid $primary_color;
-            color: $primary_color;
-            font-family: 'Merriweather_Medium' !important;
-            transition: border-bottom-width 0.1s ease-in-out,
-                        border-bottom-color 0.3s ease-in-out;
-        }
-
-        &:active {
-            color: $black;
-        }
+        margin-bottom: $space_3;
     }
 }
 
-.modal {
-    .modal-content {
-        .modal-title {
-            font-family: 'Merriweather_SemiBold' !important;
-            color: $primary_color;
-        }
+.cardLink {
+    display: inline-flex;
+    align-items: center;
+    gap: $space_1;
+    background: none;
+    border: none;
+    padding: 0;
+    color: $accent_dark;
+    font-family: 'Merriweather_Medium';
+    font-size: 0.95rem;
+    transition: gap 0.2s $ease;
 
-        .modal-body {
-            ul li {
-                font-family: 'Merriweather_Light' !important;
-                font-size: large !important;
-            }
-        }
+    &:hover {
+        gap: $space_2;
     }
 }
 
-#bottom_banner {
-    background-image: url("../assets/images/others/aboutBottomBanner.jpg");
+// ============================================================
+// Modals
+// ============================================================
+.modalContent {
+    border-radius: $radius_md;
+    border: none;
+}
+
+.modalTitle {
+    font-family: 'Merriweather_SemiBold';
+    color: $primary_color;
+    font-size: 1.4rem;
+}
+
+.modalListItem {
+    font-family: 'Merriweather_Light';
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: $space_3;
+}
+
+// ============================================================
+// Bottom banner
+// ============================================================
+.bottomBanner {
+    position: relative;
+    background-image: url("/assets/images/others/aboutBottomBanner.jpg");
     background-repeat: no-repeat;
     background-size: cover;
+    background-position: center;
+    min-height: 40vh;
+    display: flex;
+    align-items: center;
+}
 
-    #promoBtn {
-        padding-block: 3%;
-        padding-inline: 10%;
-        width: fit-content;
+.bottomBannerOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 16, 28, 0.75) 0%, rgba(10, 16, 28, 0.25) 100%);
+}
 
-        a {
-            width: 200px;
-            color: $primary_color;
-            background-color: $white;
-            font-size: large;
-            font-family: 'Merriweather_SemiBold';
+.bottomBannerContent {
+    position: relative;
+    z-index: 1;
+    padding-block: $space_7;
 
-            &:hover {
-                background-color: $primary_color;
-                color: $white;
-                transition: background-color 0.3s ease-in-out,
-                            color 0.3s ease-in-out;
-            }
-
-            &:active {
-                background-color: $black;
-                color: $white;
-            }
-        }
+    p {
+        margin-block: $space_3 $space_5;
+        font-family: 'Merriweather_Light';
     }
 }

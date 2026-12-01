@@ -20,68 +20,68 @@ function NewsItem({
   imageLeft = false,
 }: NewsItemProps) {
   return (
-    <div className={styles.news_items}>
-      <div className="row align-items-center">
+    <article className={`card-aka ${styles.news_items}`}>
+      <div className="row g-0 align-items-stretch">
 
         {/* If imageLeft, show image first */}
         {imageLeft && (
-          <div className="col-6">
-            <img
-              className={`w-100 ${styles.newsImage}`}
-              src={imageSrc}
-              alt={imageAlt}
-            />
+          <div className="col-12 col-md-5">
+            <div className={styles.imageWrap}>
+              <img src={imageSrc} alt={imageAlt} />
+            </div>
           </div>
         )}
 
         {/* Text Column */}
-        <div className="col-6 px-3">
-          <div className={`${styles.date} mb-4`}>
-            <span className={styles.date_num}>{date_num}</span>
-            <hr className={styles.line} />
-            <span className={styles.date_year}>{date_year}</span>
-          </div>
-          <h2>{title}</h2>
-          <p>{description}</p>
-          <div className={`d-flex flex-row ${styles.socialIcons}`}>
-            <a
-              className="text-decoration-none"
-              target="_blank"
-              rel="noreferrer"
-              href="https://www.facebook.com/AkaTrading/"
-            >
-              <img
-                src="../assets/images/icons/facebook.png"
-                alt="AKA Trading Est Facebook"
-              />
-            </a>
-            <a
-              className="text-decoration-none"
-              target="_blank"
-              rel="noreferrer"
-              href="https://www.instagram.com/aka_trading_jordan/"
-            >
-              <img
-                src="../assets/images/icons/instagram.png"
-                alt="AKA Trading Est Instagram"
-              />
-            </a>
+        <div className="col-12 col-md-7">
+          <div className={styles.body}>
+            <div className={styles.date}>
+              <span className={styles.date_num}>{date_num}</span>
+              <hr className={styles.line} />
+              <span className={styles.date_year}>{date_year}</span>
+            </div>
+            <h2>{title}</h2>
+            <p>{description}</p>
+            <div className={`d-flex flex-row ${styles.socialIcons}`}>
+              <a
+                className="text-decoration-none"
+                target="_blank"
+                rel="noreferrer"
+                href="https://www.facebook.com/AkaTrading/"
+                aria-label="Share on Facebook"
+              >
+                <img
+                  src="../assets/images/icons/facebook.png"
+                  alt="AKA Trading Est Facebook"
+                />
+              </a>
+              <a
+                className="text-decoration-none"
+                target="_blank"
+                rel="noreferrer"
+                href="https://www.instagram.com/aka_trading_jordan/"
+                aria-label="Share on Instagram"
+              >
+                <img
+                  src="../assets/images/icons/instagram.png"
+                  alt="AKA Trading Est Instagram"
+                />
+              </a>
+            </div>
           </div>
         </div>
 
         {/* If not imageLeft, show image on right */}
         {!imageLeft && (
-          <div className="col-6">
-            <img
-              className={`w-100 ${styles.newsImage}`}
-              src={imageSrc}
-              alt={imageAlt}
-            />
+          <div className="col-12 col-md-5">
+            <div className={styles.imageWrap}>
+              <img src={imageSrc} alt={imageAlt} />
+            </div>
           </div>
         )}
 
       </div>
-    </div>
+    </article>
   );
 }
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "bootstrap";
 import styles from "./careerForm.module.scss";
 
 // Form data interface
@@ -186,19 +185,12 @@ function CareerForm() {
 
   return (
     <div className="col-12 col-lg-6 scroll-section slide-in-right">
-      <div className={`mx-5 px-4 py-5 ${styles.careerBox}`}>
+      <div className={`p-4 p-md-5 ${styles.careerBox}`}>
         <h2 className="text-start py-2 mb-4">Fill Out The Form:</h2>
 
         {/* Submitting State */}
         {isSubmitting && (
-          <div
-            className="alert d-flex align-items-center gap-3"
-            style={{
-              backgroundColor: "#e8f0fe",
-              color: "#153A69",
-              border: "1px solid #153A69",
-            }}
-          >
+          <div className={`alert d-flex align-items-center gap-3 ${styles.alert} ${styles.alertInfo}`}>
             <div className="spinner-border spinner-border-sm" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
@@ -208,14 +200,7 @@ function CareerForm() {
 
         {/* Success State */}
         {isSuccess && (
-          <div
-            className="alert d-flex align-items-center gap-3"
-            style={{
-              backgroundColor: "#e6f4ea",
-              color: "#153A69",
-              border: "1px solid #153A69",
-            }}
-          >
+          <div className={`alert d-flex align-items-center gap-3 ${styles.alert} ${styles.alertSuccess}`}>
             <img
               src="../assets/images/icons/successful.png"
               width="30"
@@ -230,14 +215,7 @@ function CareerForm() {
 
         {/* Error State */}
         {isError && (
-          <div
-            className="alert d-flex align-items-center gap-3"
-            style={{
-              backgroundColor: "#fce8e8",
-              color: "#153A69",
-              border: "1px solid #153A69",
-            }}
-          >
+          <div className={`alert d-flex align-items-center gap-3 ${styles.alert} ${styles.alertError}`}>
             <img
               src="../assets/images/icons/warning.png"
               width="30"

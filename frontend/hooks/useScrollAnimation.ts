@@ -37,34 +37,49 @@ const useScrollAnimation = () => {
     };
 
     // ---- Sections Observer ----
+    // Sections are visible by default (see global.scss). Here we only mark
+    // the ones that are actually below the fold on mount as `.pending`, so
+    // only those animate in on scroll — nothing above the fold ever starts
+    // invisible, so there's no flash-of-invisible-content on load.
     const initSectionObserver = () => {
-      const sections = document.querySelectorAll('.scroll-section');
+      const sections = document.querySelectorAll<HTMLElement>('.scroll-section');
 
-      if ('IntersectionObserver' in window && window.innerWidth >= 768) {
-        const sectionObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-              } else {
-                entry.target.classList.remove('visible');
-              }
-            });
-          },
-          { threshold: 0.2, rootMargin: '0px' }
-        );
-
-        sections.forEach((section) => sectionObserver.observe(section));
-
-        // Cleanup
-        return () => {
-          sections.forEach((section) => sectionObserver.unobserve(section));
-        };
-
-      } else {
-        // Fallback: show all sections immediately on mobile or unsupported browsers
-        sections.forEach((section) => section.classList.add('visible'));
+      if (!('IntersectionObserver' in window) || window.innerWidth < 768) {
+        return;
       }
+
+      const viewportHeight = window.innerHeight;
+      const belowFold: HTMLElement[] = [];
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const alreadyInView = rect.top < viewportHeight && rect.bottom > 0;
+        if (!alreadyInView) {
+          section.classList.add('pending');
+          belowFold.push(section);
+        }
+      });
+
+      if (belowFold.length === 0) return;
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              sectionObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2, rootMargin: '0px' }
+      );
+
+      belowFold.forEach((section) => sectionObserver.observe(section));
+
+      // Cleanup
+      return () => {
+        belowFold.forEach((section) => sectionObserver.unobserve(section));
+      };
     };
 
     // ---- Video Handler ----

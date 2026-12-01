@@ -1,3 +1,49 @@
-$primary_color: #153A69; 
-$black: black; 
-$white: white;
+// ---- Brand colors ----
+$primary_color: #153A69;
+$primary_dark: #0D2745;
+$primary_light: #2E5C9A;
+$primary_tint: #EAF0F8; // very light navy wash, for section backgrounds
+
+$accent: #C9A24B;
+$accent_dark: #A07F2E;
+$accent_tint: #F6EEDA;
+
+$black: #15181D;
+$white: #FFFFFF;
+
+// ---- Neutral scale ----
+$gray_900: #1C232E;
+$gray_700: #3F4A5A;
+$gray_500: #6B7686;
+$gray_300: #AEB6C2;
+$gray_200: #D8DEE6;
+$gray_100: #F3F5F8;
+
+// ---- Feedback ----
+$success: #2E7D4F;
+$error: #C0392B;
+
+// ---- Spacing scale (4px base) ----
+$space_1: 4px;
+$space_2: 8px;
+$space_3: 12px;
+$space_4: 16px;
+$space_5: 24px;
+$space_6: 32px;
+$space_7: 48px;
+$space_8: 64px;
+
+// ---- Shape & elevation ----
+$radius_sm: 6px;
+$radius_md: 12px;
+$radius_lg: 20px;
+
+$shadow_sm: 0 2px 8px rgba(21, 24, 29, 0.08);
+$shadow_md: 0 8px 24px rgba(21, 24, 29, 0.12);
+$shadow_lg: 0 16px 40px rgba(21, 24, 29, 0.16);
+
+// ---- Layout ----
+$container_max: 1280px;
+
+// ---- Motion ----
+$ease: cubic-bezier(0.4, 0, 0.2, 1);

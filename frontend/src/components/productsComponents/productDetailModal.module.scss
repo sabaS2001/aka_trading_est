@@ -1,0 +1,332 @@
+@use "../../style/variables.scss" as *;
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    background: rgba(13, 18, 27, 0.6);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space_5;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background-color: $white;
+    border-radius: $radius_lg;
+    box-shadow: $shadow_lg;
+    animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.closeBtn {
+    position: sticky;
+    top: $space_4;
+    float: right;
+    margin-right: $space_4;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: $gray_100;
+    color: $gray_700;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: background-color 0.2s $ease, color 0.2s $ease, transform 0.2s $ease;
+
+    &:hover {
+        background: $primary_color;
+        color: $white;
+        transform: rotate(90deg);
+    }
+}
+
+.statusState {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $space_7;
+
+    h3 {
+        color: $primary_color;
+        margin-bottom: $space_2;
+    }
+
+    p {
+        color: $gray_500;
+        margin-bottom: $space_5;
+    }
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid $gray_200;
+    border-top-color: $primary_color;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space_6;
+    padding: $space_6 $space_6 $space_7;
+    clear: both;
+}
+
+// ---- Gallery (left) ----
+.gallery {
+    display: flex;
+    flex-direction: column;
+}
+
+.mainImageContainer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: $radius_md;
+    overflow: hidden;
+    background-color: $gray_100;
+}
+
+.mainImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s $ease;
+
+    &:hover {
+        transform: scale(1.03);
+    }
+}
+
+.mainVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.imageLabel {
+    position: absolute;
+    bottom: $space_3;
+    left: $space_3;
+    background: rgba(13, 18, 27, 0.65);
+    color: $white;
+    font-size: 0.8rem;
+    padding: $space_1 $space_3;
+    border-radius: $radius_sm;
+    backdrop-filter: blur(4px);
+}
+
+.thumbRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space_2;
+    margin-top: $space_3;
+}
+
+.decorLabel {
+    font-family: "Merriweather_Medium";
+    font-size: 0.85rem;
+    color: $gray_500;
+    margin: $space_4 0 0;
+}
+
+.thumb {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: $radius_sm;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    padding: 0;
+    background: $gray_100;
+    flex-shrink: 0;
+    transition: border-color 0.2s $ease;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    &:hover {
+        border-color: $primary_light;
+    }
+}
+
+.thumbActive {
+    border-color: $primary_color;
+}
+
+.playIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: $primary_color;
+    background-color: $gray_200;
+}
+
+// ---- Info (right) ----
+.info {
+    display: flex;
+    flex-direction: column;
+}
+
+.eyebrow {
+    font-family: "Merriweather_SemiBold";
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $accent_dark;
+    margin-bottom: $space_2;
+}
+
+.title {
+    color: $primary_color;
+    margin: 0 0 $space_2;
+}
+
+.subtitle {
+    color: $gray_500;
+    margin-bottom: $space_5;
+}
+
+.tabs {
+    display: flex;
+    gap: $space_2;
+    border-bottom: 1px solid $gray_200;
+    margin-bottom: $space_4;
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: $space_2 $space_1;
+    margin-bottom: -1px;
+    font-family: "Merriweather_Medium";
+    font-size: 0.9rem;
+    color: $gray_500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s $ease, border-color 0.2s $ease;
+
+    &:hover {
+        color: $primary_color;
+    }
+}
+
+.tabActive {
+    color: $primary_color;
+    border-bottom-color: $primary_color;
+}
+
+.tabContent {
+    color: $gray_700;
+    line-height: 1.7;
+    margin-bottom: $space_5;
+}
+
+.properties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space_3;
+    margin-bottom: $space_6;
+}
+
+.propertyCard {
+    display: flex;
+    align-items: center;
+    gap: $space_3;
+    padding: $space_3;
+    border: 1px solid $gray_200;
+    border-radius: $radius_sm;
+    background-color: $primary_tint;
+}
+
+.propertyIcon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.propertyLabel {
+    margin: 0;
+    font-size: 0.78rem;
+    color: $gray_500;
+}
+
+.propertyValue {
+    margin: 0;
+    font-family: "Merriweather_Medium";
+    color: $primary_color;
+}
+
+.inquireBtn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+// ---- Responsive ----
+@media (max-width: 767.98px) {
+    .backdrop {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .modal {
+        max-height: 94vh;
+        border-radius: $radius_lg $radius_lg 0 0;
+        animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .body {
+        grid-template-columns: 1fr;
+        padding: $space_5 $space_5 $space_6;
+        gap: $space_5;
+    }
+
+    .properties {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}

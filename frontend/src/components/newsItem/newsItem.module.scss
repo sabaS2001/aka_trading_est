@@ -1,77 +1,97 @@
 @use "../../style/variables.scss" as *;
-@use "../../style/global.scss" as *;
 
 .news_items {
-    padding-block: 5%;
-    margin-inline: 15%;
-    border-bottom: 2px solid;
-    border-color: rgba(21, 58, 105, 0.3);
+    overflow: hidden;
+}
+
+.imageWrap {
+    height: 100%;
+    min-height: 240px;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: $space_6;
 
     h2 {
-        font-family: "Merriweather_Light" !important;
-        color: #153A69;
-        margin-bottom: 3%;
+        font-family: "Merriweather_Medium";
+        color: $primary_color;
+        font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+        margin-bottom: $space_4;
     }
 
     p {
-        font-family: "Merriweather_Regular" !important;
-        font-size: large !important;
+        font-family: "Merriweather_Light";
+        font-size: 1rem;
+        color: $gray_700;
     }
 }
 
 .date {
-    border: #153A69 0.2px solid;
-    border-radius: 10px;
-    box-shadow: 0px 2px 5px rgba(21, 58, 105, 0.3);
+    border: 1px solid $gray_200;
+    border-radius: $radius_sm;
     width: max-content;
-    padding-inline: 1%;
+    padding: $space_2 $space_4;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    margin-bottom: $space_4;
 
     .date_num {
-        font-family: "Merriweather_Medium" !important;
-        font-size: 36px;
-        color: #153A69;
+        font-family: "Merriweather_SemiBold";
+        font-size: 1.75rem;
+        color: $primary_color;
+        line-height: 1.1;
     }
 
     .line {
         width: 100%;
-        border: 1px solid #153A69;
-        margin: 0.5rem 0;
+        border: none;
+        border-top: 1px solid $gray_200;
+        margin: $space_1 0;
     }
 
     .date_year {
-        font-family: "Merriweather_Light" !important;
-        font-size: 15px;
-        color: #153A69;
-    }
-}
-
-.newsImage {
-    height: 430px;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
-    border-radius: 50px;
-    transition: transform 0.3s ease-in-out;
-
-    &:hover {
-        transform: scale(1.05);
+        font-family: "Merriweather_Light";
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        color: $gray_500;
     }
 }
 
 .socialIcons {
-    margin-top: 5%;
+    margin-top: $space_5;
     display: flex;
-    gap: 10px;
+    gap: $space_3;
 
     img {
-        width: 25px;
-        height: 25px;
-        transition: transform 0.3s ease-in-out;
+        width: 20px;
+        height: 20px;
+        transition: transform 0.2s $ease;
     }
 
     a:hover img {
-        transform: scale(1.2);
+        transform: scale(1.15);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .imageWrap {
+        min-height: 220px;
+    }
+
+    .body {
+        padding: $space_5;
     }
 }

@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
-import NavBarDark from "../../components/navbarDark/navbarDark";
+import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
-import "bootstrap";
 import styles from "./references.module.scss";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
 import referenceData  from "../../../data/reference.ts";
@@ -45,98 +44,40 @@ function References() {
     return pages;
   };
 
-  // Split current page items into rows of 3
-  const getCurrentPageRows = () => {
-    const items = getCurrentPageItems();
-    const rows = [];
-    for (let i = 0; i < items.length; i += 3) {
-      rows.push(items.slice(i, i + 3));
-    }
-    return rows;
-  };
-
   return (
     <Fragment>
-      <NavBarDark />
+      <Navbar />
       <main className={styles.reference_page}>
         {/* Banner Section */}
-        <div
-          className={`d-flex justify-content-center align-items-center mx-auto ${styles.banner}`}
-        >
-          <div className={`${styles.text} mt-5 pt-5`}>
-            <h1 className="text-start">References</h1>
-            <h5 className="text-center">
+        <div className={styles.banner}>
+          <div className="container">
+            <h1 className="text-white">References</h1>
+            <p className={styles.bannerLead}>
               Discover our portfolio of projects, showcasing our commitment to
               excellence and innovation in every build.
-            </h5>
+            </p>
           </div>
-          <svg viewBox="-10 -10 220 220" className={styles.banner_svg}>
-            <circle
-              className={styles.big_circle}
-              cx="100"
-              cy="100"
-              r="100"
-            ></circle>
-            <circle
-              className={styles.small_circle}
-              cx="100"
-              cy="100"
-              r="50"
-            ></circle>
-          </svg>
         </div>
 
         {/* Our Work Section */}
         <section className={styles.work}>
-          {/* SVG Decoration */}
-          <svg viewBox="-10 -10 220 220" className={styles.work_svg}>
-            <circle
-              className={styles.big_circle}
-              cx="100"
-              cy="100"
-              r="100"
-            ></circle>
-            <circle
-              className={styles.small_circle}
-              cx="100"
-              cy="100"
-              r="50"
-            ></circle>
-          </svg>
-
-          <div className={`container-fluid ${styles.container}`}>
-            {/* Dynamically render rows of 3 items */}
-            {getCurrentPageRows().map((row, rowIndex) => (
-              <div
-                key={rowIndex}
-                className={`row align-items-md-center scroll-section ${styles.row}`}
-              >
-                {row.map((item) => (
-                  <div className="col-md-4" key={item.id}>
-                    <div
-                      className={`h-auto bg-body-tertiary border rounded-3 ${styles.box}`}
-                    >
-                      <img
-                        className="rounded-3"
-                        src={item.imageSrc}
-                        alt={item.imageAlt}
-                      />
-                      <div className="p-5">
-                        <h6>{item.category}</h6>
-                        <h2>{item.title}</h2>
-                        <hr className="featurette-divider w-80 mx-auto my-2 py-2" />
-                        <p>{item.description}</p>
-                        <a
-                          className={`text-black text-decoration-none ${styles.button}`}
-                        >
-                          View More
-                        </a>
-                      </div>
+          <div className="container">
+            <div className="row g-4">
+              {getCurrentPageItems().map((item) => (
+                <div className="col-md-4 scroll-section" key={item.id}>
+                  <div className={`card-aka hoverable ${styles.box}`}>
+                    <div className={styles.imageWrap}>
+                      <img src={item.imageSrc} alt={item.imageAlt} />
+                    </div>
+                    <div className={styles.cardBody}>
+                      <span className="eyebrow">{item.category}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
                     </div>
                   </div>
-                ))}
-              </div>
-            ))}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

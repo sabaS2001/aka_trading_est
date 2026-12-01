@@ -1,9 +1,8 @@
 import { Fragment, useEffect } from "react";
-import NavBarDark from "../../components/navbarDark/navbarDark";
+import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
 import CareerForm from "../../components/forms/careerForm";
-import "bootstrap";
 import styles from "./careers.module.scss";
 
 function Career() {
@@ -15,20 +14,24 @@ function Career() {
 
   return (
     <Fragment>
-      <NavBarDark />
+      <Navbar transparent />
       <main className={styles.career_page}>
-        <section className="mb-5 mx-auto">
-          {/* Career Text */}
-          <div className={`pb-5 scroll-section ${styles.careerText}`}>
-            <p className="text-center" style={{ color: "#153A69" }}>
-              Interested in Becoming Part of the <br />
-              AKA Trading Est. Team?
+        {/* Banner Section */}
+        <div className={styles.banner}>
+          <div className="container">
+            <h1 className="text-white">Careers</h1>
+            <p className={styles.bannerLead}>
+              Interested in becoming part of the AKA Trading Est. team? We're
+              always looking for talented people to help us build what's next.
             </p>
           </div>
+        </div>
 
-          <div className="row mt-5 mx-0 justify-content-center">
-            {/* Second Column: Careers Form */}
-            <CareerForm />
+        <section className={styles.formSection}>
+          <div className="container">
+            <div className="row justify-content-center">
+              <CareerForm />
+            </div>
           </div>
         </section>
       </main>

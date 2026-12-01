@@ -1,11 +1,27 @@
 import { Fragment, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-import "bootstrap/";
 import styles from "./home.module.scss";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
+
+const services = [
+  {
+    photo: "/assets/images/Items/construction/sealents/sealants.jpg",
+    title: "Construction Materials",
+    description: "Sealants, adhesives, and building chemicals from leading global manufacturers.",
+  },
+  {
+    photo: "/assets/images/others/woodDecorSwatches.webp",
+    title: "Wood Industry Supplies",
+    description: "High-grade boards, laminates, and edgebanding for furniture and joinery.",
+  },
+  {
+    photo: "/assets/images/products/test.jpg",
+    title: "Building Cladding Materials",
+    description: "Weather-resistant HPL cladding systems backed by a 10-year warranty.",
+  },
+];
 
 function Home() {
   useEffect(() => {
@@ -18,300 +34,182 @@ function Home() {
 
   return (
     <Fragment>
-      <Navbar />
-      {/* <!-- Carousel --> */}
-      <section
-        id="myCarousel"
-        className={styles.myCarousel}
-        style={{ marginTop: 0, paddingTop: "0" }}
-      >
-        <div
-          id="carouselExampleCaptions"
-          className="carousel slide"
-          data-bs-ride="carousel"
-        >
-          <div className="carousel-indicators">
-            <button
-              type="button"
-              data-bs-target="#carouselExampleCaptions"
-              data-bs-slide-to="0"
-              className="active"
-              aria-current="true"
-              aria-label="Slide 1"
-            ></button>
-            <button
-              type="button"
-              data-bs-target="#carouselExampleCaptions"
-              data-bs-slide-to="1"
-              aria-label="Slide 2"
-            ></button>
+      <Navbar transparent />
+
+      {/* <!-- Hero --> */}
+      <section className={styles.hero}>
+        <div className={styles.heroOverlay} />
+        <div className="container h-100">
+          <div className={`row h-100 align-items-center ${styles.heroRow}`}>
+            <div className="col-lg-7">
+              <span className={`eyebrow ${styles.heroEyebrow}`}>Est. 1998 &middot; Amman, Jordan</span>
+              <h1 className={styles.heroTitle}>
+                Engineering Vision,<br />Building Reality
+              </h1>
+              <p className={styles.heroLead}>
+                AKA Trading Est. delivers construction materials, wood
+                industry supplies, and building cladding solutions to
+                contractors, architects, and developers across the
+                Middle East.
+              </p>
+              <div className={styles.heroActions}>
+                <Link to="/products" className="btn-aka btn-aka-accent">
+                  Explore Products
+                </Link>
+                <Link to="/contact" className="btn-aka btn-aka-outline-light">
+                  Get In Touch
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="carousel-inner">
-            <div className="carousel-item active" data-bs-interval="5000">
-              <div className="container-fluid d-flex" id={styles.carouselItem1}>
-                <div className="row w-100">
-                  <div className="col-md-6 text-center d-flex flex-column align-items-center"></div>
-                  <div className="col-md-6 d-flex flex-column align-items-end justify-content-center">
-                    <div className="d-flex" id={styles.firstContainer}>
-                      <img
-                        src="../assets/images/others/heroLogo.svg"
-                        alt="AKA Trading Est Logo"
-                      />
-                    </div>
+        </div>
+      </section>
+
+      {/* <!-- About Us Section --> */}
+      <section className={`${styles.aboutUs} scroll-section`}>
+        <div className="container">
+          <div className="row align-items-center g-5">
+            <div className="col-lg-6 order-2 order-lg-1">
+              <span className="eyebrow">Who Are We?</span>
+              <h2 className={styles.sectionTitle}>AKA Trading Est.</h2>
+              <p className="lead">
+                AKA is a leading provider of innovative construction and building
+                materials, established in 1998 in Amman, Jordan. With over two
+                decades of experience, the company specializes in introducing
+                cutting-edge technologies to the Middle East market, focusing on
+                construction materials, wood industry supplies, and building
+                cladding solutions.
+              </p>
+              <p className="lead">
+                AKA serves a diverse clientele, including contractors, architects,
+                developers, and homeowners, delivering high-quality products that
+                enhance durability, sustainability, and aesthetic appeal in
+                construction projects.
+              </p>
+              <Link to="/about" className="btn-aka btn-aka-outline">
+                Explore More
+              </Link>
+            </div>
+            <div className="col-lg-6 order-1 order-lg-2">
+              <div className={styles.aboutImageWrap}>
+                <img
+                  src="../assets/images/others/akaBuilding.jpg"
+                  alt="AKA Trading Est headquarters"
+                  className={styles.aboutImage}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* <!-- Service Section --> */}
+      <section className={`${styles.services} scroll-section`}>
+        <div className="container">
+          <div className="section-heading center">
+            <span className="eyebrow">What We Offer</span>
+            <h2>Our Services</h2>
+          </div>
+          <div className="row g-4">
+            {services.map((service) => (
+              <div className="col-md-4" key={service.title}>
+                <div className={`card-aka hoverable ${styles.serviceCard}`}>
+                  <div className={styles.serviceCardPhoto}>
+                    <img src={service.photo} alt={service.title} />
+                  </div>
+                  <div className={styles.serviceCardBody}>
+                    <h5>{service.title}</h5>
+                    <p>{service.description}</p>
+                    <Link to="/products" className={styles.cardLink}>
+                      View More <span>&rarr;</span>
+                    </Link>
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="carousel-item" data-bs-interval="56000">
-              <div className="container-fluid d-flex" id={styles.carouselItem2}>
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  id={styles.carouselVideo}
-                  className="w-100"
-                >
-                  <source
-                    src="../assets/videos/eventVideo.mp4"
-                    type="video/mp4"
-                  />
-                </video>
-              </div>
-            </div>
+            ))}
           </div>
-          <button
-            className="carousel-control-prev"
-            type="button"
-            data-bs-target="#carouselExampleCaptions"
-            data-bs-slide="prev"
-          >
-            <span
-              className="carousel-control-prev-icon"
-              aria-hidden="true"
-            ></span>
-            <span className="visually-hidden">Previous</span>
-          </button>
-          <button
-            className="carousel-control-next"
-            type="button"
-            data-bs-target="#carouselExampleCaptions"
-            data-bs-slide="next"
-          >
-            <span
-              className="carousel-control-next-icon"
-              aria-hidden="true"
-            ></span>
-            <span className="visually-hidden">Next</span>
-          </button>
         </div>
       </section>
-      {/* <!-- End of Carousel --> */}
-      {/* <!-- Horizontal Line --> */}
-      <hr
-        className="featurette-divider w-50 mx-auto my-5 py-2 scroll-section"
-        id={styles.featuretteDivider}
-      ></hr>
-      {/* <!-- About Us Section --> */}
-      <section className={`${styles.aboutUs} py-3 mt-5 scroll-section`}>
-        <div className="row justify-content-center">
-          <div className="col-md-4 d-flex flex-column align-items-start justify-content-center">
-            <h5 className={`${styles.featuretteHeading} mb-2 fw-bold`}>
-              Who Are We?
-            </h5>
-            <h1 className={`${styles.featuretteHeading} my-3 fw-bold`}>
-              AKA Trading Est.
-            </h1>
-            <p className={styles.lead}>
-              AKA is a leading provider of innovative construction and building
-              materials, established in 1998 in Amman, Jordan. With over two
-              decades of experience, the company specializes in introducing
-              cutting-edge technologies to the Middle East market, focusing on
-              construction materials, wood industry supplies, and building
-              cladding solutions. AKA serves a diverse clientele, including
-              contractors, architects, developers, and homeowners, delivering
-              high-quality products that enhance durability, sustainability, and
-              aesthetic appeal in construction projects.{" "}
+
+      {/* <!-- Our Work Section (References) --> */}
+      {/* <section className={`${styles.work} scroll-section`}>
+        <div className="container">
+          <div className="section-heading center">
+            <span className="eyebrow">Our Portfolio</span>
+            <h2>Our Cladding Work Showcase</h2>
+            <p className="lead">
+              Explore our portfolio of HPL cladding projects, where we've
+              transformed homes and businesses with weather-resistant exterior
+              doors. From vibrant color selections to long-lasting protection,
+              each installation reflects our commitment to quality and style.
+              Backed by our 10-year warranty, these projects stand the test of
+              time.
             </p>
-            <a className="text-decoration-none" id={styles.button}>
-              <div className="d-flex flex-row ">
-                <span>Explore More</span>
-              </div>
-            </a>
           </div>
-          {/* <!-- The Building Image --> */}
-          <div className="col-md-5 d-flex flex-column align-items-start justify-content-center">
-            <img
-              className="featurette-image img-fluid mx-auto"
-              data-src="holder.js/500x500/auto"
-              alt="500x500"
-              src="../assets/images/others/akaBuilding.jpg"
-              data-holder-rendered="true"
-              style={{ width: "500px", height: "500px" }}
-            />
-          </div>
-        </div>
-      </section>
-      {/* <!-- End of About Us --> */}
-      {/* <!-- Horizontal Line --> */}
-      <hr
-        className="featurette-divider w-50 mx-auto my-5 py-2 scroll-section"
-        id={styles.featuretteDivider}
-      ></hr>
-      {/* <!-- Service Section --> */}
-      <section className={`${styles.services} scroll-section`}>
-        <h1 className={`${styles.featuretteHeading} text-center my-5`}>
-          Our Services
-        </h1>
-        <div className="container">
-          {/* <!-- Three columns of text below the carousel --> */}
-          <div className="row">
-            <div className="col-lg-4 d-flex flex-column align-items-center ">
-              <img
-                className="mb-4"
-                src="../assets/images/icons/ConstructionMaterial.png"
-                alt="Generic placeholder image"
-                width="200"
-                height="200"
-              />
-              <h5 className={styles.h5}>Construction Materials</h5>
-              <a className="text-decoration-none" id={styles.button}>
-                <div className="d-flex flex-row ">
-                  <span>View More</span>
-                </div>
-              </a>
-            </div>
-            <div className="col-lg-4 d-flex flex-column align-items-center">
-              <img
-                className="mb-4"
-                src="../assets/images/icons/WoodIndustry.png"
-                alt="Generic placeholder image"
-                width="200"
-                height="200"
-              />
-              <h5>Wood Industry Suppliers</h5>
-              <a className="text-decoration-none" id={styles.button}>
-                <div className="d-flex flex-row ">
-                  <span>View More</span>
-                </div>
-              </a>
-            </div>
-            <div className="col-lg-4 d-flex flex-column align-items-center">
-              <img
-                className="mb-4"
-                src="../assets/images/icons/BuildingCladding.png"
-                alt="Generic placeholder image"
-                width="200"
-                height="200"
-              />
-              <h5>Building Cladding Materials</h5>
-              <a className="text-decoration-none" id={styles.button}>
-                <div className="d-flex flex-row ">
-                  <span>View More</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* <!-- End of Service Section --> */}
-      {/* <!-- horizontal line --> */}
-      <hr
-        className="featurette-divider w-50 mx-auto my-5 py-2 scroll-section"
-        id={styles.featuretteDivider}
-      ></hr>
-      {/* <!-- Our Work Section --> */}
-      <section className={`${styles.work} scroll-section`}>
-        <h1 className={`${styles.featuretteHeading} text-center my-3`}>
-          Our Cladding Work Showcase
-        </h1>
-        <div className={`${styles.para} my-4 py-3`}>
-          <p className="text-center">
-            Explore our portfolio of HPL cladding projects, where we've
-            transformed homes and businesses with weather-resistant exterior
-            doors. From vibrant color selections to long-lasting protection,
-            each installation reflects our commitment to quality and style.
-            Backed by our 10-year warranty, these projects stand the test of
-            time.
-          </p>
-        </div>
-        <div className="container">
-          <div className="row align-items-md-stretch">
+          <div className="row g-4">
             <div className="col-md-6">
-              <div
-                className="h-auto bg-body-tertiary border rounded-3"
-                id="{styles.box1}"
-              >
+              <div className={`card-aka hoverable ${styles.workCard}`}>
                 <img
-                  className="rounded-3"
-                  id={styles.images}
+                  className={styles.workImage}
                   src="../assets/images/others/cladding.jpg"
+                  alt="AKA building cladding installation"
                 />
-                <div className="p-5">
-                  <h5>References</h5>
-                  <h2>AKA Building Cladding</h2>
-                  <hr
-                    className="featurette-divider w-80 mx-auto my-2 py-2"
-                    id={styles.featuretteDivider}
-                  ></hr>
+                <div className={styles.workBody}>
+                  <span className="eyebrow">References</span>
+                  <h3>AKA Building Cladding</h3>
                   <p>
                     Exclusive HPL colors for cladding: Choose from 12+ shades
                     backed by a 10-year warranty.
                   </p>
-                  <a
-                    className="text-black text-decoration-none"
-                    id={styles.button}
-                    href="../reference.html"
-                    target="_blank"
-                  >
+                  <Link to="/reference" className="btn-aka btn-aka-outline">
                     View More
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
             <div className="col-md-6">
-              <div
-                className="h-auto bg-body-tertiary border rounded-3"
-                id="{styles.box1}"
-              >
+              <div className={`card-aka hoverable ${styles.workCard}`}>
                 <img
-                  className="rounded-3 h-50"
-                  id={styles.images}
+                  className={styles.workImage}
                   src="../assets/images/others/secondCladding.jpg"
-                  alt="Cladding Image"
-                  style={{
-                    width: "-webkit-fill-available",
-                    height: "250px",
-                    objectFit: "cover",
-                  }}
+                  alt="AKA building cladding installation"
                 />
-                <div className="p-5">
-                  <h5>References</h5>
-                  <h2>AKA Building Cladding</h2>
-                  <hr
-                    className="featurette-divider w-80 mx-auto my-2 py-2"
-                    id={styles.featuretteDivider}
-                  ></hr>
+                <div className={styles.workBody}>
+                  <span className="eyebrow">References</span>
+                  <h3>AKA Building Cladding</h3>
                   <p>
                     Transform your home with HPL cladding – over 12 colors
                     available, guaranteed for 10 years.
                   </p>
-                  <a
-                    className="text-black text-decoration-none"
-                    id={styles.button}
-                    href="./reference"
-                    target="_blank"
-                  >
-                    View More{" "}
-                  </a>
+                  <Link to="/reference" className="btn-aka btn-aka-outline">
+                    View More
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </section> */}
+
+      {/* <!-- Location Section --> */}
+      <section className={`${styles.location} scroll-section`}>
+        <div className="container">
+          <div className="section-heading center">
+            <span className="eyebrow">Find Us</span>
+            <h2>Our Location</h2>
+          </div>
+          <div className={styles.locationEmbed}>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3387.3851235726975!2d35.91334049999999!3d31.8961319!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca7aeb6689be5%3A0xff926844807a76d8!2sAKA%20Trading%20Est!5e0!3m2!1sen!2sjo!4v1763206679123!5m2!1sen!2sjo"
+              title="AKA Trading Est location"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
       </section>
-      {/* <!-- End of Our Work Section --> */}
 
       <Footer />
     </Fragment>

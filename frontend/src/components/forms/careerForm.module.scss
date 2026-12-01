@@ -1,71 +1,111 @@
 @use "../../style/variables.scss" as *;
-@use "../../style/global.scss" as *;
-
-
-@keyframes underline {
-    from {
-        width: 0;
-    }
-    to {
-        width: 100%;
-    }
-}
-
 
 .careerBox {
-    background-color: white;
-    width: -webkit-fill-available;
-    border: #153A69 solid 2px;
-    border-radius: 20px;
+    background-color: $white;
+    width: 100%;
+    border-radius: $radius_lg;
+    box-shadow: $shadow_md;
 
     h2 {
         width: fit-content;
-        color: #153A69;
-        border-bottom: #153A69 solid 2px;
+        color: $primary_color;
+        border-bottom: $accent solid 3px;
+        padding-bottom: $space_2;
     }
 
     label {
-        color: #153A69;
-        font-size: large;
+        color: $gray_700;
+        font-family: 'Merriweather_Medium';
+        font-size: 0.95rem;
 
         span {
-            color: red;
+            color: $error;
         }
+    }
+
+    .alert {
+        border-radius: $radius_sm;
+        font-family: 'Merriweather_Light';
+        margin-bottom: $space_4;
+    }
+
+    .alertInfo {
+        background-color: $primary_tint;
+        color: $primary_color;
+        border: 1px solid rgba(21, 58, 105, 0.25);
+    }
+
+    .alertSuccess {
+        background-color: rgba(46, 125, 79, 0.1);
+        color: $success;
+        border: 1px solid rgba(46, 125, 79, 0.3);
+    }
+
+    .alertError {
+        background-color: rgba(192, 57, 43, 0.08);
+        color: $error;
+        border: 1px solid rgba(192, 57, 43, 0.3);
     }
 
     :global(.form-control) {
-        background-color: white;
-        border: 1px solid #153A69 !important;
+        background-color: $gray_100;
+        border: 1px solid $gray_200 !important;
+        border-radius: $radius_sm !important;
         width: 100%;
         height: 50px;
+        transition: border-color 0.2s $ease, box-shadow 0.2s $ease, background-color 0.2s $ease;
+
+        &:focus {
+            border-color: $primary_color !important;
+            box-shadow: 0 0 0 3px rgba(21, 58, 105, 0.12);
+            background-color: $white;
+        }
+
+        &:global(.is-invalid) {
+            border-color: $error !important;
+        }
+
+        &:global(.is-valid) {
+            border-color: $success !important;
+        }
+    }
+
+    :global(.invalid-feedback) h6 {
+        color: $error;
+        font-size: 0.85rem;
+        font-family: 'Merriweather_Regular';
+        margin-top: $space_1;
     }
 
     button {
-        border: #153A69 solid 1px;
-        border-radius: 10px;
-        color: white;
-        width: 50%;
-        font-size: large;
-        padding: 7px;
-        background-color: #153A69;
+        border: 2px solid $primary_color;
+        border-radius: $radius_sm;
+        color: $white;
+        width: 100%;
+        max-width: 280px;
+        font-size: 1rem;
+        font-family: 'Merriweather_Medium';
+        padding-block: $space_3;
+        background-color: $primary_color;
+        transition: background-color 0.2s $ease, color 0.2s $ease, transform 0.2s $ease;
 
-        &:hover {
-            background-color: white;
-            color: #153A69;
-            transition: background-color 0.1s ease-in-out,
-                        color 0.3s ease-in-out;
+        &:hover:not(:disabled) {
+            background-color: $accent;
+            border-color: $accent;
+            transform: translateY(-2px);
         }
 
-        &:active {
-            background-color: white;
-            color: #153A69;
+        &:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
     }
 }
 
 .fileInput {
     :global(.form-control) {
-        border: 1px solid #153A69 !important;
+        border: 1px solid $gray_200 !important;
         height: auto;
+        padding: $space_3 $space_4;
     }
 }

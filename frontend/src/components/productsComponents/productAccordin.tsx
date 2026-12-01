@@ -1,4 +1,3 @@
-import "bootstrap";
 import styles from "../../pages/products/products.module.scss";
 import type { Category, Subcategory } from "../../../types/productData";
 

@@ -1,11 +1,13 @@
+require('dotenv').config();
+
 const express = require('express');
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
 const multer = require('multer');
 const cors = require('cors');
-const categoryRoutes = require('./routes/categories');       
-const subcategoryRoutes = require('./routes/subcategories'); 
+const categoryRoutes = require('./routes/categories');
+const subcategoryRoutes = require('./routes/subcategories');
 const productRoutes = require('./routes/products');
-require('dotenv').config();
+const { careerApplicationEmail, contactMessageEmail, logoAttachment } = require('./utils/emailTemplates');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -13,7 +15,9 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(cors({
   origin: [
-    'http://localhost:5173',        // local development
+    // Vite picks the next free port when 5173 is taken, so allow any
+    // localhost port during local development rather than hardcoding one.
+    /^http:\/\/localhost:\d+$/,
     'https://www.aka-trading.com',  // production
   ],
 }));
@@ -42,51 +46,52 @@ const upload = multer({
   },
 });
 
-// Nodemailer transporter
-// With this:
-const transporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
-  port: 465,
-  secure: true,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-  tls: {
-    rejectUnauthorized: false,
-  },
-});
+// Resend client — RESEND_API_KEY and RESEND_FROM_EMAIL come from .env.
+// Built lazily (not at module load) so a missing key only breaks the
+// career/contact endpoints instead of crashing the whole server, since
+// `new Resend()` throws immediately if no key is passed.
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL;
+const TO_EMAIL = 'info@aka-trading.com';
+
+let resend = null;
+if (process.env.RESEND_API_KEY) {
+  resend = new Resend(process.env.RESEND_API_KEY);
+} else {
+  console.warn('RESEND_API_KEY is not set in .env — /api/career and /api/contact will return 500 until it is configured.');
+}
 
 // Career form endpoint
 app.post('/api/career', upload.single('cv'), async (req, res) => {
+  if (!resend) {
+    return res.status(500).json({ message: 'Email service is not configured.' });
+  }
   try {
     const { firstName, lastName, email, phoneNumber, position } = req.body;
     const cvFile = req.file;
 
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: [process.env.RECEIVER_EMAIL, process.env.RECEIVER_EMAIL_2],
+    const { html, text } = careerApplicationEmail({
+      firstName, lastName, email, phoneNumber, position, hasCv: !!cvFile,
+    });
+
+    const { error } = await resend.emails.send({
+      from: FROM_EMAIL,
+      to: TO_EMAIL,
+      replyTo: email,
       subject: `New Career Application - ${position}`,
-      html: `
-        <h2>New Career Application</h2>
-        <hr/>
-        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phoneNumber}</p>
-        <p><strong>Position:</strong> ${position}</p>
-        <hr/>
-        <p>CV attached below.</p>
-      `,
-      attachments: cvFile ? [
-        {
+      html,
+      text,
+      attachments: [
+        logoAttachment,
+        ...(cvFile ? [{
           filename: cvFile.originalname,
           content: cvFile.buffer,
           contentType: cvFile.mimetype,
-        },
-      ] : [],
-    };
+        }] : []),
+      ],
+    });
 
-    await transporter.sendMail(mailOptions);
+    if (error) throw error;
+
     res.status(200).json({ message: 'Application sent successfully!' });
 
   } catch (error) {
@@ -97,27 +102,28 @@ app.post('/api/career', upload.single('cv'), async (req, res) => {
 
 // Contact form endpoint
 app.post('/api/contact', async (req, res) => {
+  if (!resend) {
+    return res.status(500).json({ message: 'Email service is not configured.' });
+  }
   try {
     const { fullName, email, phoneNumber, companyName, inquiry } = req.body;
 
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: [process.env.RECEIVER_EMAIL, process.env.RECEIVER_EMAIL_2],
-      subject: `New Contact Message from ${fullName}`,
-      html: `
-        <h2>New Contact Form Message</h2>
-        <hr/>
-        <p><strong>Name:</strong> ${fullName}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phoneNumber}</p>
-        <p><strong>Company:</strong> ${companyName}</p>
-        <hr/>
-        <p><strong>Inquiry:</strong></p>
-        <p>${inquiry}</p>
-      `,
-    };
+    const { html, text } = contactMessageEmail({
+      fullName, email, phoneNumber, companyName, inquiry,
+    });
 
-    await transporter.sendMail(mailOptions);
+    const { error } = await resend.emails.send({
+      from: FROM_EMAIL,
+      to: TO_EMAIL,
+      replyTo: email,
+      subject: `New Contact Message from ${fullName}`,
+      html,
+      text,
+      attachments: [logoAttachment],
+    });
+
+    if (error) throw error;
+
     res.status(200).json({ message: 'Message sent successfully!' });
 
   } catch (error) {

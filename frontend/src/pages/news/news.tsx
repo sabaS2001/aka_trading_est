@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useState } from "react";
-import NavBarDark from "../../components/navbarDark/navbarDark";
+import { Link } from "react-router-dom";
+import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
 import NewsItem from "../../components/newsItem/newsItem";
-import "bootstrap";
 import styles from "./news.module.scss";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
 
@@ -87,136 +87,113 @@ function News() {
 
   return (
     <Fragment>
-      <NavBarDark />
+      <Navbar />
       <main className={styles.news_page}>
         {/* News Section */}
         <section className={styles.news}>
           {/* <!-- Banner Section --> */}
-          <div
-            id={styles.banner}
-            className="d-flex justify-content-center align-items-center mx-auto"
-          >
-            <div className={`${styles.text} mt-5 pt-5`}>
-              <h1 className={`${styles.h1} text-start`}>News</h1>
-              <h5 className={`${styles.h2} text-center`}>
+          <div className={styles.banner}>
+            <div className="container">
+              <h1 className="text-white">News</h1>
+              <p className={styles.bannerLead}>
                 Stay updated with the latest company news, milestones, and
                 achievements that highlight our journey of growth and success.
-              </h5>
+              </p>
             </div>
-            <svg viewBox="-10 -10 220 220">
-              <circle
-                className={styles.big_circle}
-                cx="100"
-                cy="100"
-                r="100"
-              ></circle>
-              <circle
-                className={styles.small_circle}
-                cx="100"
-                cy="100"
-                r="50"
-              ></circle>
-            </svg>
           </div>
 
-          {/* Render only current page news items */}
-          {getCurrentPageItems().map((item) => (
-            <NewsItem
-              key={item.id}
-              date_num={item.date_num}
-              date_year={item.date_year}
-              title={item.title}
-              description={item.description}
-              imageSrc={item.imageSrc}
-              imageAlt={item.imageAlt}
-              imageLeft={item.imageLeft}
-            />
-          ))}
+          <div className="container">
+            {/* Render only current page news items */}
+            <div className={styles.newsList}>
+              {getCurrentPageItems().map((item) => (
+                <NewsItem
+                  key={item.id}
+                  date_num={item.date_num}
+                  date_year={item.date_year}
+                  title={item.title}
+                  description={item.description}
+                  imageSrc={item.imageSrc}
+                  imageAlt={item.imageAlt}
+                  imageLeft={item.imageLeft}
+                />
+              ))}
+            </div>
 
-          {/* Pagination - only shows if more than ITEMS_PER_PAGE items */}
-          {totalPages > 1 && (
-            <div
-              className={`d-flex flex-row align-items-center justify-content-center mx-auto mt-5 ${styles.pagination}`}
-            >
-              <ul className="pagination pagination-md">
-                {/* Previous Button */}
-                <li
-                  className={`page-item ${currentPage === 1 ? "disabled" : ""}`}
-                >
-                  <a
-                    className="page-link"
-                    href="#"
-                    aria-label="Previous"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handlePageChange(currentPage - 1);
-                    }}
-                  >
-                    &laquo;
-                  </a>
-                </li>
-
-                {/* Page Numbers - dynamically generated */}
-                {getPageNumbers().map((page) => (
+            {/* Pagination - only shows if more than ITEMS_PER_PAGE items */}
+            {totalPages > 1 && (
+              <div
+                className={`d-flex flex-row align-items-center justify-content-center mx-auto mt-5 ${styles.pagination}`}
+              >
+                <ul className="pagination pagination-md">
+                  {/* Previous Button */}
                   <li
-                    key={page}
-                    className={`page-item ${currentPage === page ? "active" : ""}`}
+                    className={`page-item ${currentPage === 1 ? "disabled" : ""}`}
                   >
                     <a
                       className="page-link"
                       href="#"
+                      aria-label="Previous"
                       onClick={(e) => {
                         e.preventDefault();
-                        handlePageChange(page);
+                        handlePageChange(currentPage - 1);
                       }}
                     >
-                      {page}
+                      &laquo;
                     </a>
                   </li>
-                ))}
 
-                {/* Next Button */}
-                <li
-                  className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}
-                >
-                  <a
-                    className="page-link"
-                    href="#"
-                    aria-label="Next"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handlePageChange(currentPage + 1);
-                    }}
+                  {/* Page Numbers - dynamically generated */}
+                  {getPageNumbers().map((page) => (
+                    <li
+                      key={page}
+                      className={`page-item ${currentPage === page ? "active" : ""}`}
+                    >
+                      <a
+                        className="page-link"
+                        href="#"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handlePageChange(page);
+                        }}
+                      >
+                        {page}
+                      </a>
+                    </li>
+                  ))}
+
+                  {/* Next Button */}
+                  <li
+                    className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}
                   >
-                    &raquo;
-                  </a>
-                </li>
-              </ul>
-            </div>
-          )}
+                    <a
+                      className="page-link"
+                      href="#"
+                      aria-label="Next"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageChange(currentPage + 1);
+                      }}
+                    >
+                      &raquo;
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            )}
+          </div>
         </section>
 
         {/* Bottom Banner */}
-        <div
-          className={`d-flex justify-content-end mt-5 ${styles.bottom_banner}`}
-        >
-          <div
-            className={`text-start d-flex flex-column align-items-start ${styles.promoBtn}`}
-          >
-            <div>
-              <h1 className="text-white">Ready to Get Started?</h1>
-              <h5 className="text-white">
-                Contact us today to discuss your future project!
-              </h5>
-            </div>
-            <a
-              href="/contact"
-              className="btn"
-              role="button"
-              aria-pressed="true"
-            >
+        <div className={styles.bottom_banner}>
+          <div className={styles.bottomBannerOverlay} />
+          <div className={`container ${styles.promoBtn}`}>
+            <h2 className="text-white">Ready to Get Started?</h2>
+            <p className="text-white">
+              Contact us today to discuss your future project!
+            </p>
+            <Link to="/contact" className="btn-aka btn-aka-accent">
               Contact Us
-            </a>
+            </Link>
           </div>
         </div>
       </main>

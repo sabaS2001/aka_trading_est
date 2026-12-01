@@ -1,73 +1,102 @@
-@use "../../style/variables.scss"as *;
-@use "../../style/global.scss"as *;
+@use "../../style/variables.scss" as *;
 
 .contact_page {
-    padding-top: 200px;
-    width: 100vw !important;
-    // max-width: 100% !important;
-    margin: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    // box-sizing: border-box !important;
-    overflow-x: hidden !important;
-    // border: 2px solid red; // temporary to see the boundary
+    width: 100%;
 }
 
-.container_blue {
-    background-color: #153A69;
-    color: white;
-    padding-block: 2%;
-    border-radius: 10px;
+.banner {
+    position: relative;
+    background-image: url("/assets/images/others/heroPainterRope.jpg");
+    background-size: cover;
+    background-position: 25% center;
+    min-height: 38vh;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: $space_7;
 
-    p {
-        font-size: large;
+    h1 {
+        position: relative;
+        z-index: 1;
+        margin-bottom: $space_3;
     }
 }
 
-.first_section {
-    .subtitle {
-        display: none;
-    }
-
-    #locationID {
-        iframe {
-            width: 600px;
-            height: 800px;
-        }
-    }
+// Bottom-up vignette, matching the Products and About page banners: the
+// photo reads clearly through most of the frame, darkening only behind
+// the bottom-aligned title/lead so it stays legible.
+.bannerOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13, 39, 69, 0.85) 0%, rgba(13, 39, 69, 0.35) 45%, rgba(13, 39, 69, 0.05) 100%);
 }
 
-.horizontal {
-    border: 1px solid #153A69;
-    height: 2px;
-    background-color: #153A69;
-    width: 80%;
-    margin: 10px auto;
+.bannerContent {
+    position: relative;
+    z-index: 1;
+}
+
+.bannerLead {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'Merriweather_Light';
+    max-width: 640px;
+    margin: 0;
 }
 
 .second_section {
-    .title {
-        width: 70%;
+    padding-block: $space_8;
+}
 
-        h2 {
-            font-family: "Merriweather_Medium";
-            color: #153A69;
-            border-bottom: #153A69 2px solid;
-            width: fit-content;
-        }
+.infoCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space_2;
+    padding: $space_5;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+
+    img {
+        margin-bottom: $space_2;
+    }
+}
+
+.infoLabel {
+    font-family: 'Merriweather_SemiBold';
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $accent_dark;
+}
+
+.infoValue {
+    font-family: 'Merriweather_Medium';
+    color: $primary_color;
+    font-size: 1.05rem;
+}
+
+.first_section {
+    padding-block: $space_8;
+
+    .subtitle {
+        color: $primary_color;
+        margin-bottom: $space_4;
     }
 
-    :global(.row) {
-        width: 100%;
+    .locationID {
+        border-radius: $radius_lg;
+        overflow: hidden;
+        box-shadow: $shadow_md;
+        height: 100%;
+        min-height: 360px;
 
-        .icon {
-            img {
-                width: 100px;
-            }
-        }
-
-        span {
-            font-size: larger;
+        iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            display: block;
         }
     }
 }

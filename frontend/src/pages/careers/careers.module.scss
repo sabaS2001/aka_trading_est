@@ -1,45 +1,28 @@
 @use "../../style/variables.scss" as *;
-@use "../../style/global.scss" as *;
 
 .career_page {
     width: 100%;
-    max-width: 100%;
+}
+
+.banner {
+    background: linear-gradient(120deg, $primary_dark 0%, $primary_color 100%);
+    min-height: 38vh;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: $space_7;
+
+    h1 {
+        margin-bottom: $space_3;
+    }
+}
+
+.bannerLead {
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'Merriweather_Light';
+    max-width: 640px;
     margin: 0;
-    padding-top: 200px;
-    padding-left: 0;
-    padding-right: 0;
-    box-sizing: border-box;
-    overflow-x: hidden;
 }
 
-.careerText {
-    margin-inline: auto;
-    margin-block: 5%;
-    color: black;
-    font-size: 55px;
-    border-bottom: #153A69 solid 2px;
-    width: fit-content;
-    position: relative;
-
-    &::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background-color: #153A69;
-        animation: underline 1s ease forwards;
-    }
+.formSection {
+    padding-block: $space_8;
 }
-
-
-@keyframes underline {
-    from {
-        width: 0;
-    }
-    to {
-        width: 100%;
-    }
-}
-

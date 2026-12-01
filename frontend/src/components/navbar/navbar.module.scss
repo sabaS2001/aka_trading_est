@@ -1,40 +1,236 @@
-@use "../../style/variables.scss"as *;
-@use "../../style/global.scss"as *;
+@use "../../style/variables.scss" as *;
 
-#navBar {
-    z-index: 10;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+.navBar {
+    z-index: 1030;
+    padding-top: $space_2;
+    padding-bottom: $space_2;
 
-    #navbarNav {
-        #navItem {
-            font-size: large;
-            font-family: "Merriweather_Regular" !important;
+    .brand img {
+        height: 92px;
+        width: auto;
+    }
 
-            #navLink {
-                transition: all 0.3s ease-in-out;
-                font-family: "Merriweather_Regular" !important;
+    // Stays above the full-screen overlay below so it's always reachable
+    // to close the menu, and switches to a light icon once open so it
+    // reads against the navy overlay regardless of navbar variant.
+    :global(.navbar-toggler) {
+        position: relative;
+        z-index: 1050;
 
-            }
+        &[aria-expanded="true"] {
+            border-color: rgba(255, 255, 255, 0.6);
         }
 
-        #navItem:hover {
-            font-size: large;
-            margin-inline: 1%;
-            border-bottom: 2px solid white;
-            color: white;
-            transition: border-bottom-width 0.3s ease-in-out, border-bottom-color 0.3s ease-in-out, font-size 0.3s ease-in-out;
-        }
-
-        // Add active state styling
-        #navItem #navLink:active {
-            font-size: large;
-            border-bottom: 2px solid white;
-            color: white;
-            transition: border-bottom-width 0.3s ease-in-out, border-bottom-color 0.3s ease-in-out, font-size 0.3s ease-in-out;
+        &[aria-expanded="true"] :global(.navbar-toggler-icon) {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
     }
 
-    #logo {
-        width: 85%;
+    // Full-screen overlay menu on phones and tablets (below the lg
+    // breakpoint where the nav collapses), shared by both navbar variants
+    // so it always covers the whole page, not just a small dropdown box.
+    //
+    // transition: none is load-bearing: Bootstrap's collapse plugin
+    // animates `height` and waits for a `transitionend` event before it
+    // finishes toggling. Forcing our own height here would fight that
+    // animation and leave it permanently stuck mid-transition (the menu
+    // would open but never close). Disabling the transition makes
+    // Bootstrap detect a 0s duration and complete the toggle immediately
+    // instead of waiting for an event that would never fire cleanly.
+    @media (max-width: 991.98px) {
+        // Bootstrap puts the actual animated transition on `.collapsing`
+        // specifically (not the base `.collapse`/`.navbar-collapse`
+        // class), so that's the one that must be killed — !important
+        // guarantees it wins regardless of CSS injection order.
+        :global(.navbar-collapse.collapsing) {
+            transition: none !important;
+        }
+
+        :global(.navbar-collapse.show) {
+            position: fixed;
+            inset: 0;
+            z-index: 1040;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            // The markup also carries Bootstrap's `.justify-content-end`
+            // utility (for the desktop inline layout), which ships with
+            // `!important` by design — this has to match to win.
+            justify-content: flex-start !important;
+            padding-top: 120px;
+            margin: 0;
+            padding-inline: $space_6;
+            padding-bottom: $space_6;
+            border-radius: 0;
+            box-shadow: none;
+            background: linear-gradient(135deg, $primary_dark 0%, $primary_color 100%);
+            overflow-y: auto;
+        }
+
+        :global(.navbar-collapse.show) .navbarNav {
+            row-gap: $space_7;
+
+            .navLink {
+                font-size: 1.4rem;
+            }
+        }
+
+        :global(.navbar-collapse.show) .ctaButton {
+            font-size: 1.1rem;
+            padding: $space_3 $space_7;
+            margin-top: $space_3;
+        }
+
+        :global(.navbar-collapse.show) .mobileBrand {
+            display: block;
+
+            img {
+                height: 117px;
+                width: auto;
+            }
+        }
+
+        :global(.navbar-collapse.show) .menuDivider {
+            display: block;
+            width: 100%;
+            max-width: 240px;
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            margin: $space_6 0;
+        }
+
+        :global(.navbar-collapse.show) .mobileSocial {
+            display: flex;
+        }
+    }
+}
+
+// Both hidden by default — these only ever show inside the mobile
+// full-screen overlay above, where the regular header (and its own logo)
+// is covered up.
+.mobileBrand,
+.menuDivider,
+.mobileSocial {
+    display: none;
+}
+
+.mobileSocial {
+    gap: $space_4;
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: $white;
+        font-size: 1.1rem;
+        transition: background-color 0.2s $ease, transform 0.2s $ease;
+
+        &:hover {
+            background-color: $accent;
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// ---- Solid variant: every inner page ----
+.solid {
+    position: relative;
+    background-color: $white;
+    box-shadow: $shadow_sm;
+
+    .navLink {
+        color: $gray_900;
+    }
+}
+
+// ---- Transparent variant: floats directly over a hero/banner photo ----
+// A drop-shadow alone isn't reliable for the logo's thin, light strokes —
+// on a bright or busy photo (sky, light surfaces) it still reads as barely
+// visible. A soft top-down scrim behind the whole bar guarantees contrast
+// no matter what's in the photo, while staying light enough not to read
+// as a solid header bar.
+.transparent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(to bottom, rgba(10, 16, 28, 0.55) 0%, rgba(10, 16, 28, 0.25) 60%, rgba(10, 16, 28, 0) 100%);
+
+    .navLink {
+        color: $white;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand img {
+        filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.5));
+    }
+}
+
+.navbarNav {
+    align-items: center;
+    column-gap: $space_6;
+    row-gap: $space_3;
+
+    .navLink {
+        position: relative;
+        font-family: "Merriweather_Regular";
+        font-size: 1rem;
+        padding-block: $space_2 !important;
+        transition: color 0.2s $ease;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 100%;
+            bottom: 0;
+            height: 2px;
+            background-color: currentColor;
+            transition: right 0.25s $ease;
+        }
+
+        &:hover::after,
+        &.active::after {
+            right: 0;
+        }
+
+        &.active {
+            font-family: "Merriweather_Medium";
+        }
+    }
+}
+
+// ---- CTA button: pulled out of the plain nav links, like a reference
+// SaaS navbar's distinct "Sign Up" button next to plain text links ----
+.ctaItem {
+    @media (min-width: 992px) {
+        margin-left: $space_2;
+    }
+}
+
+.ctaButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space_2 $space_5;
+    border-radius: 999px;
+    background-color: $accent;
+    color: $white !important;
+    font-family: "Merriweather_Medium";
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s $ease, transform 0.2s $ease, box-shadow 0.2s $ease;
+
+    &:hover {
+        background-color: $accent_dark;
+        color: $white !important;
+        transform: translateY(-1px);
+        box-shadow: $shadow_sm;
     }
 }
