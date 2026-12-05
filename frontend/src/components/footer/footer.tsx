@@ -25,7 +25,7 @@ function Footer() {
                         <p className={styles.blurb}>
                             Leading provider of construction materials, wood industry
                             supplies, and building cladding solutions in Amman, Jordan
-                            since 1998.
+                            since 1988.
                         </p>
                         <div className={styles.social}>
                             <a

@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
+import Seo from "../../components/seo/seo";
 import ProductAccordion from "../../components/productsComponents/productAccordin";
 import ProductGrid from "../../components/productsComponents/productGrid";
 import ProductPagination from "../../components/productsComponents/productPagination";
@@ -21,14 +22,12 @@ import type {
 import styles from "./products.module.scss";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
 import Loader from "../../components/loader/loader";
+import { getContentSection, type ContentSection } from "../../services/contentService";
 
 function Products() {
   const { categorySlug: urlCategorySlug, subcategorySlug: urlSubcategorySlug } =
     useParams<{ categorySlug?: string; subcategorySlug?: string }>();
 
-  useEffect(() => {
-    document.title = "Products";
-  }, []);
   useScrollAnimation();
 
   const [categories, setCategories] = useState<Category[]>([]);
@@ -44,6 +43,13 @@ function Products() {
   );
   const [selectedProductSlug, setSelectedProductSlug] = useState<string | null>(null);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+
+  // Hero text is editable in the admin's Site Content page; falls back to
+  // the copy below if that section isn't set yet.
+  const [heroContent, setHeroContent] = useState<ContentSection | null>(null);
+  useEffect(() => {
+    getContentSection("products-hero").then(setHeroContent);
+  }, []);
 
   // Fetch everything on mount
   useEffect(() => {
@@ -139,17 +145,24 @@ function Products() {
 
   if (loading) return <Loader />;
 
+  const displayTitle = getDisplayTitle();
+
   return (
     <Fragment>
+      <Seo
+        title={displayTitle === "All Products" ? "Products" : displayTitle}
+        description="Browse AKA Trading Est.'s full range of construction materials, wood industry supplies, and building cladding solutions."
+        path="/products"
+      />
       <Navbar transparent />
       <main className={styles.products_page}>
         <div className={styles.pageHeader}>
           <div className={styles.pageHeaderOverlay} />
           <div className="container">
-            <h1>Our Products</h1>
+            <h1>{heroContent?.title || "Our Products"}</h1>
             <p className={styles.pageHeaderLead}>
-              Browse our full range of construction materials, wood industry
-              supplies, and building cladding solutions.
+              {heroContent?.subtitle ||
+                "Browse our full range of construction materials, wood industry supplies, and building cladding solutions."}
             </p>
           </div>
         </div>

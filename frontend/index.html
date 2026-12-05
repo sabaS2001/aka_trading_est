@@ -4,7 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> AKA Trading Est.</title>
+  <!-- Title/description/robots/canonical/OG tags are intentionally not
+       here — every route owns its own via the <Seo> component
+       (src/components/seo/seo.tsx), so there's exactly one source of
+       truth and no duplicate tags once Helmet renders. -->
   <link rel="icon" type="image/x-icon" href="/assets/images/logos/logo.ico">
   <!-- Swiper CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />

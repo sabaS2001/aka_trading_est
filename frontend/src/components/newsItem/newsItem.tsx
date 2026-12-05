@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import styles from './newsItem.module.scss';
 
 interface NewsItemProps {
+  id: string;
   date_num: string;
   date_year: string;
   title: string;
@@ -11,6 +13,7 @@ interface NewsItemProps {
 }
 
 function NewsItem({
+  id,
   date_num,
   date_year,
   title,
@@ -25,11 +28,11 @@ function NewsItem({
 
         {/* If imageLeft, show image first */}
         {imageLeft && (
-          <div className="col-12 col-md-5">
+          <Link to={`/news/${id}`} className="col-12 col-md-5">
             <div className={styles.imageWrap}>
               <img src={imageSrc} alt={imageAlt} />
             </div>
-          </div>
+          </Link>
         )}
 
         {/* Text Column */}
@@ -40,8 +43,13 @@ function NewsItem({
               <hr className={styles.line} />
               <span className={styles.date_year}>{date_year}</span>
             </div>
-            <h2>{title}</h2>
+            <Link to={`/news/${id}`} className={styles.titleLink}>
+              <h2>{title}</h2>
+            </Link>
             <p>{description}</p>
+            <Link to={`/news/${id}`} className={styles.readMore}>
+              Read More <span>&rarr;</span>
+            </Link>
             <div className={`d-flex flex-row ${styles.socialIcons}`}>
               <a
                 className="text-decoration-none"
@@ -73,11 +81,11 @@ function NewsItem({
 
         {/* If not imageLeft, show image on right */}
         {!imageLeft && (
-          <div className="col-12 col-md-5">
+          <Link to={`/news/${id}`} className="col-12 col-md-5">
             <div className={styles.imageWrap}>
               <img src={imageSrc} alt={imageAlt} />
             </div>
-          </div>
+          </Link>
         )}
 
       </div>

@@ -1,9 +1,11 @@
-import { Fragment, useEffect } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Footer from "../../components/footer/footer";
 import styles from "./contact.module.scss";
 import Navbar from "../../components/navbar/navbar";
+import Seo from "../../components/seo/seo";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
 import ContactForm from "../../components/forms/contactForm";
+import { getContentSection, type ContentSection } from "../../services/contentService";
 
 const contactInfo = [
   {
@@ -27,14 +29,22 @@ const contactInfo = [
 ];
 
 function Contact() {
-  useEffect(() => {
-    document.title = "Contact Us";
-  }, []);
-
   useScrollAnimation();
+
+  // Hero text is editable in the admin's Site Content page; falls back to
+  // the copy below if that section isn't set yet.
+  const [heroContent, setHeroContent] = useState<ContentSection | null>(null);
+  useEffect(() => {
+    getContentSection("contact-hero").then(setHeroContent);
+  }, []);
 
   return (
     <Fragment>
+      <Seo
+        title="Contact Us"
+        description="Get in touch with AKA Trading Est. in Amman, Jordan — call, email, or visit us to discuss construction materials, wood supplies, and building cladding solutions."
+        path="/contact"
+      />
       {/* Navigation Bar */}
       <Navbar transparent />
       {/* Main Layout  */}
@@ -44,10 +54,10 @@ function Contact() {
         <section className={styles.banner}>
           <div className={styles.bannerOverlay} />
           <div className={`container ${styles.bannerContent}`}>
-            <h1 className="text-white">Get In Touch With Us!</h1>
+            <h1 className="text-white">{heroContent?.title || "Get In Touch With Us!"}</h1>
             <p className={styles.bannerLead}>
-              Have a question? Don't hesitate to contact us — we're always
-              happy to help!
+              {heroContent?.subtitle ||
+                "Have a question? Don't hesitate to contact us — we're always happy to help!"}
             </p>
           </div>
         </section>

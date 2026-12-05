@@ -2,57 +2,32 @@ import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
+import Seo from "../../components/seo/seo";
 import NewsItem from "../../components/newsItem/newsItem";
 import styles from "./news.module.scss";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
-
-const newsData = [
-  {
-    id: 1,
-    date_num: "11",
-    date_year: "SEPT 2023",
-    title: "2023 Window Door & Glass Exhibition Istanbul - Turkey",
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-    imageSrc: "/assets/images/news/firstNews.png",
-    imageAlt: "2023 Window Door & Glass Exhibition Istanbul - Turkey",
-    imageLeft: false,
-  },
-  {
-    id: 2,
-    date_num: "11",
-    date_year: "SEPT 2023",
-    title: "Training in Koronospan Design Center Sofia",
-    description:
-      "The company AKA Trading, which is the distributor of Kronoshpan for Jordan, was with us. The purpose of their visit was to train their sales team. Presented were: Our Kronobuild raw non-laminated board collection, Kronodesign laminated boards, our new global collection Trends Origin Stories, as well as an introduction to the company as a global producer of wood-based materials.",
-    imageSrc: "/assets/images/news/secondNews.png",
-    imageAlt: "Training in Koronospan Design Center Sofia",
-    imageLeft: true,
-  },
-  {
-    id: 3,
-    date_num: "11",
-    date_year: "SEPT 2023",
-    title: "Amman Event AKA Trading Est - Koronospan 2023",
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-    imageSrc: "/assets/images/news/thirdNews.png",
-    imageAlt: "Amman Event AKA Trading Est - Koronospan 2023",
-    imageLeft: false,
-  },
-  
-  // Add more news items here and pagination will automatically update
-];
+import { getAllNewsOrFallback, type NewsArticle } from "../../services/newsService";
+import { getContentSection, type ContentSection } from "../../services/contentService";
 
 // Number of items per page
 const ITEMS_PER_PAGE = 4;
 
 function News() {
+  useScrollAnimation();
+
+  // News items come from the admin-managed API, falling back to the site's
+  // original static articles if that collection is empty or unreachable.
+  const [newsData, setNewsData] = useState<NewsArticle[]>([]);
   useEffect(() => {
-    document.title = "News";
+    getAllNewsOrFallback().then(setNewsData);
   }, []);
 
-  useScrollAnimation();
+  // Hero text is editable in the admin's Site Content page; falls back to
+  // the copy below if that section isn't set yet.
+  const [heroContent, setHeroContent] = useState<ContentSection | null>(null);
+  useEffect(() => {
+    getContentSection("news-hero").then(setHeroContent);
+  }, []);
 
   // Current page state, starts at 1
   const [currentPage, setCurrentPage] = useState(1);
@@ -87,27 +62,33 @@ function News() {
 
   return (
     <Fragment>
-      <Navbar />
+      <Seo
+        title="News"
+        description="Stay updated with the latest AKA Trading Est. news, milestones, and achievements that highlight our journey of growth and success."
+        path="/news"
+      />
+      <Navbar transparent />
       <main className={styles.news_page}>
+        {/* Banner Section */}
+        <div className={styles.banner}>
+          <div className="container">
+            <h1 className="text-white">{heroContent?.title || "News"}</h1>
+            <p className={styles.bannerLead}>
+              {heroContent?.subtitle ||
+                "Stay updated with the latest company news, milestones, and achievements that highlight our journey of growth and success."}
+            </p>
+          </div>
+        </div>
+
         {/* News Section */}
         <section className={styles.news}>
-          {/* <!-- Banner Section --> */}
-          <div className={styles.banner}>
-            <div className="container">
-              <h1 className="text-white">News</h1>
-              <p className={styles.bannerLead}>
-                Stay updated with the latest company news, milestones, and
-                achievements that highlight our journey of growth and success.
-              </p>
-            </div>
-          </div>
-
           <div className="container">
             {/* Render only current page news items */}
             <div className={styles.newsList}>
               {getCurrentPageItems().map((item) => (
                 <NewsItem
                   key={item.id}
+                  id={item.id}
                   date_num={item.date_num}
                   date_year={item.date_year}
                   title={item.title}

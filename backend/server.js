@@ -7,6 +7,11 @@ const cors = require('cors');
 const categoryRoutes = require('./routes/categories');
 const subcategoryRoutes = require('./routes/subcategories');
 const productRoutes = require('./routes/products');
+const newsRoutes = require('./routes/news');
+const referenceRoutes = require('./routes/references');
+const contentRoutes = require('./routes/content');
+const authRoutes = require('./routes/auth');
+const uploadRoutes = require('./routes/upload');
 const { careerApplicationEmail, contactMessageEmail, logoAttachment } = require('./utils/emailTemplates');
 
 const app = express();
@@ -20,13 +25,20 @@ app.use(cors({
     /^http:\/\/localhost:\d+$/,
     'https://aka-trading.com',      // production (apex)
     'https://www.aka-trading.com',  // production (www)
+    // Admin dashboard's deployed URL, set once it has a domain.
+    ...(process.env.ADMIN_ORIGIN ? [process.env.ADMIN_ORIGIN] : []),
   ],
 }));
 
 app.use(express.json());
-app.use('/api/categories', categoryRoutes);         
-app.use('/api/subcategories', subcategoryRoutes);   
-app.use('/api/products', productRoutes);          
+app.use('/api/categories', categoryRoutes);
+app.use('/api/subcategories', subcategoryRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/news', newsRoutes);
+app.use('/api/references', referenceRoutes);
+app.use('/api/content', contentRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/upload', uploadRoutes);
 
 
 // Multer - store in memory

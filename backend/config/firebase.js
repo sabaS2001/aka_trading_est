@@ -1,6 +1,8 @@
 require('dotenv').config();
 const { initializeApp, cert } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
+const { getStorage } = require('firebase-admin/storage');
+const { getAuth } = require('firebase-admin/auth');
 
 // Build the service account from the individual env vars (Render and
 // local .env both set these three separately rather than one JSON blob).
@@ -32,8 +34,11 @@ const serviceAccount = {
 
 initializeApp({
   credential: cert(serviceAccount),
+  storageBucket: process.env.FIREBASE_STORAGE_BUCKET || `${serviceAccount.projectId}.appspot.com`,
 });
 
 const db = getFirestore();
+const bucket = getStorage().bucket();
+const auth = getAuth();
 
-module.exports = { db };
+module.exports = { db, bucket, auth };

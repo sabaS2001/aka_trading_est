@@ -1,0 +1,170 @@
+@use "../../style/variables.scss" as *;
+
+.detail_page {
+    width: 100%;
+}
+
+.backLink {
+    display: block;
+    color: $gray_500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-bottom: $space_5;
+
+    &:hover {
+        color: $primary_color;
+    }
+}
+
+.date {
+    border: 1px solid $gray_200;
+    border-radius: $radius_sm;
+    width: max-content;
+    padding: $space_2 $space_4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $space_3;
+
+    .date_num {
+        font-family: "Merriweather_SemiBold";
+        font-size: 1.5rem;
+        color: $primary_color;
+        line-height: 1.1;
+    }
+
+    .line {
+        width: 100%;
+        border: none;
+        border-top: 1px solid $gray_200;
+        margin: $space_1 0;
+    }
+
+    .date_year {
+        font-family: "Merriweather_Light";
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        color: $gray_500;
+    }
+}
+
+.heading {
+    color: $primary_color;
+    max-width: 760px;
+    margin-top: 0;
+    margin-bottom: $space_6;
+}
+
+.content {
+    padding-block: $space_8;
+}
+
+.imageWrap {
+    width: 100%;
+    max-height: 480px;
+    border-radius: $radius_lg;
+    overflow: hidden;
+    box-shadow: $shadow_md;
+    margin-bottom: $space_6;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.body_text {
+    font-family: "Merriweather_Light";
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: $gray_700;
+    max-width: 820px;
+}
+
+.socialIcons {
+    margin-top: $space_6;
+    align-items: center;
+    gap: $space_3;
+
+    span {
+        font-family: "Merriweather_Medium";
+        color: $gray_500;
+        font-size: 0.9rem;
+    }
+
+    img {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.2s $ease;
+    }
+
+    a:hover img {
+        transform: scale(1.15);
+    }
+}
+
+.related {
+    padding-block: $space_8;
+    background-color: $primary_tint;
+}
+
+.relatedCard {
+    display: flex;
+    overflow: hidden;
+    text-decoration: none;
+    height: 100%;
+}
+
+.relatedImageWrap {
+    width: 40%;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s $ease;
+    }
+}
+
+.relatedCard:hover .relatedImageWrap img {
+    transform: scale(1.06);
+}
+
+.relatedBody {
+    padding: $space_4 $space_5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $space_2;
+
+    h3 {
+        color: $primary_color;
+        margin: 0;
+        font-size: 1.1rem;
+    }
+}
+
+.readMore {
+    display: inline-flex;
+    align-items: center;
+    gap: $space_1;
+    width: max-content;
+    font-family: "Merriweather_Medium";
+    font-size: 0.85rem;
+    color: $accent_dark;
+    transition: gap 0.2s $ease;
+
+    span {
+        transition: transform 0.2s $ease;
+    }
+}
+
+.relatedCard:hover .readMore {
+    gap: $space_2;
+}

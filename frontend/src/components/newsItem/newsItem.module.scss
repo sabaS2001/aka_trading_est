@@ -70,6 +70,39 @@
     }
 }
 
+.titleLink {
+    text-decoration: none;
+
+    h2 {
+        transition: color 0.2s $ease;
+    }
+
+    &:hover h2 {
+        color: $primary_light;
+    }
+}
+
+.readMore {
+    display: inline-flex;
+    align-items: center;
+    gap: $space_1;
+    width: max-content;
+    font-family: "Merriweather_Medium";
+    font-size: 0.9rem;
+    color: $accent_dark;
+    text-decoration: none;
+    transition: gap 0.2s $ease;
+
+    span {
+        transition: transform 0.2s $ease;
+    }
+
+    &:hover {
+        gap: $space_2;
+        color: $accent_dark;
+    }
+}
+
 .socialIcons {
     margin-top: $space_5;
     display: flex;

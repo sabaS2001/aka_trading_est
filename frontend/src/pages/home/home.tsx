@@ -1,9 +1,11 @@
-import { Fragment, useEffect } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
+import Seo from "../../components/seo/seo";
 import styles from "./home.module.scss";
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
+import { getContentSection, type ContentSection } from "../../services/contentService";
 
 const services = [
   {
@@ -27,16 +29,34 @@ const services = [
 ];
 
 function Home() {
-  useEffect(() => {
-    return () => {
-      document.title = "AKA Trading Est | Home";
-    };
-  }, []);
-
   useScrollAnimation();
+
+  // Hero/About/Service text and images are editable in the admin's Site
+  // Content page; each falls back to the copy below if not set yet.
+  const [heroContent, setHeroContent] = useState<ContentSection | null>(null);
+  const [aboutContent, setAboutContent] = useState<ContentSection | null>(null);
+  const [serviceContent, setServiceContent] = useState<(ContentSection | null)[]>([
+    null,
+    null,
+    null,
+  ]);
+  useEffect(() => {
+    getContentSection("home-hero").then(setHeroContent);
+    getContentSection("home-about").then(setAboutContent);
+    Promise.all([
+      getContentSection("home-service-1"),
+      getContentSection("home-service-2"),
+      getContentSection("home-service-3"),
+    ]).then(setServiceContent);
+  }, []);
 
   return (
     <Fragment>
+      <Seo
+        title="AKA Trading Est."
+        description="Leading provider of construction materials, wood industry supplies, and building cladding solutions in Amman, Jordan since 1988."
+        path="/"
+      />
       <Navbar transparent />
 
       {/* <!-- Hero --> */}
@@ -45,15 +65,14 @@ function Home() {
         <div className="container h-100">
           <div className={`row h-100 align-items-center ${styles.heroRow}`}>
             <div className="col-lg-7">
-              <span className={`eyebrow ${styles.heroEyebrow}`}>Est. 1998 &middot; Amman, Jordan</span>
               <h1 className={styles.heroTitle}>
-                Engineering Vision,<br />Building Reality
+                {heroContent?.title || (
+                  <>Engineering Vision,<br />Building Reality</>
+                )}
               </h1>
               <p className={styles.heroLead}>
-                AKA Trading Est. delivers construction materials, wood
-                industry supplies, and building cladding solutions to
-                contractors, architects, and developers across the
-                Middle East.
+                {heroContent?.subtitle ||
+                  "AKA Trading Est. delivers construction materials, wood industry supplies, and building cladding solutions to contractors, architects, and developers across the Middle East."}
               </p>
               <div className={styles.heroActions}>
                 <Link to="/products" className="btn-aka btn-aka-accent">
@@ -74,21 +93,33 @@ function Home() {
           <div className="row align-items-center g-5">
             <div className="col-lg-6 order-2 order-lg-1">
               <span className="eyebrow">Who Are We?</span>
-              <h2 className={styles.sectionTitle}>AKA Trading Est.</h2>
-              <p className="lead">
-                AKA is a leading provider of innovative construction and building
-                materials, established in 1998 in Amman, Jordan. With over two
-                decades of experience, the company specializes in introducing
-                cutting-edge technologies to the Middle East market, focusing on
-                construction materials, wood industry supplies, and building
-                cladding solutions.
-              </p>
-              <p className="lead">
-                AKA serves a diverse clientele, including contractors, architects,
-                developers, and homeowners, delivering high-quality products that
-                enhance durability, sustainability, and aesthetic appeal in
-                construction projects.
-              </p>
+              <h2 className={styles.sectionTitle}>{aboutContent?.title || "AKA Trading Est."}</h2>
+              {aboutContent?.body ? (
+                aboutContent.body
+                  .split("\n\n")
+                  .map((paragraph, i) => (
+                    <p className="lead" key={i}>
+                      {paragraph}
+                    </p>
+                  ))
+              ) : (
+                <>
+                  <p className="lead">
+                    AKA is a leading provider of innovative construction and building
+                    materials, established in 1988 in Amman, Jordan. With over two
+                    decades of experience, the company specializes in introducing
+                    cutting-edge technologies to the Middle East market, focusing on
+                    construction materials, wood industry supplies, and building
+                    cladding solutions.
+                  </p>
+                  <p className="lead">
+                    AKA serves a diverse clientele, including contractors, architects,
+                    developers, and homeowners, delivering high-quality products that
+                    enhance durability, sustainability, and aesthetic appeal in
+                    construction projects.
+                  </p>
+                </>
+              )}
               <Link to="/about" className="btn-aka btn-aka-outline">
                 Explore More
               </Link>
@@ -96,7 +127,7 @@ function Home() {
             <div className="col-lg-6 order-1 order-lg-2">
               <div className={styles.aboutImageWrap}>
                 <img
-                  src="../assets/images/others/akaBuilding.jpg"
+                  src={aboutContent?.image || "../assets/images/others/akaBuilding.jpg"}
                   alt="AKA Trading Est headquarters"
                   className={styles.aboutImage}
                 />
@@ -114,22 +145,28 @@ function Home() {
             <h2>Our Services</h2>
           </div>
           <div className="row g-4">
-            {services.map((service) => (
-              <div className="col-md-4" key={service.title}>
-                <div className={`card-aka hoverable ${styles.serviceCard}`}>
-                  <div className={styles.serviceCardPhoto}>
-                    <img src={service.photo} alt={service.title} />
-                  </div>
-                  <div className={styles.serviceCardBody}>
-                    <h5>{service.title}</h5>
-                    <p>{service.description}</p>
-                    <Link to={`/products/${service.categorySlug}`} className={styles.cardLink}>
-                      View More <span>&rarr;</span>
-                    </Link>
+            {services.map((service, i) => {
+              const override = serviceContent[i];
+              const photo = override?.image || service.photo;
+              const title = override?.title || service.title;
+              const description = override?.body || service.description;
+              return (
+                <div className="col-md-4" key={service.title}>
+                  <div className={`card-aka hoverable ${styles.serviceCard}`}>
+                    <div className={styles.serviceCardPhoto}>
+                      <img src={photo} alt={title} />
+                    </div>
+                    <div className={styles.serviceCardBody}>
+                      <h5>{title}</h5>
+                      <p>{description}</p>
+                      <Link to={`/products/${service.categorySlug}`} className={styles.cardLink}>
+                        View More <span>&rarr;</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

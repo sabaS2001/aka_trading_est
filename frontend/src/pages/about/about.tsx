@@ -1,66 +1,74 @@
-import { Fragment, useEffect } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PartnershipCarousel from "../../components/partnershipCarousel/partnershipCarousel";
 import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer/footer";
+import Seo from "../../components/seo/seo";
 import styles from './about.module.scss';
 import useScrollAnimation from "../../../hooks/useScrollAnimation";
+import { getContentSection, type ContentSection } from "../../services/contentService";
 
 function About() {
-
-  useEffect(() => {
-    return () => {
-      document.title = 'About Us';
-    };
-  }, []);
-
   useScrollAnimation();
+
+  // Hero/Values text and image are editable in the admin's Site Content
+  // page; each falls back to the copy below if that section isn't set yet.
+  const [heroContent, setHeroContent] = useState<ContentSection | null>(null);
+  const [valuesContent, setValuesContent] = useState<ContentSection | null>(null);
+  useEffect(() => {
+    getContentSection("about-hero").then(setHeroContent);
+    getContentSection("about-values").then(setValuesContent);
+  }, []);
 
   return (
     <Fragment>
+      <Seo
+        title="About Us"
+        description="Discover AKA Trading Est.'s mission, values, and partnerships — a leading provider of construction materials, wood industry supplies, and building cladding solutions in Amman, Jordan since 1988."
+        path="/about"
+      />
       <Navbar transparent />
 
       {/* <!-- Banner Section --> */}
       <div className={styles.banner}>
         <div className={styles.bannerOverlay} />
         <div className={`container ${styles.bannerText}`}>
-          <h1 className="text-white">About Us</h1>
+          <h1 className="text-white">{heroContent?.title || "About Us"}</h1>
           <p className={styles.bannerLead}>
-            Discover our mission, values, and the story that drives our commitment to excellence.
+            {heroContent?.subtitle ||
+              "Discover our mission, values, and the story that drives our commitment to excellence."}
           </p>
         </div>
       </div>
 
-      {/* <!-- About Us Section --> */}
+      {/* <!-- Value Section --> */}
       <section className={`${styles.value} scroll-section`}>
         <div className="container">
           <div className="row align-items-center g-5">
 
-            {/* <!-- The Building Image --> */}
-            <div className="col-lg-5 order-2 order-lg-1">
-              <div className={styles.imageWrap}>
-                <img
-                  src={"/assets/images/team/firstPhoto.png"}
-                  alt="AKA Trading Est founding team"
-                  className={styles.image}
-                />
-              </div>
-            </div>
-
-            <div className="col-lg-7 order-1 order-lg-2">
-              <span className="eyebrow">About Us</span>
+            <div className="col-lg-7">
+              <span className="eyebrow">Our Values</span>
               <h2 className={styles.featuretteHeading}>
-                The Founding Vision of AKA Trading Est
+                {valuesContent?.title || "AKA Trading Est: A Legacy of Excellence Since 1988"}
               </h2>
               <p className="lead">
-                AKA Trading Est was founded in 1982 by Abdel Kareem Abbas, whose entrepreneurial vision led him
-                to harness technology for improving construction product quality. His primary motive was to deliver the
-                best-quality, high-value products from top manufacturers to customers. To achieve this, he partnered with
-                numerous companies producing cutting-edge solutions, including Everfast, Soudal, Jowat, and more.
+                {valuesContent?.body ||
+                  "At AKA Trading, our rich heritage of experience since 1988 fosters a unique environment for highly qualified professionals. We empower them to deliver high-value products sourced from internationally recognized manufacturers worldwide. Our commitment extends to bonus services, including expert technical support and tailored solutions to your challenges. This creates a distinctive customer experience for our loyal clients, who trust AKA Trading as their reliable vendor for industry inputs and problem-solving."}
               </p>
               <Link to="/contact" className="btn-aka btn-aka-outline">
                 Explore More
               </Link>
+            </div>
+
+            {/* <!-- The Building Image --> */}
+            <div className="col-lg-5">
+              <div className={styles.imageWrap}>
+                <img
+                  src={valuesContent?.image || "/assets/images/others/akaBuilding.jpg"}
+                  alt="AKA Trading Est headquarters"
+                  className={styles.image}
+                />
+              </div>
             </div>
 
           </div>
@@ -79,7 +87,7 @@ function About() {
       </section>
 
       {/* <!-- Video Section --> */}
-      <section className={styles.videoSection}>
+      {/* <section className={styles.videoSection}>
         <video
           autoPlay
           muted
@@ -91,44 +99,7 @@ function About() {
           <source src="../assets/videos/eventVideo.mp4" type="video/mp4" />
         </video>
         <div className={styles.videoOverlay} />
-      </section>
-
-      {/* <!-- Value Section --> */}
-      <section className={`${styles.value} scroll-section`}>
-        <div className="container">
-          <div className="row align-items-center g-5">
-
-            <div className="col-lg-7">
-              <span className="eyebrow">Our Values</span>
-              <h2 className={styles.featuretteHeading}>
-                AKA Trading Est: A Legacy of Excellence Since 1982
-              </h2>
-              <p className="lead">
-                At AKA Trading, our rich heritage of experience since 1982 fosters a unique environment for
-                highly qualified professionals. We empower them to deliver high-value products sourced from internationally
-                recognized manufacturers worldwide. Our commitment extends to bonus services, including expert technical
-                support and tailored solutions to your challenges. This creates a distinctive customer experience for our
-                loyal clients, who trust AKA Trading as their reliable vendor for industry inputs and problem-solving.
-              </p>
-              <Link to="/contact" className="btn-aka btn-aka-outline">
-                Explore More
-              </Link>
-            </div>
-
-            {/* <!-- The Building Image --> */}
-            <div className="col-lg-5">
-              <div className={styles.imageWrap}>
-                <img
-                  src={"/assets/images/others/akaBuilding.jpg"}
-                  alt="AKA Trading Est headquarters"
-                  className={styles.image}
-                />
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      </section> */}
 
       {/* <!-- Our Services --> */}
       <section className={`${styles.services} scroll-section`}>

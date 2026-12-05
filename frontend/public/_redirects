@@ -1,1 +1,17 @@
-/*    /index.html   200
+# Known app routes: serve the SPA shell. (Pre-rendering writes real static
+# files for these at build time, so Netlify's own static-file matching
+# normally serves those directly before these rules are even consulted —
+# this is just a safety net if a route's file is ever missing.)
+/               /index.html   200
+/about          /index.html   200
+/career         /index.html   200
+/contact        /index.html   200
+/products       /index.html   200
+/products/*     /index.html   200
+/news           /index.html   200
+/reference      /index.html   200
+
+# Everything else is a genuinely unknown path (typo, dead link, etc.) —
+# return a real 404 instead of silently serving the homepage with a 200,
+# which search engines and AI crawlers read as duplicate/soft-404 content.
+/*              /404.html     404

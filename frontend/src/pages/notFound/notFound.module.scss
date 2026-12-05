@@ -1,0 +1,58 @@
+@use "../../style/variables.scss" as *;
+
+.notFound {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space_8 $space_5;
+    background: radial-gradient(circle at 50% 0%, $primary_tint 0%, $white 60%);
+}
+
+.content {
+    text-align: center;
+    max-width: 480px;
+}
+
+.code {
+    display: block;
+    font-family: "Merriweather_SemiBold";
+    font-size: clamp(3.5rem, 2.5rem + 5vw, 6rem);
+    color: $primary_color;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+.notFound h1 {
+    color: $primary_color;
+    margin-block: $space_3 $space_4;
+}
+
+.notFound p {
+    color: $gray_700;
+}
+
+.homeBtn {
+    margin-top: $space_5;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background-color: $gray_200;
+    margin: $space_7 auto;
+}
+
+.quickLinksLabel {
+    font-family: "Merriweather_Medium";
+    font-size: 0.9rem;
+    color: $gray_500;
+    margin-bottom: $space_4;
+}
+
+.quickLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space_3;
+    justify-content: center;
+}

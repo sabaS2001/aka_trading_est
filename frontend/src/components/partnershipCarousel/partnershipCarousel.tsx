@@ -85,8 +85,20 @@ const PartnershipCarousel = () => {
           <div className="swiper-slide">
             <div className="d-flex flex-column align-items-center">
               <img
-                src="../assets/images/partnerships/geb.svg"
-                alt="GEB"
+                src="../assets/images/partnerships/jowat.png"
+                alt="Jowat"
+                width="300"
+                height="300"
+              />
+            </div>
+          </div>
+
+          {/* Slide 5 */}
+          <div className="swiper-slide">
+            <div className="d-flex flex-column align-items-center">
+              <img
+                src="../assets/images/partnerships/samet.png"
+                alt="Samet"
                 width="300"
                 height="300"
               />

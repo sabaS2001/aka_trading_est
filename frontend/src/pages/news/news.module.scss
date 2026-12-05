@@ -7,6 +7,9 @@
 .banner {
     background-color: $primary_color;
     background: linear-gradient(120deg, $primary_dark 0%, $primary_color 100%);
+    min-height: 38vh;
+    display: flex;
+    align-items: flex-end;
     padding-bottom: $space_7;
 
     h1 {
@@ -24,7 +27,8 @@
 }
 
 .news {
-    padding-block: $space_7;
+    padding-top: $space_7;
+    padding-bottom: $space_7;
 }
 
 .newsList {
