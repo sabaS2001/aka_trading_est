@@ -6,7 +6,7 @@ const { db } = require('../config/firebase');
 
 const sections = {
   'home-hero': {
-    label: 'Home — Hero banner',
+    label: 'Home Page — Top Banner',
     title: 'Engineering Vision, Building Reality',
     subtitle:
       'AKA Trading Est. delivers construction materials, wood industry supplies, and building cladding solutions to contractors, architects, and developers across the Middle East.',
@@ -14,7 +14,7 @@ const sections = {
     image: '',
   },
   'home-about': {
-    label: 'Home — About Us section',
+    label: 'Home Page — "About Us" Text',
     title: 'AKA Trading Est.',
     subtitle: '',
     body:
@@ -22,14 +22,14 @@ const sections = {
     image: '/assets/images/others/akaBuilding.jpg',
   },
   'about-hero': {
-    label: 'About — Hero banner',
+    label: 'About Page — Top Banner',
     title: 'About Us',
     subtitle: 'Discover our mission, values, and the story that drives our commitment to excellence.',
     body: '',
     image: '',
   },
   'about-values': {
-    label: 'About — Our Values section',
+    label: 'About Page — "Our Values" Text',
     title: 'AKA Trading Est: A Legacy of Excellence Since 1988',
     subtitle: '',
     body:
@@ -37,28 +37,28 @@ const sections = {
     image: '/assets/images/others/akaBuilding.jpg',
   },
   'home-service-1': {
-    label: 'Home — Service card 1',
+    label: 'Home Page — Service Box 1',
     title: 'Construction Materials',
     subtitle: '',
     body: 'Sealants, adhesives, and building chemicals from leading global manufacturers.',
     image: '/assets/images/Items/construction/sealents/sealants.jpg',
   },
   'home-service-2': {
-    label: 'Home — Service card 2',
+    label: 'Home Page — Service Box 2',
     title: 'Wood Industry Supplies',
     subtitle: '',
     body: 'High-grade boards, laminates, and edgebanding for furniture and joinery.',
     image: '/assets/images/others/woodDecorSwatches.webp',
   },
   'home-service-3': {
-    label: 'Home — Service card 3',
+    label: 'Home Page — Service Box 3',
     title: 'Building Cladding Materials',
     subtitle: '',
     body: 'Weather-resistant HPL cladding systems backed by a 10-year warranty.',
     image: '/assets/images/products/test.jpg',
   },
   'products-hero': {
-    label: 'Products — Hero banner',
+    label: 'Products Page — Top Banner',
     title: 'Our Products',
     subtitle:
       'Browse our full range of construction materials, wood industry supplies, and building cladding solutions.',
@@ -66,7 +66,7 @@ const sections = {
     image: '',
   },
   'news-hero': {
-    label: 'News — Hero banner',
+    label: 'News Page — Top Banner',
     title: 'News',
     subtitle:
       'Stay updated with the latest company news, milestones, and achievements that highlight our journey of growth and success.',
@@ -74,21 +74,21 @@ const sections = {
     image: '',
   },
   'references-hero': {
-    label: 'References — Hero banner',
+    label: 'References Page — Top Banner',
     title: 'References',
     subtitle: 'Discover our portfolio of projects, showcasing our commitment to excellence and innovation in every build.',
     body: '',
     image: '',
   },
   'contact-hero': {
-    label: 'Contact — Hero banner',
+    label: 'Contact Page — Top Banner',
     title: 'Get In Touch With Us!',
     subtitle: "Have a question? Don't hesitate to contact us — we're always happy to help!",
     body: '',
     image: '',
   },
   'careers-hero': {
-    label: 'Careers — Hero banner',
+    label: 'Careers Page — Top Banner',
     title: 'Careers',
     subtitle:
       "Interested in becoming part of the AKA Trading Est. team? We're always looking for talented people to help us build what's next.",
