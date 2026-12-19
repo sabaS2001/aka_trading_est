@@ -20,7 +20,18 @@ const distDir = path.join(root, "dist");
 // Every real, static route in the app. (Product detail opens as a modal
 // on the Products page rather than its own route, so there's nothing
 // dynamic left to enumerate here.)
-const routes = ["/", "/about", "/career", "/contact", "/products", "/news", "/reference"];
+const routes = [
+  "/",
+  "/about",
+  "/career",
+  "/contact",
+  "/products",
+  "/products/construction-materials",
+  "/products/wood-industry-suppliers",
+  "/products/building-cladding-materials",
+  "/news",
+  "/reference",
+];
 
 function outputPathForRoute(route) {
   if (route === "/") return path.join(distDir, "index.html");
@@ -59,6 +70,22 @@ async function main() {
         waitUntil: "networkidle0",
         timeout: 45000,
       });
+
+      // The Products family's content depends on a live fetch to the
+      // (separately hosted, free-tier) backend, which can be asleep and
+      // slow to wake at build time — networkidle0 alone can fire before
+      // that fetch resolves. Wait for the page's own "settled" marker
+      // (set once loading finishes, success or failure) before capturing.
+      if (route.startsWith("/products")) {
+        await page.waitForSelector('main[data-prerender-ready="true"]', { timeout: 60000 });
+        const cardCount = await page
+          .$$eval("[data-product-card]", (els) => els.length)
+          .catch(() => 0);
+        if (cardCount === 0) {
+          console.warn(`  ⚠️  ${route} — rendered with zero product cards (backend cold/slow/empty?)`);
+        }
+      }
+
       // Give React a moment past network-idle to flush its final render
       // (e.g. a state update that follows a resolved fetch).
       await new Promise((resolve) => setTimeout(resolve, 300));

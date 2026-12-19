@@ -16,6 +16,7 @@ function ProductCard({ product, onSelect }: { product: Product; onSelect: () => 
       type="button"
       onClick={onSelect}
       className={styles.product_card_wrapper}
+      data-product-card="true"
     >
       <div className={styles.product_card}>
         {imageFailed ? (

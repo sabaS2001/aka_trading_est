@@ -3,12 +3,12 @@ import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import styles from "./footer.module.scss";
 
 const quickLinks = [
-    { to: "/about", label: "About Us" },
-    { to: "/products", label: "Products" },
-    // { to: "/news", label: "News" },
-    // { to: "/reference", label: "References" },
-    { to: "/career", label: "Careers" },
-    { to: "/contact", label: "Contact Us" },
+    { to: "/about/", label: "About Us" },
+    { to: "/products/", label: "Products" },
+    { to: "/news/", label: "News" },
+    { to: "/reference/", label: "References" },
+    { to: "/career/", label: "Careers" },
+    { to: "/contact/", label: "Contact Us" },
 ];
 
 function Footer() {

@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Loader from "./components/loader/loader";
+import OrganizationSchema from "./components/seo/organizationSchema";
 
 const Home = lazy(() => import("./pages/home/home"));
 const About = lazy(() => import("./pages/about/about"));
@@ -17,6 +18,7 @@ const NotFound = lazy(() => import("./pages/notFound/notFound"));
 function App() {
   return (
     <HelmetProvider>
+      <OrganizationSchema />
       <BrowserRouter>
         <Suspense fallback={<Loader />}>
           <Routes>

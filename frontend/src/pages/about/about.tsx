@@ -55,7 +55,7 @@ function About() {
                 {valuesContent?.body ||
                   "At AKA Trading, our rich heritage of experience since 1988 fosters a unique environment for highly qualified professionals. We empower them to deliver high-value products sourced from internationally recognized manufacturers worldwide. Our commitment extends to bonus services, including expert technical support and tailored solutions to your challenges. This creates a distinctive customer experience for our loyal clients, who trust AKA Trading as their reliable vendor for industry inputs and problem-solving."}
               </p>
-              <Link to="/contact" className="btn-aka btn-aka-outline">
+              <Link to="/contact/" className="btn-aka btn-aka-outline">
                 Explore More
               </Link>
             </div>
@@ -126,7 +126,7 @@ function About() {
                 </div>
                 <div className={styles.serviceCardBody}>
                   <h5>Construction Materials</h5>
-                  <Link to="/products/construction-materials" className={styles.cardLink}>
+                  <Link to="/products/construction-materials/" className={styles.cardLink}>
                     View Info <span>&rarr;</span>
                   </Link>
                 </div>
@@ -143,7 +143,7 @@ function About() {
                 </div>
                 <div className={styles.serviceCardBody}>
                   <h5>Wood Industry Suppliers</h5>
-                  <Link to="/products/wood-industry-suppliers" className={styles.cardLink}>
+                  <Link to="/products/wood-industry-suppliers/" className={styles.cardLink}>
                     View Info <span>&rarr;</span>
                   </Link>
                 </div>
@@ -160,7 +160,7 @@ function About() {
                 </div>
                 <div className={styles.serviceCardBody}>
                   <h5>Building Cladding Materials</h5>
-                  <Link to="/products/building-cladding-materials" className={styles.cardLink}>
+                  <Link to="/products/building-cladding-materials/" className={styles.cardLink}>
                     View Info <span>&rarr;</span>
                   </Link>
                 </div>
@@ -177,7 +177,7 @@ function About() {
         <div className={`container ${styles.bottomBannerContent}`}>
           <h2 className="text-white">Ready to Get Started?</h2>
           <p className="text-white">Contact us today to discuss your future project!</p>
-          <Link to="/contact" className="btn-aka btn-aka-accent">
+          <Link to="/contact/" className="btn-aka btn-aka-accent">
             Contact Us
           </Link>
         </div>

@@ -9,11 +9,11 @@ interface NavbarProps {
 
 // Plain nav links. "Contact Us" is pulled out as a distinct CTA button below.
 const links = [
-    { to: "/about", label: "About Us" },
-    { to: "/products", label: "Products" },
-    // { to: "/news", label: "News" },
-    // { to: "/reference", label: "References" },
-    { to: "/career", label: "Careers" },
+    { to: "/about/", label: "About Us" },
+    { to: "/products/", label: "Products" },
+    { to: "/news/", label: "News" },
+    { to: "/reference/", label: "References" },
+    { to: "/career/", label: "Careers" },
 ];
 
 function Navbar({ transparent = false }: NavbarProps) {
@@ -56,7 +56,7 @@ function Navbar({ transparent = false }: NavbarProps) {
                             </li>
                         ))}
                         <li className={`nav-item ${style.ctaItem}`}>
-                            <NavLink to="/contact" className={style.ctaButton}>
+                            <NavLink to="/contact/" className={style.ctaButton}>
                                 Contact Us
                             </NavLink>
                         </li>

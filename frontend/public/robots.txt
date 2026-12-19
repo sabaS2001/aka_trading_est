@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.aka-trading.com/sitemap.xml
+Sitemap: https://aka-trading.com/sitemap.xml

@@ -21,7 +21,7 @@ function ReferenceDetail() {
 
   const item = referenceData.find((r) => r.id === id);
 
-  if (!item) return <Navigate to="/reference" replace />;
+  if (!item) return <Navigate to="/reference/" replace />;
 
   const related = referenceData.filter((r) => r.id !== item.id).slice(0, 3);
 
@@ -36,7 +36,7 @@ function ReferenceDetail() {
       <main className={styles.detail_page}>
         <section className={`${styles.content} scroll-section`}>
           <div className="container">
-            <Link to="/reference" className={styles.backLink}>
+            <Link to="/reference/" className={styles.backLink}>
               &larr; Back to References
             </Link>
             <div className="row g-5 align-items-start">
@@ -49,7 +49,7 @@ function ReferenceDetail() {
                 <span className="eyebrow">{item.category}</span>
                 <h1 className={styles.heading}>{item.title}</h1>
                 <p className="lead">{item.description}</p>
-                <Link to="/contact" className="btn-aka btn-aka-primary">
+                <Link to="/contact/" className="btn-aka btn-aka-primary">
                   Inquire About This Project
                 </Link>
               </div>

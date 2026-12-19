@@ -10,18 +10,35 @@ import { getContentSection, type ContentSection } from "../../services/contentSe
 const contactInfo = [
   {
     icon: "/assets/images/icons/phone.svg",
+    alt: "Phone icon",
     label: "Call Us",
     value: "+962 6 420 2240",
     href: "tel:+96264202240",
   },
   {
+    icon: "/assets/images/icons/phone.svg",
+    alt: "Phone icon",
+    label: "Call Us",
+    value: "+962 798 006 522",
+    href: "tel:+962798006522",
+  },
+  {
+    icon: "/assets/images/icons/phone.svg",
+    alt: "Phone icon",
+    label: "Call Us",
+    value: "+962 790 040 967",
+    href: "tel:+962790040967",
+  },
+  {
     icon: "/assets/images/icons/mail.svg",
+    alt: "Email icon",
     label: "Email Us",
     value: "info@aka-trading.com",
     href: "mailto:info@aka-trading.com",
   },
   {
     icon: "/assets/images/icons/location.svg",
+    alt: "Location icon",
     label: "Visit Us",
     value: "Abu Bakr Al-Siddeeq St 172, Amman, Jordan",
     href: "https://www.google.com/maps?q=AKA+Trading+Est+Amman",
@@ -66,14 +83,14 @@ function Contact() {
         <section className={`container scroll-section ${styles.second_section}`}>
           <div className="row g-4">
             {contactInfo.map((item) => (
-              <div className="col-12 col-md-4" key={item.label}>
+              <div className="col-12 col-md-4" key={item.value}>
                 <a
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                   className={`card-aka hoverable ${styles.infoCard}`}
                 >
-                  <img src={item.icon} alt="" width="40" />
+                  <img src={item.icon} alt={item.alt} width="40" />
                   <span className={styles.infoLabel}>{item.label}</span>
                   <span className={styles.infoValue}>{item.value}</span>
                 </a>

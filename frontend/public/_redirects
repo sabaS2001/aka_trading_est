@@ -9,7 +9,9 @@
 /products       /index.html   200
 /products/*     /index.html   200
 /news           /index.html   200
+/news/*         /index.html   200
 /reference      /index.html   200
+/reference/*    /index.html   200
 
 # Everything else is a genuinely unknown path (typo, dead link, etc.) —
 # return a real 404 instead of silently serving the homepage with a 200,

@@ -172,7 +172,7 @@ function News() {
             <p className="text-white">
               Contact us today to discuss your future project!
             </p>
-            <Link to="/contact" className="btn-aka btn-aka-accent">
+            <Link to="/contact/" className="btn-aka btn-aka-accent">
               Contact Us
             </Link>
           </div>

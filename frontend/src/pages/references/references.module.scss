@@ -25,39 +25,6 @@
     margin: 0;
 }
 
-.intro {
-    padding-block: $space_8;
-    background-color: $primary_tint;
-}
-
-.introHeading {
-    margin-block: $space_2 $space_4;
-}
-
-.statCard {
-    display: flex;
-    flex-direction: column;
-    gap: $space_1;
-    padding: $space_5;
-    height: 100%;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-}
-
-.statNumber {
-    font-family: 'Merriweather', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: $primary_color;
-    line-height: 1.1;
-}
-
-.statLabel {
-    font-size: 0.85rem;
-    color: $gray_700;
-}
-
 .work {
     padding-block: $space_8;
 

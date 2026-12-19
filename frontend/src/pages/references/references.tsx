@@ -76,54 +76,6 @@ function References() {
           </div>
         </div>
 
-        {/* Intro Section */}
-        <section className={`${styles.intro} scroll-section`}>
-          <div className="container">
-            <div className="row align-items-center g-5">
-              <div className="col-lg-7">
-                <span className="eyebrow">Proven Track Record</span>
-                <h2 className={styles.introHeading}>
-                  Trusted on Projects Across Jordan
-                </h2>
-                <p className="lead">
-                  Since 1988, AKA Trading Est. has supplied the materials behind homes,
-                  developments, and commercial builds throughout the region. The work on this
-                  page is a selection of completed projects where our cladding, wood industry,
-                  and construction products were put to the test — and delivered.
-                </p>
-              </div>
-              <div className="col-lg-5">
-                <div className="row g-4">
-                  <div className="col-6">
-                    <div className={`card-aka ${styles.statCard}`}>
-                      <span className={styles.statNumber}>35+</span>
-                      <span className={styles.statLabel}>Years of Experience</span>
-                    </div>
-                  </div>
-                  <div className="col-6">
-                    <div className={`card-aka ${styles.statCard}`}>
-                      <span className={styles.statNumber}>{referenceData.length}+</span>
-                      <span className={styles.statLabel}>Completed Projects</span>
-                    </div>
-                  </div>
-                  <div className="col-6">
-                    <div className={`card-aka ${styles.statCard}`}>
-                      <span className={styles.statNumber}>12+</span>
-                      <span className={styles.statLabel}>HPL Cladding Colors</span>
-                    </div>
-                  </div>
-                  <div className="col-6">
-                    <div className={`card-aka ${styles.statCard}`}>
-                      <span className={styles.statNumber}>10yr</span>
-                      <span className={styles.statLabel}>Product Warranty</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Our Work Section */}
         <section className={styles.work}>
           <div className="container">

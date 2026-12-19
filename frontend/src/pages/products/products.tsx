@@ -151,11 +151,18 @@ function Products() {
     <Fragment>
       <Seo
         title={displayTitle === "All Products" ? "Products" : displayTitle}
-        description="Browse AKA Trading Est.'s full range of construction materials, wood industry supplies, and building cladding solutions."
-        path="/products"
+        description={
+          urlCategorySlug
+            ? `Browse AKA Trading Est.'s ${displayTitle} range in Amman, Jordan.`
+            : "Browse AKA Trading Est.'s full range of construction materials, wood industry supplies, and building cladding solutions."
+        }
+        path={urlCategorySlug ? `/products/${urlCategorySlug}` : "/products"}
       />
       <Navbar transparent />
-      <main className={styles.products_page}>
+      {/* data-prerender-ready: lets the build-time prerender script know the
+          fetch/render cycle has settled (product grid or error state), since
+          it can't wait on a CSS-module-hashed class name. */}
+      <main className={styles.products_page} data-prerender-ready="true">
         <div className={styles.pageHeader}>
           <div className={styles.pageHeaderOverlay} />
           <div className="container">

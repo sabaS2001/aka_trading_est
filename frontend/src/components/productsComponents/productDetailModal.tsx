@@ -216,7 +216,11 @@ function ProductDetailModal({ productSlug, onClose }: Props) {
                 <div className={styles.properties}>
                   {product.featuredProperties!.map((prop, index) => (
                     <div className={styles.propertyCard} key={index}>
-                      <img src={`/assets/images/icons/${prop.icon}`} alt="" className={styles.propertyIcon} />
+                      <img
+                        src={`/assets/images/icons/${prop.icon}`}
+                        alt={`${prop.label} icon`}
+                        className={styles.propertyIcon}
+                      />
                       <div>
                         <p className={styles.propertyLabel}>{prop.label}</p>
                         {prop.value && <p className={styles.propertyValue}>{prop.value}</p>}
@@ -226,7 +230,7 @@ function ProductDetailModal({ productSlug, onClose }: Props) {
                 </div>
               )}
 
-              <Link to="/contact" className={`btn-aka btn-aka-primary ${styles.inquireBtn}`} onClick={onClose}>
+              <Link to="/contact/" className={`btn-aka btn-aka-primary ${styles.inquireBtn}`} onClick={onClose}>
                 Inquire About This Product
               </Link>
             </div>

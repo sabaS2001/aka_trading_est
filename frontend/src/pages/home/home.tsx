@@ -75,10 +75,10 @@ function Home() {
                   "AKA Trading Est. delivers construction materials, wood industry supplies, and building cladding solutions to contractors, architects, and developers across the Middle East."}
               </p>
               <div className={styles.heroActions}>
-                <Link to="/products" className="btn-aka btn-aka-accent">
+                <Link to="/products/" className="btn-aka btn-aka-accent">
                   Explore Products
                 </Link>
-                <Link to="/contact" className="btn-aka btn-aka-outline-light">
+                <Link to="/contact/" className="btn-aka btn-aka-outline-light">
                   Get In Touch
                 </Link>
               </div>
@@ -120,7 +120,7 @@ function Home() {
                   </p>
                 </>
               )}
-              <Link to="/about" className="btn-aka btn-aka-outline">
+              <Link to="/about/" className="btn-aka btn-aka-outline">
                 Explore More
               </Link>
             </div>
@@ -159,7 +159,7 @@ function Home() {
                     <div className={styles.serviceCardBody}>
                       <h5>{title}</h5>
                       <p>{description}</p>
-                      <Link to={`/products/${service.categorySlug}`} className={styles.cardLink}>
+                      <Link to={`/products/${service.categorySlug}/`} className={styles.cardLink}>
                         View More <span>&rarr;</span>
                       </Link>
                     </div>
@@ -201,7 +201,7 @@ function Home() {
                     Exclusive HPL colors for cladding: Choose from 12+ shades
                     backed by a 10-year warranty.
                   </p>
-                  <Link to="/reference" className="btn-aka btn-aka-outline">
+                  <Link to="/reference/" className="btn-aka btn-aka-outline">
                     View More
                   </Link>
                 </div>
@@ -221,7 +221,7 @@ function Home() {
                     Transform your home with HPL cladding – over 12 colors
                     available, guaranteed for 10 years.
                   </p>
-                  <Link to="/reference" className="btn-aka btn-aka-outline">
+                  <Link to="/reference/" className="btn-aka btn-aka-outline">
                     View More
                   </Link>
                 </div>

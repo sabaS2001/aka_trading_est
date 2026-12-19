@@ -21,7 +21,7 @@ function NewsDetail() {
 
   const item = newsData.find((n) => n.id === id);
 
-  if (!item) return <Navigate to="/news" replace />;
+  if (!item) return <Navigate to="/news/" replace />;
 
   const related = newsData.filter((n) => n.id !== item.id).slice(0, 2);
 
@@ -36,7 +36,7 @@ function NewsDetail() {
       <main className={styles.detail_page}>
         <section className={`${styles.content} scroll-section`}>
           <div className="container">
-            <Link to="/news" className={styles.backLink}>
+            <Link to="/news/" className={styles.backLink}>
               &larr; Back to News
             </Link>
             <div className={styles.date}>

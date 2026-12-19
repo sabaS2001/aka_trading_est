@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://www.aka-trading.com";
+const SITE_URL = "https://aka-trading.com";
 const SITE_NAME = "AKA Trading Est.";
 
 interface SeoProps {
@@ -13,7 +13,12 @@ interface SeoProps {
 }
 
 function Seo({ title, description, path = "/", noIndex = false }: SeoProps) {
-  const url = `${SITE_URL}${path}`;
+  // Netlify serves every route with a trailing slash (pre-rendering writes
+  // each one to its own <route>/index.html) — the canonical/OG URL must
+  // match that exactly, or it's telling crawlers a different URL is
+  // authoritative than the one actually served.
+  const normalizedPath = path.endsWith("/") ? path : `${path}/`;
+  const url = `${SITE_URL}${normalizedPath}`;
   const fullTitle = path === "/" ? title : `${title} | ${SITE_NAME}`;
 
   return (
